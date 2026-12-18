@@ -45,6 +45,7 @@ export default function FaqList() {
         return (
           <div
             key={q}
+            className="faq-item"
             style={{ padding: "26px 28px", borderRadius: 20, marginTop: 12, background: isOpen ? "#ffffff" : "rgba(255,255,255,.55)", boxShadow: isOpen ? "0 16px 34px rgba(60,70,20,.07)" : "none", transition: "background .25s, box-shadow .25s" }}
           >
             <button
@@ -66,7 +67,7 @@ export default function FaqList() {
             </button>
             <div style={{ display: "grid", gridTemplateRows: isOpen ? "1fr" : "0fr", transition: "grid-template-rows .3s ease" }}>
               <div style={{ overflow: "hidden" }}>
-                <p style={{ margin: "14px 64px 0 56px", fontFamily: F, fontSize: 16, lineHeight: "26px", fontWeight: 500, color: "#55584f" }}>{a}</p>
+                <p className="faq-a" style={{ margin: "14px 64px 0 56px", fontFamily: F, fontSize: 16, lineHeight: "26px", fontWeight: 500, color: "#55584f" }}>{a}</p>
               </div>
             </div>
           </div>

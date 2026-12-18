@@ -1,12 +1,12 @@
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Reviews() {
   return (
-    <section id="reviews" style={{ position: "relative", boxSizing: "border-box", width: "1440px", padding: "120px 96px", background: "#141a14", overflow: "hidden", isolation: "isolate", borderRadius: "64px" }}>
+    <section className="sec" id="reviews" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "120px 96px", background: "#141a14", overflow: "hidden", isolation: "isolate", borderRadius: "64px" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(60% 65% at 100% 30%, #000 0%, transparent 75%)", maskImage: "radial-gradient(60% 65% at 100% 30%, #000 0%, transparent 75%)", pointerEvents: "none" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", zIndex: "-1", right: "-319px", top: "40px", width: "760px", height: "760px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,0.24), rgba(210,245,63,0.07) 55%, rgba(210,245,63,0))", pointerEvents: "none" }}></div>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
+      <div className="rev-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
         <div>
-          <h2 style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
+          <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
             Добра робота.
             <br />
             <span>
@@ -23,8 +23,8 @@ export default function Reviews() {
           </span>
         </div>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px", marginTop: "64px" }}>
-        <figure style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
+      <div className="rev-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px", marginTop: "64px" }}>
+        <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
           <div>
             <span style={{ display: "inline-flex", width: "44px", height: "44px", borderRadius: "14px", alignItems: "center", justifyContent: "center", background: "#D2F53F", color: "#121611" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
@@ -50,7 +50,7 @@ export default function Reviews() {
             </span>
           </figcaption>
         </figure>
-        <figure style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
+        <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
           <div>
             <span style={{ display: "inline-flex", width: "44px", height: "44px", borderRadius: "14px", alignItems: "center", justifyContent: "center", background: "#D2F53F", color: "#121611" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
@@ -76,7 +76,7 @@ export default function Reviews() {
             </span>
           </figcaption>
         </figure>
-        <figure style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
+        <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
           <div>
             <span style={{ display: "inline-flex", width: "44px", height: "44px", borderRadius: "14px", alignItems: "center", justifyContent: "center", background: "#D2F53F", color: "#121611" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>

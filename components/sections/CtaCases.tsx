@@ -1,13 +1,13 @@
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function CtaCases() {
   return (
-    <section id="cta-cases" style={{ position: "relative", boxSizing: "border-box", width: "1440px", padding: "120px 96px" }}>
-      <div style={{ position: "relative", overflow: "hidden", borderRadius: "36px", background: "radial-gradient(120% 140% at 100% 0%, #26301f 0%, #141a14 55%)", padding: "72px 80px", display: "grid", gridTemplateColumns: "1fr 360px", gap: "48px", alignItems: "center" }}>
+    <section className="sec" id="cta-cases" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "120px 96px" }}>
+      <div className="cta-plate" style={{ position: "relative", overflow: "hidden", borderRadius: "36px", background: "radial-gradient(120% 140% at 100% 0%, #26301f 0%, #141a14 55%)", padding: "72px 80px", display: "grid", gridTemplateColumns: "1fr 360px", gap: "48px", alignItems: "center" }}>
         <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "linear-gradient(90deg, rgba(0,0,0,.25), #000)", maskImage: "linear-gradient(90deg, rgba(0,0,0,.25), #000)" }}></div>
         <div aria-hidden="true" style={{ position: "absolute", right: "-140px", top: "-200px", width: "600px", height: "600px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.32), rgba(210,245,63,0))" }}></div>
         <div aria-hidden="true" style={{ position: "absolute", left: "-200px", bottom: "-260px", width: "520px", height: "520px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.16), rgba(210,245,63,0))" }}></div>
         <div style={{ position: "relative" }}>
-          <h2 style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
+          <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
             Хочете такий
             <br />
             самий{" "}
@@ -22,8 +22,8 @@ export default function CtaCases() {
             </b>
             {" "}розберемо вашу задачу й&nbsp;покажемо, як&nbsp;досягти результату саме у&nbsp;вашій ніші.
           </p>
-          <div style={{ display: "flex", alignItems: "center", gap: "24px", marginTop: "36px" }}>
-            <a href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#D2F53F", color: "#121611" }}>
+          <div className="cta-row" style={{ display: "flex", alignItems: "center", gap: "24px", marginTop: "36px" }}>
+            <a className="btn-xl" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#D2F53F", color: "#121611" }}>
               <span>
                 Обговорити проєкт
               </span>
@@ -41,7 +41,7 @@ export default function CtaCases() {
             </span>
           </div>
         </div>
-        <div aria-hidden="true" style={{ position: "relative", height: "300px" }}>
+        <div className="cta-art" aria-hidden="true" style={{ position: "relative", height: "300px" }}>
           <img src="/img/glass-cube.webp" alt="" style={{ position: "absolute", left: "70px", top: "10px", width: "210px", height: "auto", transform: "rotate(8deg)", filter: "drop-shadow(0 30px 40px rgba(0,0,0,.45))" }} />
           <img src="/img/star.webp" alt="" style={{ position: "absolute", left: "10px", top: "170px", width: "96px", height: "auto", transform: "rotate(-12deg)", filter: "drop-shadow(0 16px 22px rgba(120,160,10,.35))" }} />
           <img src="/img/sphere.webp" alt="" style={{ position: "absolute", right: "0", bottom: "0", width: "110px", height: "auto", filter: "drop-shadow(0 18px 26px rgba(0,0,0,.4))" }} />

@@ -9,6 +9,7 @@ import "@fontsource/montserrat/700-italic.css";
 import "@fontsource/montserrat/800-italic.css";
 import "./globals.css";
 import "./design.css";
+import "./responsive.css";
 
 export const metadata: Metadata = {
   title: "BornUp — від ідеї до живого сайту",

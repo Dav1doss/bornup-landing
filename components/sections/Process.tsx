@@ -1,11 +1,11 @@
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Process() {
   return (
-    <section id="process" style={{ position: "relative", boxSizing: "border-box", width: "1440px", padding: "64px 96px 120px", background: "#ffffff", borderRadius: "64px", overflow: "clip", isolation: "isolate" }}>
+    <section className="sec" id="process" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "64px 96px 120px", background: "#ffffff", borderRadius: "64px", overflow: "clip", isolation: "isolate" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(18,22,17,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.07) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(60% 65% at 0% 30%, #000 0%, transparent 75%)", maskImage: "radial-gradient(60% 65% at 0% 30%, #000 0%, transparent 75%)", pointerEvents: "none" }}></div>
-      <div style={{ display: "grid", gridTemplateColumns: "440px 1fr", gap: "56px", alignItems: "start" }}>
+      <div className="proc-grid" style={{ display: "grid", gridTemplateColumns: "440px 1fr", gap: "56px", alignItems: "start" }}>
         <div>
-          <h2 style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
+          <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
             Від першої думки до
             <br />
             <span>
@@ -16,7 +16,7 @@ export default function Process() {
             Клікабельний прототип&nbsp;— вже на&nbsp;другому етапі: ви&nbsp;бачите продукт до&nbsp;того, як&nbsp;почнеться розробка.
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "18px", marginTop: "36px" }}>
-            <a href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#141a14", color: "#ffffff" }}>
+            <a className="btn-xl" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#141a14", color: "#ffffff" }}>
               <span>
                 Обговорити проєкт
               </span>
@@ -28,13 +28,13 @@ export default function Process() {
               </span>
             </a>
           </div>
-          <div style={{ position: "relative", height: "170px", marginTop: "36px" }}>
+          <div className="proc-art" style={{ position: "relative", height: "170px", marginTop: "36px" }}>
             <img src="/img/glass-cube.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "10px", top: "0", width: "140px", transform: "rotate(-8deg)" }} />
             <img src="/img/star.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "150px", top: "78px", width: "74px", transform: "rotate(14deg)" }} />
           </div>
         </div>
         <div style={{ position: "relative", borderRadius: "30px", background: "#f7f5f0", border: "1px solid #ece8df", boxShadow: "0 1px 0 rgba(255,255,255,.7) inset, 0 24px 50px rgba(60,70,20,.08)", padding: "8px", overflow: "hidden" }}>
-          <div style={{ display: "grid", gridTemplateColumns: "48px 1fr auto 40px", gap: "20px", alignItems: "center", padding: "22px 28px" }}>
+          <div className="proc-row" style={{ display: "grid", gridTemplateColumns: "48px 1fr auto 40px", gap: "20px", alignItems: "center", padding: "22px 28px" }}>
             <span style={{ width: "48px", height: "48px", borderRadius: "14px", background: "#E6E8DF", border: "1px solid #DCDFD3", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
                 <circle cx="12" cy="12" r="9" />
@@ -60,7 +60,7 @@ export default function Process() {
               </svg>
             </span>
           </div>
-          <div style={{ position: "relative", overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 320px", gap: "32px", padding: "36px", borderRadius: "26px", background: "radial-gradient(120% 120% at 100% 0%, #26301f 0%, #141a14 60%)", margin: "8px 0", border: "1px solid rgba(210,245,63,.28)" }}>
+          <div className="proc-card" style={{ position: "relative", overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 320px", gap: "32px", padding: "36px", borderRadius: "26px", background: "radial-gradient(120% 120% at 100% 0%, #26301f 0%, #141a14 60%)", margin: "8px 0", border: "1px solid rgba(210,245,63,.28)" }}>
             <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px" }}></div>
             <div aria-hidden="true" style={{ position: "absolute", right: "-140px", top: "-180px", width: "460px", height: "460px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.32), rgba(210,245,63,0))" }}></div>
             <div style={{ position: "relative", display: "flex", flexDirection: "column" }}>
@@ -75,7 +75,7 @@ export default function Process() {
                   Етап 02 · Прототип
                 </span>
               </div>
-              <h3 style={{ margin: "18px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "36px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff" }}>
+              <h3 className="proc-h3" style={{ margin: "18px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "36px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff" }}>
                 Інтерактивний прототип
               </h3>
               <p style={{ margin: "12px 0 0", maxWidth: "420px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#c9ccc4" }}>
@@ -103,7 +103,7 @@ export default function Process() {
                 <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
               </div>
             </div>
-            <div style={{ position: "relative", height: "230px" }}>
+            <div className="proc-mock" style={{ position: "relative", height: "230px" }}>
               <div style={{ position: "absolute", left: "0", right: "24px", top: "0", bottom: "0", borderRadius: "16px", background: "#f3efe9", overflow: "hidden", border: "1px solid rgba(255,255,255,.4)" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#ffffff", borderBottom: "1px solid #e4dfd5" }}>
                   <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e5c1b8" }}></span>
@@ -149,7 +149,7 @@ export default function Process() {
               </span>
             </div>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "48px 1fr auto 40px", gap: "20px", alignItems: "center", padding: "22px 28px" }}>
+          <div className="proc-row" style={{ display: "grid", gridTemplateColumns: "48px 1fr auto 40px", gap: "20px", alignItems: "center", padding: "22px 28px" }}>
             <span style={{ width: "48px", height: "48px", borderRadius: "14px", background: "#E6E8DF", border: "1px solid #DCDFD3", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
                 <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -175,7 +175,7 @@ export default function Process() {
               </svg>
             </span>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "48px 1fr auto 40px", gap: "20px", alignItems: "center", padding: "22px 28px", borderTop: "1px solid rgba(18,22,17,.07)" }}>
+          <div className="proc-row" style={{ display: "grid", gridTemplateColumns: "48px 1fr auto 40px", gap: "20px", alignItems: "center", padding: "22px 28px", borderTop: "1px solid rgba(18,22,17,.07)" }}>
             <span style={{ width: "48px", height: "48px", borderRadius: "14px", background: "#E6E8DF", border: "1px solid #DCDFD3", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
                 <path d="M8 8l-4 4 4 4" />
@@ -201,7 +201,7 @@ export default function Process() {
               </svg>
             </span>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "48px 1fr auto 40px", gap: "20px", alignItems: "center", padding: "22px 28px", borderTop: "1px solid rgba(18,22,17,.07)" }}>
+          <div className="proc-row" style={{ display: "grid", gridTemplateColumns: "48px 1fr auto 40px", gap: "20px", alignItems: "center", padding: "22px 28px", borderTop: "1px solid rgba(18,22,17,.07)" }}>
             <span style={{ width: "48px", height: "48px", borderRadius: "14px", background: "#E6E8DF", border: "1px solid #DCDFD3", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
                 <circle cx="12" cy="12" r="9" />

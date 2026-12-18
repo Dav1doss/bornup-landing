@@ -1,10 +1,10 @@
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Footer() {
   return (
-    <footer style={{ position: "relative", overflow: "hidden", boxSizing: "border-box", width: "1440px", padding: "96px 96px 40px", background: "#141a14" }}>
+    <footer className="sec foot" style={{ position: "relative", overflow: "hidden", boxSizing: "border-box", width: "100%", padding: "96px 96px 40px", background: "#141a14" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "linear-gradient(180deg, #000 0%, rgba(0,0,0,.2) 100%)", maskImage: "linear-gradient(180deg, #000 0%, rgba(0,0,0,.2) 100%)" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", right: "-180px", top: "-220px", width: "620px", height: "620px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.22), rgba(210,245,63,0))" }}></div>
-      <div style={{ position: "relative", display: "grid", gridTemplateColumns: "1.4fr 0.9fr 0.9fr 1.1fr", gap: "48px", paddingBottom: "64px", borderBottom: "1px solid rgba(255,255,255,.12)" }}>
+      <div className="foot-grid" style={{ position: "relative", display: "grid", gridTemplateColumns: "1.4fr 0.9fr 0.9fr 1.1fr", gap: "48px", paddingBottom: "64px", borderBottom: "1px solid rgba(255,255,255,.12)" }}>
         <div>
           <img src="/img/logo-light.svg" alt="BornUp" style={{ display: "block", width: "200px", height: "auto" }} />
           <p style={{ margin: "24px 0 0", maxWidth: "320px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#b9bdb3" }}>
@@ -93,8 +93,8 @@ export default function Footer() {
           </a>
         </div>
       </div>
-      <div style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "28px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "14px", fontWeight: "500", color: "#7d8278" }}>
-        <span style={{ display: "flex", gap: "40px" }}>
+      <div className="foot-bottom" style={{ position: "relative", display: "flex", justifyContent: "space-between", alignItems: "center", paddingTop: "28px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "14px", fontWeight: "500", color: "#7d8278" }}>
+        <span className="foot-copy" style={{ display: "flex", gap: "40px" }}>
           <span>
             © 2026 BornUp. Усі права захищено.
           </span>

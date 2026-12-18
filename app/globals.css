@@ -6,14 +6,12 @@ body {
   color: #121611;
   font-family: "Montserrat", "Onest", sans-serif;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 img { max-width: none; }
 a { color: inherit; }
 
-/* The design is a 1440px desktop layout; FitWidth scales it down on narrower screens. */
-.page { width: 1440px; margin: 0 auto; zoom: var(--fit, 1); }
-section[id], header[id] { scroll-margin-top: 24px; }
+.page { width: 100%; max-width: 1440px; margin: 0 auto; overflow-x: clip; }
 
 .lead-input::placeholder { color: #7f857a; opacity: 1; }
 .lead-input:focus { border-color: rgba(210, 245, 63, 0.6) !important; box-shadow: 0 0 0 4px rgba(210, 245, 63, 0.12) !important; }

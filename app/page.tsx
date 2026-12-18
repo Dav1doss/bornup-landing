@@ -1,6 +1,6 @@
-import FitWidth from "@/components/FitWidth";
 import { PopupProvider } from "@/components/Popup";
-import Header from "@/components/sections/Header";
+import SiteHeader from "@/components/SiteHeader";
+import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
 import Services from "@/components/sections/Services";
 import Cases from "@/components/sections/Cases";
@@ -17,9 +17,9 @@ const F = "'Montserrat', 'Onest', sans-serif";
 export default function Home() {
   return (
     <PopupProvider>
-      <FitWidth />
+      <SiteHeader />
       <div className="page" style={{ background: "#f3efe9", fontFamily: F, color: "#121611" }}>
-        <Header />
+        <Hero />
         <main style={{ borderRadius: 64 }}>
           <About />
           <Services />

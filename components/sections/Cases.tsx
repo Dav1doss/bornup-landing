@@ -1,12 +1,12 @@
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Cases() {
   return (
-    <section id="cases" style={{ position: "relative", boxSizing: "border-box", width: "1440px", padding: "184px 96px 120px", marginTop: "-64px", backgroundColor: "#ffffff", borderRadius: "0 0 64px 64px", overflow: "hidden", isolation: "isolate", zIndex: "0" }}>
+    <section className="sec" id="cases" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "184px 96px 120px", marginTop: "-64px", backgroundColor: "#ffffff", borderRadius: "0 0 64px 64px", overflow: "hidden", isolation: "isolate", zIndex: "0" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(18,22,17,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.07) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(45% 40% at 0% 0%, #000 0%, transparent 80%), radial-gradient(45% 40% at 100% 0%, #000 0%, transparent 80%), radial-gradient(45% 35% at 50% 100%, #000 0%, transparent 80%)", maskImage: "radial-gradient(45% 40% at 0% 0%, #000 0%, transparent 80%), radial-gradient(45% 40% at 100% 0%, #000 0%, transparent 80%), radial-gradient(45% 35% at 50% 100%, #000 0%, transparent 80%)", pointerEvents: "none" }}></div>
       <img hidden src="/img/sphere.webp" alt="" aria-hidden="true" style={{ display: "none", position: "absolute", left: "150px", top: "96px", width: "96px", height: "auto", transform: "rotate(-12deg)", pointerEvents: "none" }} />
       <div style={{ display: "flex", justifyContent: "center", alignItems: "flex-end", gap: "48px" }}>
         <div style={{ textAlign: "center" }}>
-          <h2 style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
+          <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
             Ідеї, втілені в&nbsp;життя
           </h2>
           <p style={{ margin: "20px auto 0", maxWidth: "560px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "18px", lineHeight: "30px", fontWeight: "500", color: "#33362f" }}>
@@ -14,9 +14,9 @@ export default function Cases() {
           </p>
         </div>
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: "20px", marginTop: "56px" }}>
-        <article style={{ gridColumn: "span 6", display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: "26px", background: "rgba(255,255,255,.80)", border: "1px solid rgba(255,255,255,.95)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 20px 40px rgba(60,70,20,.08)" }}>
-          <div style={{ position: "relative", height: "360px", margin: "14px 14px 0", borderRadius: "20px", overflow: "hidden", background: "linear-gradient(180deg, #f7f5f0, #efebe3)" }}>
+      <div className="cases-grid" style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: "20px", marginTop: "56px" }}>
+        <article className="case-card" style={{ gridColumn: "span 6", display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: "26px", background: "rgba(255,255,255,.80)", border: "1px solid rgba(255,255,255,.95)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 20px 40px rgba(60,70,20,.08)" }}>
+          <div className="case-mock" style={{ position: "relative", height: "360px", margin: "14px 14px 0", borderRadius: "20px", overflow: "hidden", background: "linear-gradient(180deg, #f7f5f0, #efebe3)" }}>
             <div style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(18,22,17,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.06) 1px, transparent 1px)", backgroundSize: "28px 28px" }}></div>
             <div style={{ position: "absolute", borderRadius: "12px", overflow: "hidden", background: "#ffffff", border: "1px solid rgba(18,22,17,.08)", boxShadow: "0 24px 48px rgba(20,26,20,.18)", left: "28px", right: "28px", top: "26px", bottom: "-14px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#f6f4ef", borderBottom: "1px solid rgba(18,22,17,.06)" }}>
@@ -58,7 +58,7 @@ export default function Cases() {
                 Інтернет-магазин
               </span>
             </div>
-            <h3 style={{ margin: "16px 0 6px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "32px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
+            <h3 className="case-h3" style={{ margin: "16px 0 6px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "32px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
               Aroma
             </h3>
             <p style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "25px", fontWeight: "500", color: "#55584f" }}>
@@ -72,8 +72,8 @@ export default function Cases() {
             </a>
           </div>
         </article>
-        <article style={{ gridColumn: "span 6", display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: "26px", background: "rgba(255,255,255,.80)", border: "1px solid rgba(255,255,255,.95)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 20px 40px rgba(60,70,20,.08)" }}>
-          <div style={{ position: "relative", height: "360px", margin: "14px 14px 0", borderRadius: "20px", overflow: "hidden", background: "linear-gradient(180deg, #f7f5f0, #efebe3)" }}>
+        <article className="case-card" style={{ gridColumn: "span 6", display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: "26px", background: "rgba(255,255,255,.80)", border: "1px solid rgba(255,255,255,.95)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 20px 40px rgba(60,70,20,.08)" }}>
+          <div className="case-mock" style={{ position: "relative", height: "360px", margin: "14px 14px 0", borderRadius: "20px", overflow: "hidden", background: "linear-gradient(180deg, #f7f5f0, #efebe3)" }}>
             <div style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(18,22,17,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.06) 1px, transparent 1px)", backgroundSize: "28px 28px" }}></div>
             <div style={{ position: "absolute", borderRadius: "12px", overflow: "hidden", background: "#ffffff", border: "1px solid rgba(18,22,17,.08)", boxShadow: "0 24px 48px rgba(20,26,20,.18)", left: "28px", right: "28px", top: "26px", bottom: "-14px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#f6f4ef", borderBottom: "1px solid rgba(18,22,17,.06)" }}>
@@ -115,7 +115,7 @@ export default function Cases() {
                 Корпоративний сайт
               </span>
             </div>
-            <h3 style={{ margin: "16px 0 6px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "32px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
+            <h3 className="case-h3" style={{ margin: "16px 0 6px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "32px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
               Lumen Clinic
             </h3>
             <p style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "25px", fontWeight: "500", color: "#55584f" }}>
@@ -129,8 +129,8 @@ export default function Cases() {
             </a>
           </div>
         </article>
-        <article style={{ gridColumn: "span 6", display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: "26px", background: "rgba(255,255,255,.80)", border: "1px solid rgba(255,255,255,.95)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 20px 40px rgba(60,70,20,.08)" }}>
-          <div style={{ position: "relative", height: "360px", margin: "14px 14px 0", borderRadius: "20px", overflow: "hidden", background: "linear-gradient(180deg, #f7f5f0, #efebe3)" }}>
+        <article className="case-card" style={{ gridColumn: "span 6", display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: "26px", background: "rgba(255,255,255,.80)", border: "1px solid rgba(255,255,255,.95)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 20px 40px rgba(60,70,20,.08)" }}>
+          <div className="case-mock" style={{ position: "relative", height: "360px", margin: "14px 14px 0", borderRadius: "20px", overflow: "hidden", background: "linear-gradient(180deg, #f7f5f0, #efebe3)" }}>
             <div style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(18,22,17,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.06) 1px, transparent 1px)", backgroundSize: "28px 28px" }}></div>
             <div style={{ position: "absolute", borderRadius: "12px", overflow: "hidden", background: "#ffffff", border: "1px solid rgba(18,22,17,.08)", boxShadow: "0 24px 48px rgba(20,26,20,.18)", left: "28px", right: "28px", top: "26px", bottom: "-14px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#f6f4ef", borderBottom: "1px solid rgba(18,22,17,.06)" }}>
@@ -172,7 +172,7 @@ export default function Cases() {
                 UI/UX для&nbsp;вебсервісу
               </span>
             </div>
-            <h3 style={{ margin: "16px 0 6px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "32px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
+            <h3 className="case-h3" style={{ margin: "16px 0 6px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "32px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
               Orbita CRM
             </h3>
             <p style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "25px", fontWeight: "500", color: "#55584f" }}>
@@ -186,8 +186,8 @@ export default function Cases() {
             </a>
           </div>
         </article>
-        <article style={{ gridColumn: "span 6", display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: "26px", background: "rgba(255,255,255,.80)", border: "1px solid rgba(255,255,255,.95)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 20px 40px rgba(60,70,20,.08)" }}>
-          <div style={{ position: "relative", height: "360px", margin: "14px 14px 0", borderRadius: "20px", overflow: "hidden", background: "linear-gradient(180deg, #f7f5f0, #efebe3)" }}>
+        <article className="case-card" style={{ gridColumn: "span 6", display: "flex", flexDirection: "column", overflow: "hidden", borderRadius: "26px", background: "rgba(255,255,255,.80)", border: "1px solid rgba(255,255,255,.95)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 20px 40px rgba(60,70,20,.08)" }}>
+          <div className="case-mock" style={{ position: "relative", height: "360px", margin: "14px 14px 0", borderRadius: "20px", overflow: "hidden", background: "linear-gradient(180deg, #f7f5f0, #efebe3)" }}>
             <div style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(18,22,17,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.06) 1px, transparent 1px)", backgroundSize: "28px 28px" }}></div>
             <div style={{ position: "absolute", borderRadius: "12px", overflow: "hidden", background: "#ffffff", border: "1px solid rgba(18,22,17,.08)", boxShadow: "0 24px 48px rgba(20,26,20,.18)", left: "28px", right: "28px", top: "26px", bottom: "-14px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#f6f4ef", borderBottom: "1px solid rgba(18,22,17,.06)" }}>
@@ -229,7 +229,7 @@ export default function Cases() {
                 Лендінг
               </span>
             </div>
-            <h3 style={{ margin: "16px 0 6px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "32px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
+            <h3 className="case-h3" style={{ margin: "16px 0 6px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "32px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
               Brightpath
             </h3>
             <p style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "25px", fontWeight: "500", color: "#55584f" }}>

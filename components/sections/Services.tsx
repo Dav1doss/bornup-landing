@@ -1,13 +1,13 @@
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Services() {
   return (
-    <section id="services" style={{ marginTop: "120px", position: "relative", boxSizing: "border-box", width: "1440px", padding: "0 96px 120px", backgroundColor: "#141a14", paddingTop: "120px", borderRadius: "64px", backgroundImage: "none", overflow: "hidden", isolation: "isolate", zIndex: "1" }}>
+    <section className="sec" id="services" style={{ marginTop: "120px", position: "relative", boxSizing: "border-box", width: "100%", padding: "0 96px 120px", backgroundColor: "#141a14", paddingTop: "120px", borderRadius: "64px", backgroundImage: "none", overflow: "hidden", isolation: "isolate", zIndex: "1" }}>
       <div aria-hidden="true" style={{ position: "absolute", zIndex: "-1", left: "-300px", bottom: "-200px", width: "720px", height: "720px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.18), rgba(210,245,63,0))", pointerEvents: "none" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(60% 65% at 100% 30%, #000 0%, transparent 75%)", maskImage: "radial-gradient(60% 65% at 100% 30%, #000 0%, transparent 75%)", pointerEvents: "none" }}></div>
-      <h2 style={{ margin: "0 auto", maxWidth: "1000px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff", textAlign: "center" }}>
+      <h2 className="h2x" style={{ margin: "0 auto", maxWidth: "1000px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff", textAlign: "center" }}>
         Наші послуги
       </h2>
-      <p style={{ margin: "24px auto 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", lineHeight: "30px", fontWeight: "500", color: "#c9ccc4", textAlign: "center" }}>
+      <p className="lead-lg" style={{ margin: "24px auto 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", lineHeight: "30px", fontWeight: "500", color: "#c9ccc4", textAlign: "center" }}>
         Проєктуємо інтерфейси й&nbsp;
         <b style={{ color: "#ffffff", fontWeight: "700" }}>
           втілюємо їх&nbsp;у&nbsp;робочий код
@@ -19,8 +19,8 @@ export default function Services() {
         </b>
         .
       </p>
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: "20px", marginTop: "64px" }}>
-        <div className="svc-card" style={{ gridColumn: "span 7", gridRow: "span 2", position: "relative", overflow: "hidden", borderRadius: "28px", background: "radial-gradient(120% 80% at 100% 0%, #26301f 0%, #141a14 55%)", border: "1px solid rgba(210,245,63,.28)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 0 60px rgba(210,245,63,.10), 0 24px 48px rgba(0,0,0,.35)", display: "flex", flexDirection: "column" }}>
+      <div className="svc-grid" style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: "20px", marginTop: "64px" }}>
+        <div className="svc-card svc-span7" style={{ gridColumn: "span 7", gridRow: "span 2", position: "relative", overflow: "hidden", borderRadius: "28px", background: "radial-gradient(120% 80% at 100% 0%, #26301f 0%, #141a14 55%)", border: "1px solid rgba(210,245,63,.28)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 0 60px rgba(210,245,63,.10), 0 24px 48px rgba(0,0,0,.35)", display: "flex", flexDirection: "column" }}>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -31,7 +31,7 @@ export default function Services() {
                 </svg>
               </span>
             </div>
-            <h3 style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "38px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
+            <h3 className="svc-h3-lg" style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "38px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
               Лендінги
             </h3>
             <p style={{ margin: "0", maxWidth: "460px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "500", color: "#c9ccc4" }}>
@@ -41,7 +41,7 @@ export default function Services() {
               </b>
               : від макета до&nbsp;публікації.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px", width: "493px" }}>
+            <div className="svc-chips-wide" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px", width: "493px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
                 Структура й&nbsp;тексти під&nbsp;заявки
               </span>
@@ -154,7 +154,7 @@ export default function Services() {
             </div>
           </div>
         </div>
-        <div className="svc-card" style={{ gridColumn: "span 5", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
+        <div className="svc-card svc-span5" style={{ gridColumn: "span 5", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -255,7 +255,7 @@ export default function Services() {
             </div>
           </div>
         </div>
-        <div className="svc-card" style={{ gridColumn: "span 5", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, #DDF85E 0%, #D2F53F 60%, #c4ea2c 100%)", border: "1px solid rgba(255,255,255,.55)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 0 60px rgba(210,245,63,.25), 0 24px 48px rgba(0,0,0,.30)", display: "flex", flexDirection: "column" }}>
+        <div className="svc-card svc-span5" style={{ gridColumn: "span 5", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, #DDF85E 0%, #D2F53F 60%, #c4ea2c 100%)", border: "1px solid rgba(255,255,255,.55)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 0 60px rgba(210,245,63,.25), 0 24px 48px rgba(0,0,0,.30)", display: "flex", flexDirection: "column" }}>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -362,7 +362,7 @@ export default function Services() {
             <img src="/img/glass-cube.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "8px", top: "-4px", width: "74px", transform: "rotate(10deg)", filter: "drop-shadow(0 12px 16px rgba(60,70,20,.25))", zIndex: "5" }} />
           </div>
         </div>
-        <div className="svc-card" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
+        <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -435,7 +435,7 @@ export default function Services() {
             <img src="/img/sphere.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "8%", bottom: "6px", width: "64px", filter: "drop-shadow(0 12px 16px rgba(60,70,20,.25))", zIndex: "4" }} />
           </div>
         </div>
-        <div className="svc-card" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
+        <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -504,7 +504,7 @@ export default function Services() {
             </div>
           </div>
         </div>
-        <div className="svc-card" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
+        <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -543,7 +543,7 @@ export default function Services() {
                   </svg>
                 </div>
                 <div>
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30px", lineHeight: "1", fontWeight: "800", letterSpacing: "-0.04em", color: "#121611" }}>
+                  <span className="svc-cta-title" style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30px", lineHeight: "1", fontWeight: "800", letterSpacing: "-0.04em", color: "#121611" }}>
                     Aa
                   </span>
                   <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8px", fontWeight: "600", color: "#8b8e85" }}>
@@ -582,7 +582,7 @@ export default function Services() {
             <img src="/img/star.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "30px", bottom: "6px", width: "44px", transform: "rotate(16deg)", filter: "drop-shadow(0 8px 12px rgba(120,160,10,.35))" }} />
           </div>
         </div>
-        <div style={{ gridColumn: "span 12", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "32px", padding: "36px 40px", borderRadius: "28px", background: "rgba(255,255,255,.04)", border: "1.5px dashed rgba(255,255,255,.22)" }}>
+        <div className="svc-cta" style={{ gridColumn: "span 12", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "32px", padding: "36px 40px", borderRadius: "28px", background: "rgba(255,255,255,.04)", border: "1.5px dashed rgba(255,255,255,.22)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
             <span style={{ width: "64px", height: "64px", borderRadius: "20px", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center", flex: "none", boxShadow: "0 10px 24px rgba(150,190,20,.28)" }}>
               <svg width="28" height="28" viewBox="0 0 24 24" fill="#121611" aria-hidden="true">
@@ -590,7 +590,7 @@ export default function Services() {
               </svg>
             </span>
             <div>
-              <b style={{ display: "block", marginBottom: "10px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30px", lineHeight: "1.15", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff" }}>
+              <b className="svc-cta-title" style={{ display: "block", marginBottom: "10px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30px", lineHeight: "1.15", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff" }}>
                 Не&nbsp;знайшли свою задачу?
               </b>
               <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "500", color: "#b9bdb3" }}>
@@ -606,7 +606,7 @@ export default function Services() {
               </span>
             </div>
           </div>
-          <a href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#D2F53F", color: "#121611" }}>
+          <a className="btn-xl" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#D2F53F", color: "#121611" }}>
             <span>
               Обговорити проєкт
             </span>

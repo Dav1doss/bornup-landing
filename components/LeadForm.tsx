@@ -92,7 +92,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
           </button>
         ))}
       </div>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 16px" }}>
+      <div className="lead-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 16px" }}>
         <label style={{ display: "block", marginTop: 18 }}>
           <span style={label}>Імʼя{star}</span>
           <input className="lead-input" name="name" required autoComplete="name" placeholder="Як до вас звертатися" style={field} />

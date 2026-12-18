@@ -22,6 +22,11 @@ The design lives on a Claude Design canvas: artboards `Design-Landing.dc.html` (
 - `components/LeadForm.tsx` posts to `/api/lead`, which forwards the lead to Telegram and/or SMTP. See `.env.example`.
 - Selectors like `[style*="…"]` do not work, because React serialises inline styles differently. Use class names for CSS hooks (see `app/design.css`).
 
+## Responsive
+
+Breakpoints: desktop ≥ 1200px (the design, fluid up to 1440px), tablet 768–1199px, mobile < 768px.
+All tablet/mobile rules live in `app/responsive.css`. Because sections use inline styles, overrides there use `!important` and target class hooks (`.sec`, `.h2x`, `.svc-grid`, `.case-mock`, …) added to the section markup. The header (`components/SiteHeader.tsx`) and hero (`components/sections/Hero.tsx`) use classes only.
+
 ## Next steps
 
-Mobile layout. Today `FitWidth` scales the 1440 px layout down. Then add a `/privacy` page, real social links and final FAQ copy.
+Add a `/privacy` page, real social links and final FAQ copy.
