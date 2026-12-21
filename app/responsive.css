@@ -778,3 +778,8 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .rev-head { display: contents !important; text-align: center; }
   .rev-nav { order: 1; justify-content: center; margin-top: 24px; }
 }
+
+/* ---------- Phones: fewer services in the bottom form (the popup keeps them, cards preselect them) ---------- */
+@media (max-width: 767px) {
+  #start .lf-chip:is([data-chip="Новий продукт"], [data-chip="UI/UX"]) { display: none; }
+}

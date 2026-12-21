@@ -240,7 +240,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
         aria-describedby={errors.services ? `lf-services-${uid}` : undefined}
       >
         {SERVICES.map((s) => (
-          <button type="button" key={s} onClick={() => toggle(s)} role="radio" aria-checked={services.includes(s)} className={`lf-chip${services.includes(s) ? " is-on" : ""}`}>
+          <button type="button" key={s} data-chip={s} onClick={() => toggle(s)} role="radio" aria-checked={services.includes(s)} className={`lf-chip${services.includes(s) ? " is-on" : ""}`}>
             {s}
           </button>
         ))}
