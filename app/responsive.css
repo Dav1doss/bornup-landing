@@ -436,7 +436,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .proc-h3, .proc-card h3 { font-size: 28px !important; }
   .proc-mock { max-width: none; }
 
-  .rev-head > div:last-child { display: none !important; }
   .rev-grid { margin-top: 40px !important; margin-left: -20px; margin-right: -20px; padding: 0 20px 8px; gap: 14px !important; }
   .rev-card { flex-basis: 86%; }
 
@@ -771,4 +770,11 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* ---------- Phones: tool logos always in their brand colour (no hover there) ---------- */
 @media (max-width: 767px) {
   .stack .stack__card li svg { color: var(--brand); }
+}
+
+/* ---------- Phones: reviews heading centred, slider arrows below the cards ---------- */
+@media (max-width: 767px) {
+  #reviews { display: flex; flex-direction: column; }
+  .rev-head { display: contents !important; text-align: center; }
+  .rev-nav { order: 1; justify-content: center; margin-top: 24px; }
 }
