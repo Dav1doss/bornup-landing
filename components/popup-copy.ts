@@ -1,13 +1,16 @@
 /**
- * Popup headline and subtitle per service / direction. Every version keeps the two promises:
+ * Popup headline and subtitle. The general popup (DEFAULT_COPY) simply invites to talk.
+ * The versions per service / direction keep the two promises:
  * a free consultation and a clickable prototype in 24 hours.
  * Keys are the `data-topic` values on service cards and on the «Про нас» direction chips.
  */
 export type PopupCopy = {
   /** Two lines of the headline. */
-  title: [string, string];
+  title: [string, string?];
   /** What we do at the consultation, after «Безкоштовна консультація:». Keep it short: the subtitle must fit in two lines. */
   consult: string;
+  /** Replaces the whole «Безкоштовна консультація: …» subtitle. */
+  sub?: string;
   /** Kept for reference; not shown, to keep the subtitle to two lines. */
   proto: string;
   /** Short name used in the lead source sent to Telegram / email. */
@@ -15,8 +18,9 @@ export type PopupCopy = {
 };
 
 export const DEFAULT_COPY: PopupCopy = {
-  title: ["Прототип вашого сайту", "за 24 години"],
-  consult: "оцінимо задачу, строки й бюджет",
+  title: ["Хочете обговорити проєкт?"],
+  consult: "",
+  sub: "Заповніть форму\u00a0— і\u00a0ми звʼяжемося з\u00a0вами для обговорення деталей",
   proto: "",
   name: "Обговорити проєкт",
 };

@@ -56,16 +56,10 @@ export default function Start() {
         <div style={{ position: "relative" }}>
           <div className="start-form" style={{ boxSizing: "border-box", padding: "44px", background: "linear-gradient(160deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 100%)", border: "1px solid rgba(255,255,255,.16)", borderRadius: "28px", boxShadow: "inset 0 1px 0 rgba(255,255,255,.22), 0 30px 60px rgba(0,0,0,.35)", backdropFilter: "blur(22px)", WebkitBackdropFilter: "blur(22px)" }}>
             <h3 style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30px", lineHeight: "1.2", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff", textAlign: "center" }}>
-              Прототип вашого сайту
-              <br />
-              за&nbsp;24&nbsp;години
+              Хочете обговорити проєкт?
             </h3>
-            <p style={{ margin: "12px 0 28px", maxWidth: "512px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", lineHeight: "23px", fontWeight: "500", color: "#b9bdb3", textAlign: "center" }}>
-              Залиште контакти&nbsp;— за&nbsp;20&nbsp;хвилин{" "}
-              <b style={{ color: "#ffffff" }}>
-                безкоштовної консультації
-              </b>
-              {" "}оцінимо задачу, строки й&nbsp;бюджет, а&nbsp;наступного дня покажемо клікабельний прототип.
+            <p style={{ margin: "12px auto 28px", maxWidth: "512px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", lineHeight: "23px", fontWeight: "500", color: "#b9bdb3", textAlign: "center" }}>
+              Заповніть форму&nbsp;— і&nbsp;ми звʼяжемося з&nbsp;вами для обговорення деталей
             </p>
             <LeadForm align="left" source="Секція «Розкажіть про вашу ідею»" />
           </div>

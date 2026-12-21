@@ -93,16 +93,24 @@ export function PopupProvider({ children }: { children: ReactNode }) {
             </button>
             <h3 id="popup-title" style={{ margin: 0, fontFamily: F, fontSize: 30, lineHeight: 1.2, fontWeight: 800, letterSpacing: "-0.03em", color: "#ffffff", textAlign: "center" }}>
               {copy.title[0]}
-              <br />
-              {copy.title[1]}
+              {copy.title[1] && (
+                <>
+                  <br />
+                  {copy.title[1]}
+                </>
+              )}
             </h3>
             <p className="pop-sub" style={{ margin: "12px auto 28px", maxWidth: 512, fontFamily: F, fontSize: 15, lineHeight: "23px", fontWeight: 500, color: "#b9bdb3", textAlign: "center" }}>
-              <span className="pop-sub__full">
-                <b style={{ color: "#ffffff" }}>Безкоштовна консультація:</b> {copy.consult}. Клікабельний прототип&nbsp;— <b style={{ color: "#ffffff" }}>за&nbsp;24&nbsp;години</b>.
-              </span>
-              <span className="pop-sub__short">
-                <b style={{ color: "#ffffff" }}>Безкоштовна консультація</b> і&nbsp;прототип <b style={{ color: "#ffffff" }}>за&nbsp;24&nbsp;години</b>.
-              </span>
+              {copy.sub ?? (
+                <>
+                  <span className="pop-sub__full">
+                    <b style={{ color: "#ffffff" }}>Безкоштовна консультація:</b> {copy.consult}. Клікабельний прототип&nbsp;— <b style={{ color: "#ffffff" }}>за&nbsp;24&nbsp;години</b>.
+                  </span>
+                  <span className="pop-sub__short">
+                    <b style={{ color: "#ffffff" }}>Безкоштовна консультація</b> і&nbsp;прототип <b style={{ color: "#ffffff" }}>за&nbsp;24&nbsp;години</b>.
+                  </span>
+                </>
+              )}
             </p>
             <LeadForm align="center" note={false} source={topic ? `Попап «${copy.name}»` : "Попап «Обговорити проєкт»"} />
           </div>
