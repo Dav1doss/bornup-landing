@@ -23,7 +23,7 @@
   max-width: 1440px;
   margin: 0 auto;
   height: 80px;
-  padding: 0 60px 0 97px;
+  padding: 0 64px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
@@ -160,7 +160,7 @@
   box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(440px, 42.4vw, 610px);
-  padding: 0 60px 0 94px;
+  padding: 0 64px;
 }
 .hero__text { position: relative; z-index: 2; }
 .hero__title { margin: 0; color: #121611; font-weight: 800; }
@@ -251,7 +251,7 @@
   position: relative;
   z-index: 2;
   list-style: none;
-  margin: auto max(101px, calc((100% - 1440px) / 2 + 101px)) 43px max(95px, calc((100% - 1440px) / 2 + 95px));
+  margin: auto max(64px, calc((100% - 1440px) / 2 + 64px)) 43px max(64px, calc((100% - 1440px) / 2 + 64px));
   padding: 20px 0 0;
   border-top: 1px solid #e0dbd0;
   display: flex;
@@ -513,7 +513,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 @media (max-width: 767px) { .rev-grid { --fade: 20px; scroll-padding: 0 20px; } }
 
 /* Footer background runs edge to edge; its content stays in the 1440 column. */
-@media (min-width: 1200px) { .foot { padding-left: max(96px, calc((100% - 1248px) / 2)) !important; padding-right: max(96px, calc((100% - 1248px) / 2)) !important; } }
+@media (min-width: 1200px) { .foot { padding-left: max(64px, calc((100% - 1312px) / 2)) !important; padding-right: max(64px, calc((100% - 1312px) / 2)) !important; } }
 /* SEO text: light, barely visible scrollbar */
 .seo-scroll::-webkit-scrollbar { width: 6px; }
 .seo-scroll::-webkit-scrollbar-track { background: transparent; }
@@ -629,6 +629,14 @@ section[id], header[id] { scroll-margin-top: 80px; }
 @media (max-width: 767px) { #cases .h2x + p br { display: none; } }
 
 /* «Розкажіть про вашу ідею»: the dark plate is as wide as the «Наші послуги» block (12px from the screen edges, max 1416px). */
-#start .start-plate { margin-left: -84px !important; margin-right: -84px !important; }
+#start .start-plate { margin-left: -52px !important; margin-right: -52px !important; }
 @media (max-width: 1199px) { #start .start-plate { margin-left: -28px !important; margin-right: -28px !important; } }
 @media (max-width: 767px) { #start .start-plate { margin-left: -8px !important; margin-right: -8px !important; } }
+
+/* Desktop side padding of the content: 64px from the screen edge (was 96). */
+@media (min-width: 1200px) {
+  .sec { padding-left: 64px !important; padding-right: 64px !important; }
+  #services { padding-left: 52px !important; padding-right: 52px !important; }
+  .about { margin-left: 64px !important; margin-right: 64px !important; }
+  #start .start-plate { padding-left: 52px !important; padding-right: 52px !important; }
+}
