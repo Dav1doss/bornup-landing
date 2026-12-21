@@ -6,7 +6,9 @@ export default function Footer() {
       <div aria-hidden="true" style={{ position: "absolute", right: "-180px", top: "-220px", width: "620px", height: "620px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.22), rgba(210,245,63,0))" }}></div>
       <div className="foot-grid" style={{ position: "relative", display: "grid", gridTemplateColumns: "1.4fr 0.9fr 0.9fr 1.1fr", gap: "48px", paddingBottom: "64px", borderBottom: "1px solid rgba(255,255,255,.12)" }}>
         <div>
-          <img src="/img/logo-light.svg" alt="BornUp" style={{ display: "block", width: "200px", height: "auto" }} />
+          <a href="/" className="foot-logo" aria-label="BornUp — на головну" style={{ display: "block", width: "200px", maxWidth: "100%" }}>
+            <img src="/img/logo-light.svg" alt="BornUp" style={{ display: "block", width: "100%", height: "auto" }} />
+          </a>
           <p style={{ margin: "24px 0 0", maxWidth: "320px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#b9bdb3" }}>
             Цифрова продуктова студія: від ідеї до&nbsp;продукту, готового до&nbsp;зростання.
           </p>

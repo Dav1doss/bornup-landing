@@ -677,7 +677,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* Phones: everything in the footer is centred on the vertical axis. */
 @media (max-width: 767px) {
   .foot-grid > * { text-align: center; align-items: center !important; }
-  .foot-grid img { margin-left: auto !important; margin-right: auto !important; }
+  .foot-grid .foot-logo { margin-left: auto !important; margin-right: auto !important; }
   .foot-grid p { margin-left: auto !important; margin-right: auto !important; }
   footer .flink { justify-content: center; }
   footer .flink .fdot { display: none; }

@@ -65,7 +65,7 @@ export default function SiteHeader() {
   return (
     <div className={`site-header${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="site-header__bar">
-        <a href="/#top" className="site-header__logo" aria-label="BornUp — на головну" onClick={() => setOpen(false)}>
+        <a href="/" className="site-header__logo" aria-label="BornUp — на головну" onClick={() => setOpen(false)}>
           <img src={open ? "/img/logo-light.svg" : "/img/logo.svg"} alt="BornUp" />
         </a>
         <nav className="site-header__nav" aria-label="Основне меню">
