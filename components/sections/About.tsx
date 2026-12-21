@@ -1,4 +1,39 @@
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
+/** Direction chips: each opens the lead popup with its own copy (`data-topic`). */
+function Directions({ tabIndex }: { tabIndex?: number }) {
+  return (
+    <>
+      <a href="#contact" tabIndex={tabIndex} className="dir-chip" data-topic="strategy" data-service={"Новий продукт"} style={{ "--i": "0", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        Продуктова стратегія
+      </a>
+      <a href="#contact" tabIndex={tabIndex} className="dir-chip" data-topic="uiux" data-service={"UI/UX"} style={{ "--i": "1", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        UI/UX дизайн
+      </a>
+      <a href="#contact" tabIndex={tabIndex} className="dir-chip" data-topic="sites" data-service={"Лендінг або\u00a0сайт"} style={{ "--i": "2", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        Вебсайти й&nbsp;лендінги
+      </a>
+      <a href="#contact" tabIndex={tabIndex} className="dir-chip" data-topic="saas" data-service={"UI/UX"} style={{ "--i": "3", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        Вебсервіси та&nbsp;SaaS
+      </a>
+      <a href="#contact" tabIndex={tabIndex} className="dir-chip" data-topic="mobile" data-service={"Мобільний застосунок"} style={{ "--i": "4", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        Мобільні застосунки
+      </a>
+      <a href="#contact" tabIndex={tabIndex} className="dir-chip" data-topic="design-system" data-service={"UI/UX"} style={{ "--i": "5", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        Дизайн-системи
+      </a>
+      <a href="#contact" tabIndex={tabIndex} className="dir-chip" data-topic="branding" data-service={"Аудит і\u00a0брендинг"} style={{ "--i": "6", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        Брендинг
+      </a>
+      <a href="#contact" tabIndex={tabIndex} className="dir-chip" data-topic="seo" data-service={"Лендінг або\u00a0сайт"} style={{ "--i": "7", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        SEO й&nbsp;аналітика
+      </a>
+      <a href="#contact" tabIndex={tabIndex} className="dir-chip" data-topic="support" style={{ "--i": "8", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        Підтримка після запуску
+      </a>
+    </>
+  );
+}
+
 export default function About() {
   return (
     <div data-dc-group="" style={{ boxSizing: "border-box" }}>
@@ -28,35 +63,15 @@ export default function About() {
             </div>
             <img className="about__logo" src="/img/logo.svg" alt="BornUp" style={{ display: "block", width: "250px", height: "90px", opacity: "1" }} />
           </div>
-          <div style={{ position: "relative", marginTop: "68px" }}>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-              <a href="#contact" className="dir-chip" data-topic="strategy" data-service={"Новий продукт"} style={{ "--i": "0", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-                Продуктова стратегія
-              </a>
-              <a href="#contact" className="dir-chip" data-topic="uiux" data-service={"UI/UX"} style={{ "--i": "1", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-                UI/UX дизайн
-              </a>
-              <a href="#contact" className="dir-chip" data-topic="sites" data-service={"Лендінг або\u00a0сайт"} style={{ "--i": "2", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-                Вебсайти й&nbsp;лендінги
-              </a>
-              <a href="#contact" className="dir-chip" data-topic="saas" data-service={"UI/UX"} style={{ "--i": "3", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-                Вебсервіси та&nbsp;SaaS
-              </a>
-              <a href="#contact" className="dir-chip" data-topic="mobile" data-service={"Мобільний застосунок"} style={{ "--i": "4", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-                Мобільні застосунки
-              </a>
-              <a href="#contact" className="dir-chip" data-topic="design-system" data-service={"UI/UX"} style={{ "--i": "5", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-                Дизайн-системи
-              </a>
-              <a href="#contact" className="dir-chip" data-topic="branding" data-service={"Аудит і\u00a0брендинг"} style={{ "--i": "6", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-                Брендинг
-              </a>
-              <a href="#contact" className="dir-chip" data-topic="seo" data-service={"Лендінг або\u00a0сайт"} style={{ "--i": "7", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-                SEO й&nbsp;аналітика
-              </a>
-              <a href="#contact" className="dir-chip" data-topic="support" style={{ "--i": "8", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-                Підтримка після запуску
-              </a>
+          <div className="about__dirs" style={{ position: "relative", marginTop: "68px" }}>
+            {/* phones: one moving line; the second, hidden-from-AT copy makes the loop seamless */}
+            <div className="about__track">
+              <div className="about__set" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
+                <Directions />
+              </div>
+              <div className="about__set about__set--copy" aria-hidden="true">
+                <Directions tabIndex={-1} />
+              </div>
             </div>
           </div>
         </div>

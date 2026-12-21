@@ -11,7 +11,6 @@ import Faq from "@/components/sections/Faq";
 import Start from "@/components/sections/Start";
 import Seo from "@/components/sections/Seo";
 import Footer from "@/components/sections/Footer";
-import MobileCta from "@/components/MobileCta";
 
 const F = "'Montserrat', 'Onest', sans-serif";
 
@@ -35,7 +34,6 @@ export default function Home() {
         </main>
       </div>
       <Footer />
-      <MobileCta />
     </>
   );
 }
