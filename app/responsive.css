@@ -716,3 +716,10 @@ section[id], header[id] { scroll-margin-top: 80px; }
 @media (max-width: 767px) {
   #services { margin-left: 0 !important; margin-right: 0 !important; padding-left: 12px !important; padding-right: 12px !important; }
 }
+
+/* ---------- Phones: «Хочете такий самий результат?» centred ---------- */
+@media (max-width: 767px) {
+  .cta-plate { text-align: center; }
+  .cta-plate p { margin-left: auto !important; margin-right: auto !important; text-wrap: balance; }
+  .cta-row { align-items: center !important; }
+}
