@@ -8,7 +8,7 @@ export default function Start() {
         <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px" }}></div>
         <div aria-hidden="true" style={{ position: "absolute", right: "-180px", top: "-220px", width: "620px", height: "620px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.30), rgba(210,245,63,0))" }}></div>
         <div aria-hidden="true" style={{ position: "absolute", left: "-160px", bottom: "-200px", width: "560px", height: "560px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.28), rgba(210,245,63,0))" }}></div>
-        <div style={{ position: "relative" }}>
+        <div className="start-text" style={{ position: "relative" }}>
           <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
             Розкажіть
             <br />
@@ -48,7 +48,7 @@ export default function Start() {
                 <path d="M4 5h16v11H9l-5 4z" />
               </svg>
             </span>
-            Viber / WhatsApp +380 00 000 00 00
+            Viber / WhatsApp +380&nbsp;00&nbsp;000&nbsp;00&nbsp;00
           </a>
         </div>
         <div style={{ position: "relative" }}>

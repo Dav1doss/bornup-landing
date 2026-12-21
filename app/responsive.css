@@ -732,3 +732,17 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .proc-stage .proc-card p { margin-top: 8px !important; }
   .proc-stage .proc-card p + div { margin-top: 14px !important; }
 }
+
+/* ---------- Phones: «Розкажіть про вашу ідею» centred: heading, form, then the contacts ---------- */
+@media (max-width: 767px) {
+  #start .start-plate { gap: 0 !important; grid-template-columns: minmax(0, 1fr) !important; }
+  #start .start-form { margin: 0 auto; }
+  #start .start-text { display: contents; text-align: center; }
+  #start .start-text > * { position: relative; text-align: center; }
+  #start .start-text > h2 + p { margin: 14px auto 28px !important; text-wrap: balance; }
+  #start .start-plate > div:has(> .start-form) { order: 1; min-width: 0; }
+  #start .start-text > h2 ~ p:not(h2 + p), #start .start-text > .clink { order: 2; }
+  #start .start-text > h2 ~ p:not(h2 + p) { margin-top: 32px !important; }
+  #start .clink { margin-left: auto !important; margin-right: auto !important; gap: 10px !important; font-size: min(15px, 3.6vw) !important; }
+  #start .clink > span:first-child { flex: none; width: 36px !important; height: 36px !important; }
+}
