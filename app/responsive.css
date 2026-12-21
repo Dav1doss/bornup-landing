@@ -294,7 +294,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 
   .sec { padding-left: 40px !important; padding-right: 40px !important; }
   #services { padding-top: 96px !important; padding-bottom: 96px !important; }
-  #cases { padding-top: 160px !important; padding-bottom: 96px !important; }
+  #cases { padding-top: 296px !important; padding-bottom: 96px !important; }
   #cta-cases, #reviews, #faq { padding-top: 96px !important; padding-bottom: 96px !important; }
   #process { padding-bottom: 96px !important; }
   .foot { padding-top: 80px !important; }
@@ -388,7 +388,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 
   .sec { padding-left: 20px !important; padding-right: 20px !important; }
   #services { margin-top: 72px !important; padding-top: 72px !important; padding-bottom: 72px !important; border-radius: 32px !important; }
-  #cases { margin-top: -32px !important; padding-top: 104px !important; padding-bottom: 72px !important; border-radius: 0 0 32px 32px !important; }
+  #cases { margin-top: -120px !important; padding-top: 192px !important; background-image: linear-gradient(to bottom, #f3efe9 0, #f3efe9 60px, #ffffff 200px) !important; padding-bottom: 72px !important; border-radius: 0 0 32px 32px !important; }
   #cta-cases { padding-top: 72px !important; padding-bottom: 72px !important; }
   #process { padding-top: 48px !important; padding-bottom: 72px !important; border-radius: 32px !important; }
   #reviews, #faq { padding-top: 72px !important; padding-bottom: 72px !important; }
