@@ -23,7 +23,7 @@ export default function MobileCta() {
   }, []);
   return (
     <div className={`mcta${hidden ? " is-hidden" : ""}`} aria-hidden={hidden}>
-      <a className="btn-lime-pill mcta__btn" href="#contact" tabIndex={hidden ? -1 : 0}>
+      <a className="btn-dark mcta__btn" href="#contact" tabIndex={hidden ? -1 : 0}>
         <span>Обговорити проєкт</span>
         <span className="btn-dot" aria-hidden="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>

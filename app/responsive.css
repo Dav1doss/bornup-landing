@@ -656,6 +656,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
     -webkit-mask-image: linear-gradient(to top, #000 55%, transparent); mask-image: linear-gradient(to top, #000 55%, transparent);
   }
   .mcta.is-hidden { opacity: 0; translate: 0 24px; pointer-events: none; }
-  .mcta__btn { width: 100%; max-width: 420px; height: 56px; justify-content: space-between; text-decoration: none; padding: 0 8px 0 24px; font-size: 16px; }
-  .mcta__btn .btn-dot { width: 40px; height: 40px; }
+  /* same size and look as the hero button on phones */
+  .mcta .mcta__btn { height: 58px !important; gap: 14px !important; padding: 0 7px 0 24px !important; font-size: 17px !important; font-weight: 600 !important; text-decoration: none; }
+  .mcta .mcta__btn .btn-dot { width: 44px !important; height: 44px !important; }
 }
