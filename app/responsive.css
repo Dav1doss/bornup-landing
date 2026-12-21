@@ -627,3 +627,8 @@ section[id], header[id] { scroll-margin-top: 80px; }
   footer p { font-size: 15px !important; line-height: 23px !important; }
 }
 @media (max-width: 767px) { #cases .h2x + p br { display: none; } }
+
+/* «Розкажіть про вашу ідею»: the dark plate is as wide as the «Наші послуги» block (12px from the screen edges, max 1416px). */
+#start .start-plate { margin-left: -84px !important; margin-right: -84px !important; }
+@media (max-width: 1199px) { #start .start-plate { margin-left: -28px !important; margin-right: -28px !important; } }
+@media (max-width: 767px) { #start .start-plate { margin-left: -8px !important; margin-right: -8px !important; } }
