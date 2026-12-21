@@ -19,7 +19,11 @@ export default function Faq() {
                 <b style={{ color: "#121611" }}>
                   безкоштовну консультацію
                 </b>
-                , де ми обговоримо ваше питання та&nbsp;підберемо найкраще рішення.
+                ,
+                <br />
+                де ми обговоримо ваше питання
+                <br />
+                та&nbsp;підберемо найкраще рішення.
               </p>
               <a className="btn-pill btn-outline faq-cta" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "52px", boxSizing: "border-box", padding: "0 6px 0 24px", borderRadius: "999px", border: "1px solid rgba(18,22,17,.18)", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap", background: "transparent", color: "#121611" }}>
                 <span>
