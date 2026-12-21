@@ -33,7 +33,7 @@ export default function Stack() {
         <h2 className="h2x" style={{ margin: 0, fontSize: "68px", lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.035em", color: "#121611" }}>
           Інструменти,
           <br />
-          з&nbsp;якими ми працюємо
+          які ми використовуємо
         </h2>
         <p className="stack__lead">
           Сучасний стек і&nbsp;AI прискорюють роботу, а&nbsp;за&nbsp;якість відповідають люди. Тому прототип&nbsp;— <b>за&nbsp;24&nbsp;години</b>, а&nbsp;код&nbsp;— без&nbsp;втрат дизайну.
