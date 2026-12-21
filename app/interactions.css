@@ -237,7 +237,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 
 /* about: direction chips open the popup; no shadows */
 .dir-chip { box-shadow: none !important; transition: background-color .25s var(--t-out), border-color .25s var(--t-out), scale .15s var(--t-out); }
-@media (hover: hover) { .dir-chip:hover { background-color: #f3efe9 !important; border-color: #cfc9bc !important; } }
+@media (hover: hover) { .dir-chip:hover { border-color: #b9b3a6 !important; } }
 .dir-chip:active { scale: .96; }
 .dir-chip:focus-visible { border-radius: 999px; }
 
