@@ -17,8 +17,8 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
+      <Hero />
       <div className="page" style={{ background: "#f3efe9", fontFamily: F, color: "#121611" }}>
-        <Hero />
         <main style={{ borderRadius: 64 }}>
           <About />
           <Services />

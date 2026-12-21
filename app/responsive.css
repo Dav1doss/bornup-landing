@@ -141,14 +141,19 @@
   pointer-events: none;
   background-image: linear-gradient(rgba(18,22,17,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.08) 1px, transparent 1px);
   background-size: 80px 80px;
-  background-position: 39px 39px;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 600px, transparent 680px), radial-gradient(792px 607px at 72% 404px, #000 20%, transparent 80%);
+  background-position: calc(50% - 720px + 39px) 39px;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 600px, transparent 680px), radial-gradient(792px 607px at calc(50% + 317px) 404px, #000 20%, transparent 80%);
   -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to bottom, #000 0, #000 600px, transparent 680px), radial-gradient(792px 607px at 72% 404px, #000 20%, transparent 80%);
+  mask-image: linear-gradient(to bottom, #000 0, #000 600px, transparent 680px), radial-gradient(792px 607px at calc(50% + 317px) 404px, #000 20%, transparent 80%);
   mask-composite: intersect;
 }
+/* The hero background runs edge to edge on any screen; its content stays in the 1440 column. */
 .hero__inner {
   position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  box-sizing: border-box;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(440px, 42.4vw, 610px);
   padding: 0 60px 0 94px;
@@ -241,7 +246,7 @@
 .hero__stats {
   position: relative;
   list-style: none;
-  margin: auto 101px 43px 95px;
+  margin: auto max(101px, calc((100% - 1440px) / 2 + 101px)) 43px max(95px, calc((100% - 1440px) / 2 + 95px));
   padding: 20px 0 0;
   border-top: 1px solid #e0dbd0;
   display: flex;
