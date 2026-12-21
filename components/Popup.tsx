@@ -84,10 +84,10 @@ export function PopupProvider({ children }: { children: ReactNode }) {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
             <h3 id="popup-title" style={{ margin: 0, fontFamily: F, fontSize: 30, lineHeight: 1.2, fontWeight: 800, letterSpacing: "-0.03em", color: "#ffffff", textAlign: "center" }}>
-              Отримайте план<br />вашого продукту
+              Прототип вашого сайту<br />за&nbsp;24&nbsp;години
             </h3>
             <p style={{ margin: "12px auto 28px", maxWidth: 512, fontFamily: F, fontSize: 15, lineHeight: "23px", fontWeight: 500, color: "#b9bdb3", textAlign: "center" }}>
-              Залиште контакти&nbsp;— на&nbsp;<b style={{ color: "#ffffff" }}>безкоштовній консультації</b> покажемо, як&nbsp;запустити ідею швидше й&nbsp;без&nbsp;зайвих витрат.
+              Залиште контакти&nbsp;— за&nbsp;20&nbsp;хвилин <b style={{ color: "#ffffff" }}>безкоштовної консультації</b> оцінимо задачу, строки й&nbsp;бюджет, а&nbsp;наступного дня покажемо клікабельний прототип.
             </p>
             <LeadForm align="center" source={service ? `Картка послуги «${service}»` : "Попап «Обговорити проєкт»"} initialService={service} />
           </div>

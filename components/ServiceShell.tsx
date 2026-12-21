@@ -8,8 +8,8 @@ export default function ServiceShell({ children }: { children: React.ReactNode }
       <SiteHeader />
       <div className="page svc-page">
         <main className="svc-main">{children}</main>
-        <Footer />
       </div>
+      <Footer />
     </>
   );
 }

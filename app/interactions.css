@@ -12,21 +12,34 @@
    Things that are not clickable get no hover at all.
    ===================================================================== */
 
-/* ---------- 1. pills ---------- */
-.btn-xl, .btn-pill, .hero__btn, .btn-lime, .btn-lime-pill, .site-header__cta, .st__ghost {
+/* ---------- 1. pills ----------
+   Black  (.btn-xl, .hero__btn, .btn-dark): the fill gets darker, the lime dot turns right.
+   Lime   (.btn-xl.is-lime, .btn-lime, .btn-lime-pill): the fill gets a touch darker, the dark dot turns right.
+   Outline (.btn-outline, .site-header__cta, .st__ghost): the fill stays; the dot turns lime and turns right.
+   No shadows on any button. */
+.btn-xl, .btn-pill, .hero__btn, .btn-lime, .btn-lime-pill, .site-header__cta, .st__ghost, .btn-dark {
   box-shadow: none !important;
-  transition: background-color .25s var(--t-out), color .25s var(--t-out), border-color .25s var(--t-out), box-shadow .25s var(--t-out), scale .15s var(--t-out) !important;
+  transition: background-color .25s var(--t-out), color .25s var(--t-out), border-color .25s var(--t-out), scale .15s var(--t-out) !important;
 }
 .btn-xl > span:last-child, .btn-pill > span:last-child, .hero__btn > span:last-child, .btn-lime > span:last-child,
 .btn-lime-pill > .btn-dot, .site-header__cta-dot { transition: rotate .45s var(--t-spring), background-color .25s, color .25s !important; }
 @media (hover: hover) {
-  /* buttons: no shadow on hover, the fill gets a touch darker and the arrow turns to the right */
-  .btn-xl:hover, .btn-pill:hover, .hero__btn:hover { background-color: #000000 !important; box-shadow: none !important; }
-  .btn-lime:hover, .btn-lime-pill:hover:not(:disabled) { background-color: #c2e52a !important; box-shadow: none !important; }
+  .btn-xl:not(.is-lime):hover, .hero__btn:hover, .btn-dark:hover { background-color: #000000 !important; }
+  .btn-xl.is-lime:hover, .btn-lime:hover, .btn-lime-pill:hover:not(:disabled) { background-color: #c2e52a !important; }
+  .btn-outline:hover { background-color: transparent !important; color: #121611 !important; }
+  .btn-outline:hover > span:last-child, .site-header__cta:hover .site-header__cta-dot { background-color: #D2F53F !important; color: #121611 !important; }
+  .site-header__cta:hover { background: transparent !important; color: #121611 !important; }
   .btn-xl:hover > span:last-child, .btn-pill:hover > span:last-child, .hero__btn:hover > span:last-child, .btn-lime:hover > span:last-child,
   .btn-lime-pill:hover:not(:disabled) > .btn-dot, .site-header__cta:hover .site-header__cta-dot { rotate: 45deg; }
 }
 .btn-xl:active, .btn-pill:active, .hero__btn:active, .btn-lime:active, .btn-lime-pill:active:not(:disabled), .site-header__cta:active, .st__ghost:active { scale: .97; }
+
+/* black pill used as a <button> (case «Детальніше») */
+.btn-dark {
+  all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 14px; height: 52px; padding: 0 7px 0 24px; border-radius: 999px;
+  background: #141a14; color: #fff; font: 700 15px 'Montserrat', 'Onest', sans-serif; cursor: pointer;
+}
+.btn-dark .btn-dot { width: 38px; height: 38px; background: #D2F53F; color: #121611; }
 
 /* ---------- focus ring (keyboard only) ---------- */
 a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:focus-visible {
@@ -37,18 +50,18 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 .flink:focus-visible, .legal__card a:focus-visible, .lf-consent a:focus-visible, .foot-bottom a:focus-visible { border-radius: 4px; }
 
 /* ---------- 2. round icon buttons ---------- */
+.fsoc > * { transition: scale .3s var(--t-spring); }
 .rb, .fsoc, .pop-close { transition: background-color .25s var(--t-out), color .25s, border-color .25s, scale .15s var(--t-out), translate .25s var(--t-spring) !important; }
 .rb > *, .rb { line-height: 1; }
 @media (hover: hover) {
   .rb:not(:disabled):hover { background-color: #fff !important; color: #121611 !important; border-color: #fff !important; }
-  .fsoc:hover { background-color: #D2F53F !important; color: #121611 !important; translate: 0 -3px; }
-  .fsoc:hover svg { stroke: #121611; color: #121611; }
-  .fsoc:hover > span { color: #121611 !important; }
+  .fsoc:hover { background-color: rgba(255,255,255,.16) !important; }
+  .fsoc:hover > * { scale: 1.15; }
   .pop-close:hover { background-color: rgba(255,255,255,.18) !important; }
 }
 .rb:not(:disabled):active, .fsoc:active, .pop-close:active { scale: .92; }
 .rb:disabled { cursor: default !important; }
-@media (max-width: 1199px) { .rb:disabled { opacity: .3; } }
+.rb:disabled { opacity: .3; }
 
 /* ---------- 3. text links ---------- */
 /* header nav: white pill on hover (from design), lime dot for the section on screen */
@@ -222,3 +235,9 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 .levitate.is-late { animation-duration: 5.2s; animation-delay: -2.3s; }
 @keyframes levitate { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
 @media (prefers-reduced-motion: reduce) { .levitate { animation: none; } }
+
+/* about: direction chips open the popup; no shadows */
+.dir-chip { box-shadow: none !important; transition: background-color .25s var(--t-out), border-color .25s var(--t-out), scale .15s var(--t-out); }
+@media (hover: hover) { .dir-chip:hover { background-color: #D2F53F !important; border-color: #D2F53F !important; } }
+.dir-chip:active { scale: .96; }
+.dir-chip:focus-visible { border-radius: 999px; }

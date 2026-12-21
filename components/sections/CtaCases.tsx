@@ -23,7 +23,7 @@ export default function CtaCases() {
             {" "}розберемо вашу задачу й&nbsp;покажемо, як&nbsp;досягти результату саме у&nbsp;вашій ніші.
           </p>
           <div className="cta-row" style={{ display: "flex", alignItems: "center", gap: "24px", marginTop: "36px" }}>
-            <a className="btn-xl" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#D2F53F", color: "#121611" }}>
+            <a className="btn-xl is-lime" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#D2F53F", color: "#121611" }}>
               <span>
                 Обговорити проєкт
               </span>
@@ -37,7 +37,7 @@ export default function CtaCases() {
             <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", lineHeight: "22px", fontWeight: "500", color: "#a9ada2" }}>
               20 хвилин, без зобовʼязань.
               <br />
-              Прототип&nbsp;— за&nbsp;24 години.
+              Прототип&nbsp;— <b style={{ color: "#ffffff", fontWeight: 700 }}>за&nbsp;24&nbsp;години</b>.
             </span>
           </div>
         </div>

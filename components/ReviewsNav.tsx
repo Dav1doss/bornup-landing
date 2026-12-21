@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-/** The review arrows scroll the cards when they don't all fit (tablet and mobile). On desktop all three are visible, so the arrows rest. */
+/** Review slider: the arrows move one card at a time and dim at either end. */
 export default function ReviewsNav() {
   useEffect(() => {
     const grid = document.querySelector<HTMLElement>(".rev-grid");
@@ -18,7 +18,8 @@ export default function ReviewsNav() {
     const go = (e: Event) => {
       const dir = Number((e.currentTarget as HTMLElement).dataset.dir);
       const card = grid.querySelector<HTMLElement>(".rev-card");
-      grid.scrollBy({ left: dir * ((card?.offsetWidth ?? grid.clientWidth) + 14), behavior: "smooth" });
+      const gap = parseFloat(getComputedStyle(grid).columnGap) || 0;
+      grid.scrollBy({ left: dir * ((card?.offsetWidth ?? grid.clientWidth) + gap), behavior: "smooth" });
     };
     btns.forEach((b) => b.addEventListener("click", go));
     grid.addEventListener("scroll", update, { passive: true });

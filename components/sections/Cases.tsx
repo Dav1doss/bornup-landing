@@ -1,4 +1,5 @@
 import CasesFit from "../CasesFit";
+import CaseModal from "../CaseModal";
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Cases() {
   return (
@@ -9,12 +10,13 @@ export default function Cases() {
         <h2 className="h2x" style={{ margin: "0", fontSize: "68px", lineHeight: "1.05", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
           Ідеї, втілені в&nbsp;життя
         </h2>
-        <p style={{ margin: "20px auto 0", maxWidth: "640px", fontSize: "19px", lineHeight: "29px", fontWeight: "500", color: "#55584f" }}>
-          Чотири проєкти, чотири ніші&nbsp;— і&nbsp;в&nbsp;кожному{" "}
+        <p style={{ margin: "20px auto 0", maxWidth: "720px", fontSize: "19px", lineHeight: "29px", fontWeight: "500", color: "#55584f" }}>
+          Чотири проєкти, чотири ніші&nbsp;— і&nbsp;в&nbsp;кожному
+          <br />
           <b style={{ color: "#121611" }}>
             вимірюваний результат
           </b>
-          {" "}для бізнесу.
+          {" "}для&nbsp;бізнесу.
         </p>
       </div>
       <div className="cz-row" style={{ display: "flex", gap: "56px", alignItems: "center", marginTop: "64px" }}>
@@ -96,9 +98,6 @@ export default function Cases() {
         </div>
         <div style={{ flex: "1", display: "flex", flexDirection: "column", justifyContent: "center", padding: "8px 8px", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <span style={{ width: "52px", height: "52px", flex: "none", borderRadius: "15px", background: "linear-gradient(135deg, #3d2b22, #9a6a46)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", fontWeight: "800", color: "#fff", boxShadow: "inset 0 1px 0 rgba(255,255,255,.25)" }}>
-              A
-            </span>
             <span style={{ display: "block" }}>
               <span style={{ display: "block", fontSize: "16px", fontWeight: "700", color: "#33362f" }}>
                 Інтернет-магазин
@@ -130,40 +129,22 @@ export default function Cases() {
               </span>
             </div>
           </div>
-          <div className="cz-metrics" style={{ display: "flex", gap: "14px", marginTop: "28px" }}>
-            <div style={{ flex: "1", padding: "18px 20px", borderRadius: "20px", background: "#141a14" }}>
-              <span style={{ display: "block", fontSize: "44px", lineHeight: ".9", fontWeight: "800", letterSpacing: "-0.045em", color: "#D2F53F" }}>
-                +212%
-              </span>
-              <span style={{ display: "block", marginTop: "8px", fontSize: "13.5px", fontWeight: "600", color: "#e6e8df" }}>
-                продажів за 3 міс.
-              </span>
-            </div>
-            <div style={{ flex: "1", padding: "18px 20px", borderRadius: "20px", background: "#f3efe9" }}>
-              <span style={{ display: "block", fontSize: "12.5px", fontWeight: "600", color: "#6d7068" }}>
-                конверсія кошика
-              </span>
-              <span style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "8px" }}>
-                <span style={{ fontSize: "20px", fontWeight: "700", color: "#a3a69d", textDecoration: "line-through" }}>
-                  1.8%
-                </span>
-                <svg width="20" height="12" viewBox="0 0 30 16" fill="none" stroke="#121611" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M2 8h26M22 2l6 6-6 6" />
+          <div style={{ marginTop: "28px" }}>
+            <button type="button" className="btn-pill btn-dark cz-more" data-case="aroma" aria-label="Детальніше про кейс Aroma">
+              <span>Детальніше</span>
+              <span aria-hidden="true" className="btn-dot">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
                 </svg>
-                <span style={{ fontSize: "28px", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
-                  4.6%
-                </span>
               </span>
-            </div>
+            </button>
           </div>
         </div>
       </div>
       <div className="cz-row" style={{ display: "flex", gap: "56px", alignItems: "center", marginTop: "72px" }}>
         <div style={{ flex: "1", display: "flex", flexDirection: "column", justifyContent: "center", padding: "8px 8px", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <span style={{ width: "52px", height: "52px", flex: "none", borderRadius: "15px", background: "linear-gradient(135deg, #1f4b5a, #5fa3a8)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", fontWeight: "800", color: "#fff", boxShadow: "inset 0 1px 0 rgba(255,255,255,.25)" }}>
-              L
-            </span>
             <span style={{ display: "block" }}>
               <span style={{ display: "block", fontSize: "16px", fontWeight: "700", color: "#33362f" }}>
                 Корпоративний сайт
@@ -195,31 +176,16 @@ export default function Cases() {
               </span>
             </div>
           </div>
-          <div className="cz-metrics" style={{ display: "flex", gap: "14px", marginTop: "28px" }}>
-            <div style={{ flex: "1", padding: "18px 20px", borderRadius: "20px", background: "#141a14" }}>
-              <span style={{ display: "block", fontSize: "44px", lineHeight: ".9", fontWeight: "800", letterSpacing: "-0.045em", color: "#D2F53F" }}>
-                +3.4×
-              </span>
-              <span style={{ display: "block", marginTop: "8px", fontSize: "13.5px", fontWeight: "600", color: "#e6e8df" }}>
-                записів онлайн
-              </span>
-            </div>
-            <div style={{ flex: "1", padding: "18px 20px", borderRadius: "20px", background: "#f3efe9" }}>
-              <span style={{ display: "block", fontSize: "12.5px", fontWeight: "600", color: "#6d7068" }}>
-                записів онлайн / міс.
-              </span>
-              <span style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "8px" }}>
-                <span style={{ fontSize: "20px", fontWeight: "700", color: "#a3a69d", textDecoration: "line-through" }}>
-                  120
-                </span>
-                <svg width="20" height="12" viewBox="0 0 30 16" fill="none" stroke="#121611" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M2 8h26M22 2l6 6-6 6" />
+          <div style={{ marginTop: "28px" }}>
+            <button type="button" className="btn-pill btn-dark cz-more" data-case="lumen" aria-label="Детальніше про кейс Lumen Clinic">
+              <span>Детальніше</span>
+              <span aria-hidden="true" className="btn-dot">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
                 </svg>
-                <span style={{ fontSize: "28px", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
-                  410
-                </span>
               </span>
-            </div>
+            </button>
           </div>
         </div>
         <div className="cz-vis" style={{ width: "720px", flex: "none" }}>
@@ -378,9 +344,6 @@ export default function Cases() {
         </div>
         <div style={{ flex: "1", display: "flex", flexDirection: "column", justifyContent: "center", padding: "8px 8px", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <span style={{ width: "52px", height: "52px", flex: "none", borderRadius: "15px", background: "linear-gradient(135deg, #2b2a6b, #6a63d6)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", fontWeight: "800", color: "#fff", boxShadow: "inset 0 1px 0 rgba(255,255,255,.25)" }}>
-              O
-            </span>
             <span style={{ display: "block" }}>
               <span style={{ display: "block", fontSize: "16px", fontWeight: "700", color: "#33362f" }}>
                 SaaS
@@ -412,40 +375,22 @@ export default function Cases() {
               </span>
             </div>
           </div>
-          <div className="cz-metrics" style={{ display: "flex", gap: "14px", marginTop: "28px" }}>
-            <div style={{ flex: "1", padding: "18px 20px", borderRadius: "20px", background: "#141a14" }}>
-              <span style={{ display: "block", fontSize: "44px", lineHeight: ".9", fontWeight: "800", letterSpacing: "-0.045em", color: "#D2F53F" }}>
-                +58%
-              </span>
-              <span style={{ display: "block", marginTop: "8px", fontSize: "13.5px", fontWeight: "600", color: "#e6e8df" }}>
-                реєстрацій
-              </span>
-            </div>
-            <div style={{ flex: "1", padding: "18px 20px", borderRadius: "20px", background: "#f3efe9" }}>
-              <span style={{ display: "block", fontSize: "12.5px", fontWeight: "600", color: "#6d7068" }}>
-                тріал → оплата
-              </span>
-              <span style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "8px" }}>
-                <span style={{ fontSize: "20px", fontWeight: "700", color: "#a3a69d", textDecoration: "line-through" }}>
-                  9%
-                </span>
-                <svg width="20" height="12" viewBox="0 0 30 16" fill="none" stroke="#121611" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M2 8h26M22 2l6 6-6 6" />
+          <div style={{ marginTop: "28px" }}>
+            <button type="button" className="btn-pill btn-dark cz-more" data-case="orbita" aria-label="Детальніше про кейс Orbita CRM">
+              <span>Детальніше</span>
+              <span aria-hidden="true" className="btn-dot">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
                 </svg>
-                <span style={{ fontSize: "28px", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
-                  14%
-                </span>
               </span>
-            </div>
+            </button>
           </div>
         </div>
       </div>
       <div className="cz-row" style={{ display: "flex", gap: "56px", alignItems: "center", marginTop: "72px" }}>
         <div style={{ flex: "1", display: "flex", flexDirection: "column", justifyContent: "center", padding: "8px 8px", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-            <span style={{ width: "52px", height: "52px", flex: "none", borderRadius: "15px", background: "linear-gradient(135deg, #7a2e3a, #e07a5f)", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", fontWeight: "800", color: "#fff", boxShadow: "inset 0 1px 0 rgba(255,255,255,.25)" }}>
-              B
-            </span>
             <span style={{ display: "block" }}>
               <span style={{ display: "block", fontSize: "16px", fontWeight: "700", color: "#33362f" }}>
                 Лендінг
@@ -477,31 +422,16 @@ export default function Cases() {
               </span>
             </div>
           </div>
-          <div className="cz-metrics" style={{ display: "flex", gap: "14px", marginTop: "28px" }}>
-            <div style={{ flex: "1", padding: "18px 20px", borderRadius: "20px", background: "#141a14" }}>
-              <span style={{ display: "block", fontSize: "44px", lineHeight: ".9", fontWeight: "800", letterSpacing: "-0.045em", color: "#D2F53F" }}>
-                −41%
-              </span>
-              <span style={{ display: "block", marginTop: "8px", fontSize: "13.5px", fontWeight: "600", color: "#e6e8df" }}>
-                вартість ліда
-              </span>
-            </div>
-            <div style={{ flex: "1", padding: "18px 20px", borderRadius: "20px", background: "#f3efe9" }}>
-              <span style={{ display: "block", fontSize: "12.5px", fontWeight: "600", color: "#6d7068" }}>
-                ціна ліда
-              </span>
-              <span style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "8px" }}>
-                <span style={{ fontSize: "20px", fontWeight: "700", color: "#a3a69d", textDecoration: "line-through" }}>
-                  11 $
-                </span>
-                <svg width="20" height="12" viewBox="0 0 30 16" fill="none" stroke="#121611" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M2 8h26M22 2l6 6-6 6" />
+          <div style={{ marginTop: "28px" }}>
+            <button type="button" className="btn-pill btn-dark cz-more" data-case="brightpath" aria-label="Детальніше про кейс Brightpath">
+              <span>Детальніше</span>
+              <span aria-hidden="true" className="btn-dot">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
+                  <path d="M7 17L17 7" />
+                  <path d="M8 7h9v9" />
                 </svg>
-                <span style={{ fontSize: "28px", fontWeight: "800", letterSpacing: "-0.03em", color: "#121611" }}>
-                  6.5 $
-                </span>
               </span>
-            </div>
+            </button>
           </div>
         </div>
         <div className="cz-vis" style={{ width: "720px", flex: "none" }}>
@@ -581,7 +511,8 @@ export default function Cases() {
           </div>
         </div>
       </div>
-    <CasesFit />
+    <CaseModal />
+      <CasesFit />
       </section>
   );
 }

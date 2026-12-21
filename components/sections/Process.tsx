@@ -29,10 +29,6 @@ export default function Process() {
               </span>
             </a>
           </div>
-          <div className="proc-art" style={{ position: "relative", height: "170px", marginTop: "36px" }}>
-            <img className="levitate" src="/img/glass-cube.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "10px", top: "0", width: "140px", transform: "rotate(-8deg)" }} />
-            <img className="levitate is-late" src="/img/star.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "150px", top: "78px", width: "74px", transform: "rotate(14deg)" }} />
-          </div>
         </div>
         <ProcessStages />
       </div>

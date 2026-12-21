@@ -23,13 +23,7 @@ export default function Reviews() {
       <div className="rev-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px", marginTop: "64px" }}>
         <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
           <div>
-            <span style={{ display: "inline-flex", width: "44px", height: "44px", borderRadius: "14px", alignItems: "center", justifyContent: "center", background: "#D2F53F", color: "#121611" }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
-                <path d="M7 7h4v4c0 3-1.5 5-4 6" />
-                <path d="M15 7h4v4c0 3-1.5 5-4 6" />
-              </svg>
-            </span>
-            <blockquote style={{ margin: "24px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
+            <blockquote style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
               «Ми&nbsp;готувалися чекати місяць. Перший клікабельний макет побачили наступного дня, а&nbsp;сайт запустили за&nbsp;три тижні.»
             </blockquote>
           </div>
@@ -49,13 +43,7 @@ export default function Reviews() {
         </figure>
         <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
           <div>
-            <span style={{ display: "inline-flex", width: "44px", height: "44px", borderRadius: "14px", alignItems: "center", justifyContent: "center", background: "#D2F53F", color: "#121611" }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
-                <path d="M7 7h4v4c0 3-1.5 5-4 6" />
-                <path d="M15 7h4v4c0 3-1.5 5-4 6" />
-              </svg>
-            </span>
-            <blockquote style={{ margin: "24px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
+            <blockquote style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
               «Команда не&nbsp;просто намалювала екрани, а&nbsp;розібралася в&nbsp;процесах клініки. Онлайн-записів стало втричі більше.»
             </blockquote>
           </div>
@@ -75,13 +63,7 @@ export default function Reviews() {
         </figure>
         <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
           <div>
-            <span style={{ display: "inline-flex", width: "44px", height: "44px", borderRadius: "14px", alignItems: "center", justifyContent: "center", background: "#D2F53F", color: "#121611" }}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
-                <path d="M7 7h4v4c0 3-1.5 5-4 6" />
-                <path d="M15 7h4v4c0 3-1.5 5-4 6" />
-              </svg>
-            </span>
-            <blockquote style={{ margin: "24px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
+            <blockquote style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
               «Дизайн і&nbsp;код в&nbsp;одних руках&nbsp;— це&nbsp;мінус тиждень на&nbsp;кожній ітерації. Онбординг тепер проходять без&nbsp;підтримки.»
             </blockquote>
           </div>
@@ -95,6 +77,26 @@ export default function Reviews() {
               </b>
               <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "14px", fontWeight: "500", color: "#b9bdb3" }}>
                 Product Owner, Orbita CRM
+              </span>
+            </span>
+          </figcaption>
+        </figure>
+        <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
+          <div>
+            <blockquote style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
+              «Ціна заявки впала майже вдвічі. Нові офери тепер тестуємо за&nbsp;кілька днів, а&nbsp;не&nbsp;тижнів.»
+            </blockquote>
+          </div>
+          <figcaption style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "24px" }}>
+            <span style={{ width: "48px", height: "48px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,.1)", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "800", color: "#ffffff" }}>
+              МД
+            </span>
+            <span>
+              <b style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "700", color: "#ffffff" }}>
+                Марія Д.
+              </b>
+              <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "14px", fontWeight: "500", color: "#b9bdb3" }}>
+                Маркетинг, Brightpath
               </span>
             </span>
           </figcaption>

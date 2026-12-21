@@ -11,26 +11,32 @@ export const SERVICES = [
   "Аудит і\u00a0брендинг",
 ];
 
-type Country = { code: string; name: string; dial: string; flag: string[]; digits: number; groups: number[] };
+type Country = { code: string; name: string; dial: string; flag: string[]; mask: string };
+/** Phone masks per country: each 9 is a digit. */
 const COUNTRIES: Country[] = [
-  { code: "UA", name: "Україна", dial: "+380", flag: ["#2f6fd6", "#f5cf3a"], digits: 9, groups: [2, 3, 2, 2] },
-  { code: "PL", name: "Польща", dial: "+48", flag: ["#ffffff", "#dc2f45"], digits: 9, groups: [3, 3, 3] },
-  { code: "DE", name: "Німеччина", dial: "+49", flag: ["#111111", "#dd2c2c", "#f5c400"], digits: 11, groups: [3, 4, 4] },
-  { code: "CZ", name: "Чехія", dial: "+420", flag: ["#ffffff", "#d7141a"], digits: 9, groups: [3, 3, 3] },
-  { code: "GB", name: "Велика Британія", dial: "+44", flag: ["#1f3a93", "#c8102e"], digits: 10, groups: [4, 3, 3] },
-  { code: "US", name: "США", dial: "+1", flag: ["#b22234", "#ffffff", "#3c3b6e"], digits: 10, groups: [3, 3, 4] },
+  { code: "UA", name: "Україна", dial: "+380", flag: ["#2f6fd6", "#f5cf3a"], mask: "(99) 999-99-99" },
+  { code: "PL", name: "Польща", dial: "+48", flag: ["#ffffff", "#dc2f45"], mask: "999-999-999" },
+  { code: "DE", name: "Німеччина", dial: "+49", flag: ["#111111", "#dd2c2c", "#f5c400"], mask: "9999 9999999" },
+  { code: "CZ", name: "Чехія", dial: "+420", flag: ["#ffffff", "#d7141a"], mask: "999 999 999" },
+  { code: "GB", name: "Велика Британія", dial: "+44", flag: ["#1f3a93", "#c8102e"], mask: "9999 999999" },
+  { code: "US", name: "США", dial: "+1", flag: ["#b22234", "#ffffff", "#3c3b6e"], mask: "(999) 999-9999" },
 ];
 
+const maskDigits = (c: Country) => c.mask.replace(/[^9]/g, "").length;
+
+/** Puts the typed digits into the country mask, e.g. 501234567 → (50) 123-45-67. */
 function format(raw: string, c: Country) {
-  const d = raw.replace(/\D/g, "").slice(0, c.digits);
-  const parts: string[] = [];
+  let d = raw.replace(/\D/g, "");
+  if (d.startsWith("0") && c.code === "UA") d = d.slice(1); // people often type the leading 0
+  d = d.slice(0, maskDigits(c));
+  let out = "";
   let i = 0;
-  for (const g of c.groups) {
+  for (const ch of c.mask) {
     if (i >= d.length) break;
-    parts.push(d.slice(i, i + g));
-    i += g;
+    if (ch === "9") out += d[i++];
+    else out += ch;
   }
-  return parts.join(" ");
+  return out;
 }
 
 function Flag({ c }: { c: Country }) {
@@ -67,7 +73,7 @@ export default function LeadForm({ align = "left", source, initialService }: { a
   const phoneRef = useRef<HTMLInputElement>(null);
   const ccRef = useRef<HTMLDivElement>(null);
   const phoneDigits = phone.replace(/\D/g, "").length;
-  const phoneOk = phoneDigits === country.digits;
+  const phoneOk = phoneDigits === maskDigits(country);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -110,8 +116,9 @@ export default function LeadForm({ align = "left", source, initialService }: { a
     }
   }
 
+  // One service at a time: picking a chip replaces the previous choice.
   function toggle(s: string) {
-    setServices((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
+    setServices([s]);
   }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
@@ -162,9 +169,9 @@ export default function LeadForm({ align = "left", source, initialService }: { a
   return (
     <form onSubmit={submit} noValidate className={`lf${align === "center" ? " lf--center" : ""}`}>
       <span className="lf-label lf-label--group">Що&nbsp;потрібно</span>
-      <div className="lf-chips">
+      <div className="lf-chips" role="radiogroup" aria-label="Що потрібно">
         {SERVICES.map((s) => (
-          <button type="button" key={s} onClick={() => toggle(s)} aria-pressed={services.includes(s)} className={`lf-chip${services.includes(s) ? " is-on" : ""}`}>
+          <button type="button" key={s} onClick={() => toggle(s)} role="radio" aria-checked={services.includes(s)} className={`lf-chip${services.includes(s) ? " is-on" : ""}`}>
             {s}
           </button>
         ))}

@@ -5,7 +5,7 @@ import { STAGE_CARDS, STAGE_ROWS } from "./stages";
 
 const COUNT = STAGE_ROWS.length;
 /** Extra scroll distance (in viewport heights) spent on each stage while the section is pinned. */
-const STEP_VH = 55;
+const STEP_VH = 30;
 
 type Ctx = { active: number; setActive: (i: number) => void; scrollMode: boolean };
 const StageCtx = createContext<Ctx>({ active: 1, setActive: () => {}, scrollMode: false });
@@ -78,13 +78,6 @@ export default function ProcessStages() {
       className="proc-plate"
       style={{ position: "relative", borderRadius: 30, background: "#f7f5f0", border: "1px solid #ece8df", boxShadow: "0 1px 0 rgba(255,255,255,.7) inset, 0 24px 50px rgba(60,70,20,.08)", padding: 8, overflow: "hidden" }}
     >
-      {scrollMode && (
-        <div className="proc-progress" aria-hidden="true">
-          {STAGE_ROWS.map((_, i) => (
-            <span key={i} className={i <= active ? "is-on" : ""} />
-          ))}
-        </div>
-      )}
       {STAGE_ROWS.map((row, i) => {
         const open = i === active;
         return (
