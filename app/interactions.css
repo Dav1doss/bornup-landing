@@ -241,3 +241,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 @media (hover: hover) { .dir-chip:hover { background-color: #D2F53F !important; border-color: #D2F53F !important; } }
 .dir-chip:active { scale: .96; }
 .dir-chip:focus-visible { border-radius: 999px; }
+
+/* Popup subtitle: never more than two lines. Phones get the short version. */
+.pop-sub__short { display: none; }
+@media (max-width: 767px) { .pop-sub__full { display: none; } .pop-sub__short { display: inline; } }

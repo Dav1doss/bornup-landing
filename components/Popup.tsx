@@ -94,9 +94,13 @@ export function PopupProvider({ children }: { children: ReactNode }) {
               <br />
               {copy.title[1]}
             </h3>
-            <p style={{ margin: "12px auto 28px", maxWidth: 512, fontFamily: F, fontSize: 15, lineHeight: "23px", fontWeight: 500, color: "#b9bdb3", textAlign: "center" }}>
-              Залиште контакти&nbsp;— за&nbsp;20&nbsp;хвилин <b style={{ color: "#ffffff" }}>безкоштовної консультації</b> {copy.consult}, а&nbsp;за&nbsp;
-              <b style={{ color: "#ffffff" }}>24&nbsp;години</b> покажемо клікабельний прототип{copy.proto ? ` ${copy.proto}` : ""}.
+            <p className="pop-sub" style={{ margin: "12px auto 28px", maxWidth: 512, fontFamily: F, fontSize: 15, lineHeight: "23px", fontWeight: 500, color: "#b9bdb3", textAlign: "center" }}>
+              <span className="pop-sub__full">
+                <b style={{ color: "#ffffff" }}>Безкоштовна консультація:</b> {copy.consult}. Клікабельний прототип&nbsp;— <b style={{ color: "#ffffff" }}>за&nbsp;24&nbsp;години</b>.
+              </span>
+              <span className="pop-sub__short">
+                <b style={{ color: "#ffffff" }}>Безкоштовна консультація</b> і&nbsp;прототип <b style={{ color: "#ffffff" }}>за&nbsp;24&nbsp;години</b>.
+              </span>
             </p>
             <LeadForm align="center" note={false} source={topic ? `Попап «${copy.name}»` : "Попап «Обговорити проєкт»"} initialService={service} />
           </div>
