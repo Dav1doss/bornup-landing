@@ -42,9 +42,9 @@ export default function CtaCases() {
           </div>
         </div>
         <div className="cta-art" aria-hidden="true" style={{ position: "relative", height: "300px" }}>
-          <img src="/img/glass-cube.webp" alt="" style={{ position: "absolute", left: "70px", top: "10px", width: "210px", height: "auto", transform: "rotate(8deg)", filter: "drop-shadow(0 30px 40px rgba(0,0,0,.45))" }} />
-          <img src="/img/star.webp" alt="" style={{ position: "absolute", left: "10px", top: "170px", width: "96px", height: "auto", transform: "rotate(-12deg)", filter: "drop-shadow(0 16px 22px rgba(120,160,10,.35))" }} />
-          <img src="/img/sphere.webp" alt="" style={{ position: "absolute", right: "0", bottom: "0", width: "110px", height: "auto", filter: "drop-shadow(0 18px 26px rgba(0,0,0,.4))" }} />
+          <img className="cta-drift" src="/img/glass-cube.webp" alt="" style={{ "--r": "8deg", position: "absolute", left: "70px", top: "10px", width: "210px", height: "auto", transform: "rotate(8deg)", filter: "drop-shadow(0 30px 40px rgba(0,0,0,.45))" }} />
+          <img className="cta-drift d2" src="/img/star.webp" alt="" style={{ "--r": "-12deg", position: "absolute", left: "10px", top: "170px", width: "96px", height: "auto", transform: "rotate(-12deg)", filter: "drop-shadow(0 16px 22px rgba(120,160,10,.35))" }} />
+          <img className="cta-drift d3" src="/img/sphere.webp" alt="" style={{ "--r": "0deg", position: "absolute", right: "0", bottom: "0", width: "110px", height: "auto", filter: "drop-shadow(0 18px 26px rgba(0,0,0,.4))" }} />
         </div>
       </div>
     </section>

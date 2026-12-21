@@ -45,7 +45,7 @@ export default function Hero() {
 
         <div className="hero__visual">
           <img className="hero__cluster" src="/img/cluster.webp" alt="" />
-          <div className="hero__badge hero__badge--a">
+          <div className="hero__badge hero__badge--a hero-float">
             <span className="hero__badge-icon">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="9" />
@@ -59,7 +59,7 @@ export default function Hero() {
               <span>20 хвилин, без зобовʼязань</span>
             </span>
           </div>
-          <div className="hero__badge hero__badge--b">
+          <div className="hero__badge hero__badge--b hero-float is-late">
             <span className="hero__badge-icon">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M12 3l9 4.5-9 4.5-9-4.5z" />

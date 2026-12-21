@@ -6,7 +6,7 @@ export default function Faq() {
     <section className="sec" id="faq" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "120px 96px", background: "#efebe3", overflow: "hidden", isolation: "isolate" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(18,22,17,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.07) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(60% 65% at 0% 30%, #000 0%, transparent 75%)", maskImage: "radial-gradient(60% 65% at 0% 30%, #000 0%, transparent 75%)", pointerEvents: "none" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", zIndex: "-1", left: "-294px", top: "80px", width: "700px", height: "700px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,0.38), rgba(210,245,63,0.13) 55%, rgba(210,245,63,0))", pointerEvents: "none" }}></div>
-      <div className="faq-grid" style={{ display: "grid", gridTemplateColumns: "470px 1fr", gap: "72px", alignItems: "start" }}>
+      <div className="faq-grid" style={{ display: "grid", gridTemplateColumns: "470px 1fr", gap: "72px", alignItems: "center" }}>
         <div>
           <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
             Часті запитання
@@ -28,7 +28,7 @@ export default function Faq() {
                 </b>
                 &nbsp;— 20 хвилин, без зобовʼязань.
               </p>
-              <a href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "52px", boxSizing: "border-box", padding: "0 6.5px 0 24px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap", background: "transparent", color: "#121611", border: "1.5px solid #121611" }}>
+              <a className="btn-pill" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "52px", boxSizing: "border-box", padding: "0 6.5px 0 24px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap", background: "transparent", color: "#121611", border: "1.5px solid #121611" }}>
                 <span>
                   Обговорити проєкт
                 </span>

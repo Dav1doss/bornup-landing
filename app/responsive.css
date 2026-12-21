@@ -306,8 +306,10 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .svc-chips-wide { width: auto !important; }
   .svc-cta { flex-wrap: wrap; }
 
-  .case-mock { height: 300px !important; }
-  .case-h3 { font-size: 28px !important; }
+  .cz-row { flex-direction: column; align-items: stretch !important; gap: 32px !important; margin-top: 64px !important; }
+  .cz-vis { order: -1; width: 100% !important; }
+  .cz-vis > div { width: 720px !important; height: 460px !important; zoom: var(--cz-z, 1); }
+  .cz-h3 { font-size: 36px !important; }
 
   .cta-plate { grid-template-columns: 1fr 220px !important; padding: 56px 48px !important; }
   .cta-art { transform: scale(.75); transform-origin: center; }
@@ -331,8 +333,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .cta-plate { grid-template-columns: 1fr 180px !important; }
   .rev-head > div:last-child { display: none !important; }
   /* Case mock-ups: drop the glass panel and shrink the fake page so its headline fits. */
-  .case-mock > div:last-child > div:last-child > div:last-child { display: none; }
-  .case-mock > div:last-child > div:last-child > div:nth-child(3) { zoom: .82; }
 }
 
 @media (max-width: 900px) {
@@ -409,10 +409,9 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .svc-cta > div { flex-direction: column; align-items: flex-start !important; gap: 16px !important; }
   .svc-cta-title { font-size: 24px !important; }
 
-  .cases-grid { gap: 14px !important; margin-top: 40px !important; }
-  .cases-grid > * { grid-column: span 12 !important; }
-  .case-mock { height: 230px !important; }
-  .case-h3 { font-size: 26px !important; }
+  .cz-row { gap: 22px !important; margin-top: 48px !important; }
+  .cz-h3 { font-size: 30px !important; }
+  .cz-metrics { flex-direction: column; }
 
   .cta-plate { grid-template-columns: 1fr !important; padding: 40px 24px !important; border-radius: 28px !important; }
   .cta-art { display: none; }
@@ -438,7 +437,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
 
   .btn-xl { height: 58px !important; font-size: 17px !important; padding: 0 7px 0 24px !important; gap: 14px !important; }
   .btn-xl > span:last-child { width: 44px !important; height: 44px !important; }
-  .case-mock > div:last-child > div:last-child > div:nth-child(3) { zoom: .72; }
   .faq-item { padding: 20px 18px !important; }
   .faq-item h3, .faq-item [role="heading"] { font-size: 17px !important; gap: 10px !important; }
   .faq-item [role="heading"] > span { width: 28px !important; }

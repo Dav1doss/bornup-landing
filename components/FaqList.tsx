@@ -45,7 +45,7 @@ export default function FaqList() {
         return (
           <div
             key={q}
-            className="faq-item"
+            className={`faq-item${isOpen ? " is-open" : ""}`}
             style={{ padding: "26px 28px", borderRadius: 20, marginTop: 12, background: isOpen ? "#ffffff" : "rgba(255,255,255,.55)", boxShadow: isOpen ? "0 16px 34px rgba(60,70,20,.07)" : "none", transition: "background .25s, box-shadow .25s" }}
           >
             <button
@@ -58,7 +58,7 @@ export default function FaqList() {
                 <span style={{ flex: "none", width: 40, color: "#8b8e85", fontWeight: 700 }}>{String(i + 1).padStart(2, "0")}</span>
                 {q}
               </span>
-              <span style={{ flex: "none", width: 36, height: 36, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: isOpen ? "#D2F53F" : "#E6E8DF", color: "#121611", transition: "background .25s" }}>
+              <span className="faq-plus" style={{ flex: "none", width: 36, height: 36, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: isOpen ? "#D2F53F" : "#E6E8DF", color: "#121611", transition: "background .25s" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
                   {!isOpen && <path d="M12 5v14" />}
                   <path d="M5 12h14" />

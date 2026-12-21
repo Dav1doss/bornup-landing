@@ -1,8 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type FormEvent } from "react";
-
-const F = "'Montserrat', 'Onest', sans-serif";
+import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
 export const SERVICES = [
   "Лендінг або\u00a0сайт",
@@ -13,31 +11,104 @@ export const SERVICES = [
   "Аудит і\u00a0брендинг",
 ];
 
-const label: CSSProperties = { display: "block", marginBottom: 8, fontFamily: F, fontSize: 14, fontWeight: 600, color: "#e6e8df" };
-const field: CSSProperties = {
-  display: "block", width: "100%", height: 58, boxSizing: "border-box", padding: "0 20px", borderRadius: 16,
-  background: "rgba(10,14,10,.35)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.04)",
-  fontFamily: F, fontSize: 15, fontWeight: 500, color: "#ffffff", outline: "none",
-};
-const chipBase: CSSProperties = {
-  display: "inline-flex", height: 44, alignItems: "center", padding: "0 18px", borderRadius: 999, fontFamily: F, fontSize: 14,
-  fontWeight: 600, color: "#ffffff", cursor: "pointer", transition: "background .2s, border-color .2s, box-shadow .2s",
-};
-const chipOn: CSSProperties = {
-  ...chipBase, background: "rgba(255,255,255,.22)", border: "1px solid rgba(255,255,255,.5)",
-  boxShadow: "inset 0 1px 0 rgba(255,255,255,.35), 0 8px 22px rgba(0,0,0,.25)", backdropFilter: "blur(10px)",
-};
-const chipOff: CSSProperties = { ...chipBase, background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.16)" };
-const star = <span style={{ color: "#D2F53F", marginLeft: 3 }}>*</span>;
+type Country = { code: string; name: string; dial: string; flag: string[]; digits: number; groups: number[] };
+const COUNTRIES: Country[] = [
+  { code: "UA", name: "Україна", dial: "+380", flag: ["#2f6fd6", "#f5cf3a"], digits: 9, groups: [2, 3, 2, 2] },
+  { code: "PL", name: "Польща", dial: "+48", flag: ["#ffffff", "#dc2f45"], digits: 9, groups: [3, 3, 3] },
+  { code: "DE", name: "Німеччина", dial: "+49", flag: ["#111111", "#dd2c2c", "#f5c400"], digits: 11, groups: [3, 4, 4] },
+  { code: "CZ", name: "Чехія", dial: "+420", flag: ["#ffffff", "#d7141a"], digits: 9, groups: [3, 3, 3] },
+  { code: "GB", name: "Велика Британія", dial: "+44", flag: ["#1f3a93", "#c8102e"], digits: 10, groups: [4, 3, 3] },
+  { code: "US", name: "США", dial: "+1", flag: ["#b22234", "#ffffff", "#3c3b6e"], digits: 10, groups: [3, 3, 4] },
+];
+
+function format(raw: string, c: Country) {
+  const d = raw.replace(/\D/g, "").slice(0, c.digits);
+  const parts: string[] = [];
+  let i = 0;
+  for (const g of c.groups) {
+    if (i >= d.length) break;
+    parts.push(d.slice(i, i + g));
+    i += g;
+  }
+  return parts.join(" ");
+}
+
+function Flag({ c }: { c: Country }) {
+  return (
+    <span aria-hidden="true" className="lf-flag">
+      {c.flag.map((col, i) => (
+        <span key={i} style={{ background: col }} />
+      ))}
+    </span>
+  );
+}
+
+const Check = ({ size = 12 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M5 12.5l4.5 4.5L19 7.5" />
+  </svg>
+);
 
 type Status = "idle" | "sending" | "sent" | "error";
+type Errors = { name?: string; phone?: string; consent?: string };
 
 export default function LeadForm({ align = "left", source }: { align?: "left" | "center"; source: string }) {
+  const uid = useId();
   const [services, setServices] = useState<string[]>([SERVICES[0]]);
   const [consent, setConsent] = useState(true);
   const [status, setStatus] = useState<Status>("idle");
-  const [error, setError] = useState("");
-  const center = align === "center";
+  const [errors, setErrors] = useState<Errors>({});
+  const [sendError, setSendError] = useState("");
+  const [country, setCountry] = useState<Country>(COUNTRIES[0]);
+  const [phone, setPhone] = useState("");
+  const [name, setName] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [hl, setHl] = useState(0);
+  const phoneRef = useRef<HTMLInputElement>(null);
+  const ccRef = useRef<HTMLDivElement>(null);
+  const phoneDigits = phone.replace(/\D/g, "").length;
+  const phoneOk = phoneDigits === country.digits;
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (e: MouseEvent) => {
+      if (!ccRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, [menuOpen]);
+
+  function pick(c: Country) {
+    setCountry(c);
+    setPhone((p) => format(p, c));
+    setMenuOpen(false);
+    requestAnimationFrame(() => phoneRef.current?.focus());
+  }
+
+  function onMenuKey(e: KeyboardEvent) {
+    if (!menuOpen) {
+      if (e.key === "ArrowDown" || e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        setHl(COUNTRIES.indexOf(country));
+        setMenuOpen(true);
+      }
+      return;
+    }
+    if (e.key === "Escape") setMenuOpen(false);
+    else if (e.key === "ArrowDown") {
+      e.preventDefault();
+      setHl((h) => (h + 1) % COUNTRIES.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      setHl((h) => (h - 1 + COUNTRIES.length) % COUNTRIES.length);
+    } else if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      pick(COUNTRIES[hl]);
+    } else if (/^\p{L}$/u.test(e.key)) {
+      const i = COUNTRIES.findIndex((c) => c.name.toLowerCase().startsWith(e.key.toLowerCase()));
+      if (i >= 0) setHl(i);
+    }
+  }
 
   function toggle(s: string) {
     setServices((cur) => (cur.includes(s) ? cur.filter((x) => x !== s) : [...cur, s]));
@@ -46,19 +117,25 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
-    const name = String(fd.get("name") || "").trim();
-    const phone = String(fd.get("phone") || "").trim();
-    if (!name || !phone) return setError("Заповніть імʼя і телефон.");
-    if (!consent) return setError("Потрібна згода на обробку персональних даних.");
-    setError("");
+    const errs: Errors = {};
+    if (!name.trim()) errs.name = "Як до вас звертатися?";
+    if (!phoneDigits) errs.phone = "Вкажіть номер телефону";
+    else if (!phoneOk) errs.phone = "Номер закороткий";
+    if (!consent) errs.consent = "Потрібна згода на обробку даних";
+    setErrors(errs);
+    if (Object.keys(errs).length) return;
+    setSendError("");
     setStatus("sending");
     try {
       const res = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name, phone, email: String(fd.get("email") || "").trim(),
-          services: services.map((s) => s.replace(/\u00a0/g, " ")), source,
+          name: name.trim(),
+          phone: `${country.dial} ${phone}`,
+          email: String(fd.get("email") || "").trim(),
+          services: services.map((s) => s.replace(/\u00a0/g, " ")),
+          source,
           company: String(fd.get("company") || ""), // honeypot
         }),
       });
@@ -66,69 +143,175 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
       setStatus("sent");
     } catch {
       setStatus("error");
-      setError("Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.");
+      setSendError("Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.");
     }
   }
 
   if (status === "sent") {
     return (
-      <div style={{ textAlign: "center", padding: "40px 0 12px" }}>
-        <span style={{ display: "inline-flex", width: 64, height: 64, borderRadius: 20, background: "#D2F53F", alignItems: "center", justifyContent: "center" }}>
-          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+      <div className="lf-done">
+        <span className="lf-done__icon">
+          <Check size={28} />
         </span>
-        <p style={{ margin: "20px 0 6px", fontFamily: F, fontSize: 22, fontWeight: 800, color: "#fff" }}>Дякуємо, заявку отримали!</p>
-        <p style={{ margin: 0, fontFamily: F, fontSize: 15, lineHeight: "23px", color: "#b9bdb3" }}>Звʼяжемося з&nbsp;вами протягом робочого дня.</p>
+        <p className="lf-done__title">Дякуємо, заявку отримали!</p>
+        <p className="lf-done__text">Звʼяжемося з&nbsp;вами протягом робочого дня.</p>
       </div>
     );
   }
 
   return (
-    <form onSubmit={submit} noValidate>
-      <span style={{ ...label, marginBottom: 12, textAlign: center ? "center" : "left" }}>Що&nbsp;потрібно</span>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: center ? "center" : "flex-start", gap: 10 }}>
+    <form onSubmit={submit} noValidate className={`lf${align === "center" ? " lf--center" : ""}`}>
+      <span className="lf-label lf-label--group">Що&nbsp;потрібно</span>
+      <div className="lf-chips">
         {SERVICES.map((s) => (
-          <button type="button" key={s} onClick={() => toggle(s)} aria-pressed={services.includes(s)} style={services.includes(s) ? chipOn : chipOff}>
+          <button type="button" key={s} onClick={() => toggle(s)} aria-pressed={services.includes(s)} className={`lf-chip${services.includes(s) ? " is-on" : ""}`}>
             {s}
           </button>
         ))}
       </div>
-      <div className="lead-2col" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0 16px" }}>
-        <label style={{ display: "block", marginTop: 18 }}>
-          <span style={label}>Імʼя{star}</span>
-          <input className="lead-input" name="name" required autoComplete="name" placeholder="Як до вас звертатися" style={field} />
-        </label>
-        <label style={{ display: "block", marginTop: 18 }}>
-          <span style={label}>Телефон{star}</span>
-          <input className="lead-input" name="phone" required type="tel" autoComplete="tel" placeholder="+380 50 123 45 67" style={field} />
-        </label>
-      </div>
-      <label style={{ display: "block", marginTop: 18 }}>
-        <span style={label}>Email <span style={{ fontWeight: 500, color: "#7f857a" }}>(необовʼязково)</span></span>
-        <input className="lead-input" name="email" type="email" autoComplete="email" placeholder="name@company.com" style={field} />
-      </label>
-      <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: -9999, width: 1, height: 1, opacity: 0 }} />
-      <label style={{ display: "flex", alignItems: "center", justifyContent: center ? "center" : "flex-start", gap: 12, marginTop: 22, cursor: "pointer" }}>
-        <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} style={{ position: "absolute", opacity: 0, width: 1, height: 1 }} />
-        <span aria-hidden="true" style={{ flex: "none", width: 22, height: 22, borderRadius: 7, boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", background: consent ? "#D2F53F" : "transparent", border: consent ? "none" : "1.5px solid rgba(255,255,255,.35)", boxShadow: consent ? "0 4px 12px rgba(210,245,63,.25)" : "none" }}>
-          {consent && (
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+
+      <div className="lead-2col lf-row">
+        <div className={`lf-field${errors.name ? " is-error" : ""}`}>
+          <label className="lf-label" htmlFor={`lf-name-${uid}`}>
+            Імʼя<i>*</i>
+          </label>
+          <div className="lf-box">
+            <input
+              id={`lf-name-${uid}`}
+              name="name"
+              autoComplete="name"
+              placeholder="Як до вас звертатися"
+              value={name}
+              onChange={(e) => {
+                setName(e.target.value);
+                if (errors.name) setErrors((x) => ({ ...x, name: undefined }));
+              }}
+              aria-invalid={!!errors.name}
+            />
+          </div>
+          {errors.name && (
+            <span className="lf-msg" role="alert">
+              {errors.name}
+            </span>
           )}
+        </div>
+
+        <div className={`lf-field${errors.phone ? " is-error" : ""}${phoneOk ? " is-valid" : ""}`}>
+          <label className="lf-label" htmlFor={`lf-phone-${uid}`}>
+            Телефон<i>*</i>
+          </label>
+          <div className={`lf-box lf-box--phone${menuOpen ? " is-open" : ""}`} ref={ccRef}>
+            <button
+              type="button"
+              className="lf-cc"
+              aria-haspopup="listbox"
+              aria-expanded={menuOpen}
+              aria-label={`Код країни: ${country.name}, ${country.dial}`}
+              onClick={() => {
+                setHl(COUNTRIES.indexOf(country));
+                setMenuOpen((v) => !v);
+              }}
+              onKeyDown={onMenuKey}
+            >
+              <Flag c={country} />
+              <span>{country.dial}</span>
+              <svg className="lf-cc__chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+            <input
+              id={`lf-phone-${uid}`}
+              ref={phoneRef}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel-national"
+              placeholder={format("501234567890", country)}
+              value={phone}
+              onChange={(e) => {
+                setPhone(format(e.target.value, country));
+                if (errors.phone) setErrors((x) => ({ ...x, phone: undefined }));
+              }}
+              aria-invalid={!!errors.phone}
+            />
+            {phoneOk && (
+              <span className="lf-ok" aria-hidden="true">
+                <Check size={11} />
+              </span>
+            )}
+            {menuOpen && (
+              <ul className="lf-menu" role="listbox" aria-label="Код країни">
+                {COUNTRIES.map((c, i) => (
+                  <li
+                    key={c.code}
+                    role="option"
+                    aria-selected={c.code === country.code}
+                    className={`${c.code === country.code ? "is-on" : ""}${i === hl ? " is-hl" : ""}`}
+                    onMouseEnter={() => setHl(i)}
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      pick(c);
+                    }}
+                  >
+                    <Flag c={c} />
+                    {c.name}
+                    <span>{c.dial}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          {errors.phone && (
+            <span className="lf-msg" role="alert">
+              {errors.phone}
+            </span>
+          )}
+        </div>
+      </div>
+
+      <div className="lf-field lf-field--email">
+        <label className="lf-label" htmlFor={`lf-email-${uid}`}>
+          Email <em>(необовʼязково)</em>
+        </label>
+        <div className="lf-box">
+          <input id={`lf-email-${uid}`} name="email" type="email" autoComplete="email" placeholder="name@company.com" />
+        </div>
+      </div>
+      <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="lf-hp" />
+
+      <label className={`lf-consent${consent ? " is-on" : ""}${errors.consent ? " is-error" : ""}`}>
+        <input
+          type="checkbox"
+          checked={consent}
+          onChange={(e) => {
+            setConsent(e.target.checked);
+            setErrors((x) => ({ ...x, consent: undefined }));
+          }}
+        />
+        <span className="lf-consent__box" aria-hidden="true">
+          <Check />
         </span>
-        <span style={{ fontFamily: F, fontSize: 13.5, lineHeight: "20px", fontWeight: 500, color: "#b9bdb3" }}>
-          Даю згоду на&nbsp;
-          <a href="/privacy" style={{ color: "#ffffff", textDecoration: "underline", textUnderlineOffset: 3, textDecorationColor: "rgba(255,255,255,.35)" }}>обробку персональних даних</a>
+        <span>
+          Даю згоду на&nbsp;<a href="/privacy">обробку персональних даних</a>
         </span>
       </label>
-      {error && <p role="alert" style={{ margin: "14px 0 0", fontFamily: F, fontSize: 13.5, color: "#ffb4a6", textAlign: center ? "center" : "left" }}>{error}</p>}
-      <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 14, marginTop: 22 }}>
-        <button type="submit" disabled={status === "sending"} className="btn-lime" style={{ display: "inline-flex", alignItems: "center", gap: 16, height: 52, boxSizing: "border-box", padding: "0 8px 0 24px", borderRadius: 999, border: "none", cursor: "pointer", fontFamily: F, fontSize: 16, fontWeight: 600, whiteSpace: "nowrap", background: "#D2F53F", color: "#121611", opacity: status === "sending" ? 0.7 : 1 }}>
+      {(errors.consent || sendError) && (
+        <p className="lf-msg lf-msg--form" role="alert">
+          {errors.consent || sendError}
+        </p>
+      )}
+
+      <div className="lf-submit">
+        <button type="submit" disabled={status === "sending"} className={`btn-lime-pill${status === "sending" ? " is-loading" : ""}`}>
           <span>{status === "sending" ? "Надсилаємо…" : "Обговорити проєкт"}</span>
-          <span aria-hidden="true" style={{ flex: "none", width: 36, height: 36, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "#121611", color: "#ffffff" }}>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}><path d="M7 17L17 7" /><path d="M8 7h9v9" /></svg>
+          <span className="btn-dot" aria-hidden="true">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M7 17L17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
           </span>
         </button>
-        <span style={{ fontFamily: F, fontSize: 13, lineHeight: "19px", fontWeight: 500, color: "#8d9188", textAlign: "center" }}>
-          Відповімо протягом робочого дня · <span style={{ color: "#D2F53F" }}>*</span> обовʼязкові поля
+        <span className="lf-note">
+          Відповімо протягом робочого дня · <i>*</i> обовʼязкові поля
         </span>
       </div>
     </form>

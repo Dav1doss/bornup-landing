@@ -22,6 +22,22 @@ const Arrow = ({ size = 13 }: { size?: number }) => (
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState("");
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.innerHeight * 0.35;
+      let cur = "";
+      for (const [href] of LINKS) {
+        const el = document.querySelector(href);
+        if (el && el.getBoundingClientRect().top <= y) cur = href;
+      }
+      setActive(cur);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -50,7 +66,7 @@ export default function SiteHeader() {
         </a>
         <nav className="site-header__nav" aria-label="Основне меню">
           {LINKS.map(([href, label]) => (
-            <a key={href} href={href} className="nav-link">
+            <a key={href} href={href} className={`nav-link${active === href ? " is-active" : ""}`} aria-current={active === href ? "true" : undefined}>
               {label}
             </a>
           ))}
