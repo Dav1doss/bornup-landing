@@ -1,0 +1,87 @@
+import type { ReactNode } from "react";
+
+const Arrow = () => (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M7 17L17 7" />
+    <path d="M8 7h9v9" />
+  </svg>
+);
+
+export const QUICK_LINKS: [string, string][] = [
+  ["/#services", "Послуги"],
+  ["/#cases", "Кейси"],
+  ["/#process", "Етапи роботи"],
+  ["/#faq", "Питання й відповіді"],
+];
+
+/** Dark plate with a big code made of type and 3D objects. Used by 404 and 500. */
+export default function StatusScreen({
+  code,
+  title,
+  text,
+  actions,
+  links = true,
+}: {
+  code: "404" | "500";
+  title: ReactNode;
+  text: ReactNode;
+  actions: ReactNode;
+  links?: boolean;
+}) {
+  return (
+    <section className="st">
+      <div className="st__grid" aria-hidden="true" />
+      <div className="st__glow" aria-hidden="true" />
+      <img className="st__deco st__deco--star hero-float" src="/img/star.webp" alt="" aria-hidden="true" />
+      <img className="st__deco st__deco--cube hero-float is-late" src="/img/glass-cube.webp" alt="" aria-hidden="true" />
+
+      <div className="st__body">
+        <p className="st__code" aria-label={`Помилка ${code}`}>
+          <span aria-hidden="true">{code[0]}</span>
+          <img src={code === "404" ? "/img/sphere.webp" : "/img/ivory-cube.webp"} alt="" aria-hidden="true" className="st__zero" />
+          <span aria-hidden="true">{code[2]}</span>
+        </p>
+        <h1 className="st__title">{title}</h1>
+        <p className="st__text">{text}</p>
+        <div className="st__actions">{actions}</div>
+        {links && (
+          <nav className="st__links" aria-label="Корисні розділи">
+            <span>Можливо, ви шукали:</span>
+            {QUICK_LINKS.map(([href, label]) => (
+              <a key={href} href={href} className="st__chip">
+                {label}
+              </a>
+            ))}
+          </nav>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export function PillLink({ href, children, tone = "lime" }: { href: string; children: ReactNode; tone?: "lime" | "ghost" }) {
+  return (
+    <a href={href} className={tone === "lime" ? "btn-lime-pill st__btn" : "st__ghost"}>
+      <span>{children}</span>
+      {tone === "lime" && (
+        <span className="btn-dot" aria-hidden="true">
+          <Arrow />
+        </span>
+      )}
+    </a>
+  );
+}
+
+export function PillButton({ onClick, children }: { onClick: () => void; children: ReactNode }) {
+  return (
+    <button type="button" onClick={onClick} className="btn-lime-pill st__btn">
+      <span>{children}</span>
+      <span className="btn-dot" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M20 11a8 8 0 1 0-2.3 5.7" />
+          <path d="M20 4v7h-7" />
+        </svg>
+      </span>
+    </button>
+  );
+}

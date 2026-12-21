@@ -15,19 +15,19 @@ export default function Footer() {
           <p style={{ margin: "0 0 18px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "700", letterSpacing: ".16em", textTransform: "uppercase", color: "#7d8278" }}>
             Розділи
           </p>
-          <a href="#about" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
+          <a href="/#about" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
             <span className="fdot" aria-hidden="true" style={{ width: "4px", height: "4px", borderRadius: "1px", background: "#6b7066", flex: "none", transition: "background .2s, transform .2s" }}></span>
             Про нас
           </a>
-          <a href="#services" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
+          <a href="/#services" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
             <span className="fdot" aria-hidden="true" style={{ width: "4px", height: "4px", borderRadius: "1px", background: "#6b7066", flex: "none", transition: "background .2s, transform .2s" }}></span>
             Послуги
           </a>
-          <a href="#cases" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
+          <a href="/#cases" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
             <span className="fdot" aria-hidden="true" style={{ width: "4px", height: "4px", borderRadius: "1px", background: "#6b7066", flex: "none", transition: "background .2s, transform .2s" }}></span>
             Кейси
           </a>
-          <a href="#process" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
+          <a href="/#process" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
             <span className="fdot" aria-hidden="true" style={{ width: "4px", height: "4px", borderRadius: "1px", background: "#6b7066", flex: "none", transition: "background .2s, transform .2s" }}></span>
             Етапи
           </a>
@@ -36,15 +36,15 @@ export default function Footer() {
           <p style={{ margin: "0 0 18px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "700", letterSpacing: ".16em", textTransform: "uppercase", color: "#7d8278" }}>
             Компанія
           </p>
-          <a href="#reviews" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
+          <a href="/#reviews" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
             <span className="fdot" aria-hidden="true" style={{ width: "4px", height: "4px", borderRadius: "1px", background: "#6b7066", flex: "none", transition: "background .2s, transform .2s" }}></span>
             Відгуки
           </a>
-          <a href="#faq" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
+          <a href="/#faq" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
             <span className="fdot" aria-hidden="true" style={{ width: "4px", height: "4px", borderRadius: "1px", background: "#6b7066", flex: "none", transition: "background .2s, transform .2s" }}></span>
             FAQ
           </a>
-          <a href="#start" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
+          <a href="/#start" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "500", color: "#ffffff", textDecoration: "none" }}>
             <span className="fdot" aria-hidden="true" style={{ width: "4px", height: "4px", borderRadius: "1px", background: "#6b7066", flex: "none", transition: "background .2s, transform .2s" }}></span>
             Контакти
           </a>

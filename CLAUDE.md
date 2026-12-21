@@ -27,6 +27,14 @@ The design lives on a Claude Design canvas: artboards `Design-Landing.dc.html` (
 Breakpoints: desktop ≥ 1200px (the design, fluid up to 1440px), tablet 768–1199px, mobile < 768px.
 All tablet/mobile rules live in `app/responsive.css`. Because sections use inline styles, overrides there use `!important` and target class hooks (`.sec`, `.h2x`, `.svc-grid`, `.case-mock`, …) added to the section markup. The header (`components/SiteHeader.tsx`) and hero (`components/sections/Hero.tsx`) use classes only.
 
+## Service pages
+
+- `app/not-found.tsx` (404), `app/error.tsx` (500) and `app/global-error.tsx` share `components/StatusScreen.tsx` inside `components/ServiceShell.tsx` (header + footer). Styles: `app/pages.css`.
+- `app/privacy/page.tsx` is a DRAFT policy: the owner details, address and retention period are placeholders.
+- `robots.ts`, `sitemap.ts`, `manifest.ts`, `opengraph-image.png`, `apple-icon.png`. Base URL comes from `NEXT_PUBLIC_SITE_URL` (`lib/site.ts`).
+- Header and footer links use `/#section` so they work from any page. The popup provider lives in `app/layout.tsx`.
+- Interaction states (hover, focus, press) live in `app/interactions.css`, matching the «Інтерактивні стани» board.
+
 ## Next steps
 
-Add a `/privacy` page, real social links and final FAQ copy.
+Fill the legal details in `/privacy`, real social links, final FAQ copy, set `NEXT_PUBLIC_SITE_URL` once the domain is bought.

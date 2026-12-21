@@ -1,4 +1,3 @@
-import { PopupProvider } from "@/components/Popup";
 import SiteHeader from "@/components/SiteHeader";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
@@ -16,7 +15,7 @@ const F = "'Montserrat', 'Onest', sans-serif";
 
 export default function Home() {
   return (
-    <PopupProvider>
+    <>
       <SiteHeader />
       <div className="page" style={{ background: "#f3efe9", fontFamily: F, color: "#121611" }}>
         <Hero />
@@ -33,6 +32,6 @@ export default function Home() {
         </main>
         <Footer />
       </div>
-    </PopupProvider>
+    </>
   );
 }

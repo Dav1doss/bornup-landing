@@ -3,12 +3,12 @@
 import { useEffect, useState } from "react";
 
 const LINKS: [string, string][] = [
-  ["#about", "Про нас"],
-  ["#services", "Послуги"],
-  ["#cases", "Кейси"],
-  ["#process", "Етапи"],
-  ["#reviews", "Відгуки"],
-  ["#faq", "FAQ"],
+  ["/#about", "Про нас"],
+  ["/#services", "Послуги"],
+  ["/#cases", "Кейси"],
+  ["/#process", "Етапи"],
+  ["/#reviews", "Відгуки"],
+  ["/#faq", "FAQ"],
 ];
 
 const Arrow = ({ size = 13 }: { size?: number }) => (
@@ -29,7 +29,7 @@ export default function SiteHeader() {
       const y = window.innerHeight * 0.35;
       let cur = "";
       for (const [href] of LINKS) {
-        const el = document.querySelector(href);
+        const el = document.querySelector(href.slice(1));
         if (el && el.getBoundingClientRect().top <= y) cur = href;
       }
       setActive(cur);
@@ -61,7 +61,7 @@ export default function SiteHeader() {
   return (
     <div className={`site-header${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="site-header__bar">
-        <a href="#top" className="site-header__logo" aria-label="BornUp — на головну" onClick={() => setOpen(false)}>
+        <a href="/#top" className="site-header__logo" aria-label="BornUp — на головну" onClick={() => setOpen(false)}>
           <img src="/img/logo.svg" alt="BornUp" />
         </a>
         <nav className="site-header__nav" aria-label="Основне меню">

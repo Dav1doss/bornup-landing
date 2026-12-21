@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "@/lib/site";
 import "@fontsource/montserrat/400.css";
 import "@fontsource/montserrat/500.css";
 import "@fontsource/montserrat/600.css";
@@ -11,12 +12,17 @@ import "./globals.css";
 import "./design.css";
 import "./responsive.css";
 import "./interactions.css";
+import "./pages.css";
+import { PopupProvider } from "@/components/Popup";
 
 export const metadata: Metadata = {
-  title: "BornUp — від ідеї до живого сайту",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "BornUp — від ідеї до живого сайту", template: "%s · BornUp" },
   description:
     "BornUp проєктує й розробляє сайти та цифрові продукти під ключ: стратегія, клікабельний прототип за 24 години, дизайн, код і запуск.",
-  openGraph: { title: "BornUp — від ідеї до живого сайту", locale: "uk_UA", type: "website" },
+  openGraph: { title: "BornUp — від ідеї до живого сайту", description: "Сайти та цифрові продукти під ключ: прототип за 24 години, дизайн, код і запуск.", siteName: "BornUp", locale: "uk_UA", type: "website", url: "/" },
+  twitter: { card: "summary_large_image" },
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f3efe9" };
@@ -24,7 +30,9 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, them
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="uk">
-      <body>{children}</body>
+      <body>
+        <PopupProvider>{children}</PopupProvider>
+      </body>
     </html>
   );
 }
