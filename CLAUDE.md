@@ -59,7 +59,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 
 - Header: a compact «Консультація» button (opens the popup) sits between the logo and the burger.
 - Menu (reference: redisaas.digital): dark blurred full-screen layer, links in a frosted card, centred contacts and socials, lime CTA at the bottom; light logo while open; the page underneath doesn't scroll.
-- «Етапи»: a swipe slider of the open cards with numbered tabs (`MobileTabs` in `ProcessStages.tsx`).
+- «Етапи»: a swipe slider of the open cards with numbered tabs (`MobileTabs` in `ProcessStages.tsx`). The cards have no illustration on phones, to stay short.
 - Service illustrations keep their desktop layout and are zoomed to the card (`components/SvcFit.tsx`, below 1200px).
 - No CTA pinned to the bottom of the screen (removed at the client's request).
 - Hero: everything is centred. «Не просто підрядник»: BornUp logo on top, direction chips as one self-moving line (`.about__track`; the chips are rendered twice for a seamless loop).

@@ -723,3 +723,12 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .cta-plate p { margin-left: auto !important; margin-right: auto !important; text-wrap: balance; }
   .cta-row { align-items: center !important; }
 }
+
+/* ---------- Phones: short stage cards, no illustration ---------- */
+@media (max-width: 767px) {
+  .proc-stage .proc-ill { display: none !important; }
+  .proc-stage .proc-card { margin: 0 !important; padding: 22px 20px !important; }
+  .proc-stage .proc-card h3 { margin-top: 14px !important; }
+  .proc-stage .proc-card p { margin-top: 8px !important; }
+  .proc-stage .proc-card p + div { margin-top: 14px !important; }
+}
