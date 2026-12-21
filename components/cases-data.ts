@@ -26,7 +26,7 @@ export const CASES: CaseData[] = [
     "label": "конверсія кошика",
     "before": "1.8%",
     "after": "4.6%",
-    "about": "Обсмажування й доставка спешелті-кави",
+    "about": "Обсмажування й доставка спешелті‑кави",
     "shots": [
       {
         "src": "/cases/aroma-1.webp",

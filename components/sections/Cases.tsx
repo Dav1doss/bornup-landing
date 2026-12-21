@@ -108,7 +108,7 @@ export default function Cases() {
             Aroma
           </h3>
           <p className="cz-about" style={{ margin: "8px 0 0", fontSize: "17px", lineHeight: "26px", fontWeight: "600", color: "#55584f" }}>
-            Обсмажування й доставка спешелті-кави
+            Обсмажування й доставка спешелті‑кави
           </p>
           <p style={{ margin: "14px 0 0", fontSize: "16.5px", lineHeight: "26px", fontWeight: "500", color: "#33362f" }}>
             <b style={{ color: "#121611" }}>

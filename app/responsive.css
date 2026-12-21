@@ -600,3 +600,30 @@ section[id], header[id] { scroll-margin-top: 80px; }
 }
 .proc-tabs { display: none; }
 @media (max-width: 767px) { .proc-tabs { display: flex; } }
+
+/* ================= Mobile type scale =================
+   One clear hierarchy on phones:
+   H1 (hero) 40  >  H2 (section) 32  >  H3 (card) 22–26  >  lead (section subtitle) 16  >  body 15  >  labels 13. */
+@media (max-width: 767px) {
+  .hero__title { font-size: 40px !important; line-height: 1.02 !important; }
+  .h2x, .about__h2 { font-size: 32px !important; line-height: 1.08 !important; letter-spacing: -0.03em !important; }
+
+  /* leads: the line right under a section heading */
+  .hero__lead, .about__p, .lead-lg, .h2x + p, .stack__lead { font-size: 16px !important; line-height: 25px !important; }
+  .h2x + p, .lead-lg { margin-top: 14px !important; }
+
+  /* card headings */
+  .cz-h3 { font-size: 26px !important; line-height: 1.05 !important; }
+  .svc-h3-lg, #services .svc-card h3 { font-size: 24px !important; line-height: 1.1 !important; }
+  .proc-card h3 { font-size: 24px !important; line-height: 1.12 !important; }
+  .faq-aside h3, .stack__card h3 { font-size: 21px !important; }
+  #start h3 { font-size: 26px !important; line-height: 1.15 !important; }
+
+  /* body text inside cards */
+  #services .svc-card p, .proc-card p, .stack__card p, .faq-a, .faq-aside p, #start h3 + p { font-size: 15px !important; line-height: 23px !important; }
+  .cz-about { font-size: 15px !important; line-height: 22px !important; margin-top: 6px !important; }
+  #cases .cz-row p:not(.cz-about) { font-size: 15px !important; line-height: 23px !important; }
+  #reviews blockquote { font-size: 16px !important; line-height: 25px !important; }
+  footer p { font-size: 15px !important; line-height: 23px !important; }
+}
+@media (max-width: 767px) { #cases .h2x + p br { display: none; } }
