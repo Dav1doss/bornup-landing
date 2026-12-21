@@ -214,3 +214,9 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   .hero-float { animation: none !important; }
 }
 
+
+/* ---------- levitation for decorative 3D objects (no shadows under them) ---------- */
+.levitate { animation: levitate 4.6s ease-in-out infinite; will-change: translate; }
+.levitate.is-late { animation-duration: 5.2s; animation-delay: -2.3s; }
+@keyframes levitate { 0%, 100% { translate: 0 0; } 50% { translate: 0 -12px; } }
+@media (prefers-reduced-motion: reduce) { .levitate { animation: none; } }

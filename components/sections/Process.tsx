@@ -9,14 +9,12 @@ export default function Process() {
       <div className="proc-grid" style={{ display: "grid", gridTemplateColumns: "440px 1fr", gap: "56px", alignItems: "start" }}>
         <div>
           <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
-            Від першої думки до
+            Від думки
             <br />
-            <span>
-              фінального пікселя
-            </span>
+            до&nbsp;пікселя
           </h2>
           <p style={{ margin: "22px 0 0", maxWidth: "560px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "18px", lineHeight: "30px", fontWeight: "500", color: "#33362f" }}>
-            Клікабельний прототип&nbsp;— вже на&nbsp;другому етапі: ви&nbsp;бачите продукт до&nbsp;того, як&nbsp;почнеться розробка.
+            Клікабельний прототип&nbsp;— уже на&nbsp;другому етапі: ви&nbsp;бачите продукт щеще&nbsp;до&nbsp;початку розробки.nbsp;доще&nbsp;до&nbsp;початку розробки.nbsp;початкуще&nbsp;до&nbsp;початку розробки.nbsp;розробки.
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "18px", marginTop: "36px" }}>
             <a className="btn-xl" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#141a14", color: "#ffffff" }}>
@@ -32,8 +30,8 @@ export default function Process() {
             </a>
           </div>
           <div className="proc-art" style={{ position: "relative", height: "170px", marginTop: "36px" }}>
-            <img src="/img/glass-cube.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "10px", top: "0", width: "140px", transform: "rotate(-8deg)" }} />
-            <img src="/img/star.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "150px", top: "78px", width: "74px", transform: "rotate(14deg)" }} />
+            <img className="levitate" src="/img/glass-cube.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "10px", top: "0", width: "140px", transform: "rotate(-8deg)" }} />
+            <img className="levitate is-late" src="/img/star.webp" alt="" aria-hidden="true" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "150px", top: "78px", width: "74px", transform: "rotate(14deg)" }} />
           </div>
         </div>
         <ProcessStages />
