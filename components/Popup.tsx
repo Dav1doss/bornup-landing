@@ -69,12 +69,14 @@ export function PopupProvider({ children }: { children: ReactNode }) {
       {children}
       {open && (
         <div
+          className="pop-layer"
           onClick={() => setOpen(false)}
           style={{ position: "fixed", inset: 0, zIndex: 100, display: "flex", alignItems: "center", justifyContent: "center", padding: 20, overflowY: "auto", background: "rgba(12,16,12,.62)", backdropFilter: "blur(10px)", WebkitBackdropFilter: "blur(10px)", animation: "popFade .25s ease" }}
         >
-          <div aria-hidden="true" style={{ position: "fixed", right: 180, top: 40, width: 520, height: 520, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.28), rgba(210,245,63,0))", pointerEvents: "none" }} />
+          <div aria-hidden="true" className="pop-glow" style={{ position: "fixed", right: 180, top: 40, width: 520, height: 520, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.28), rgba(210,245,63,0))", pointerEvents: "none" }} />
           <div
             ref={dialogRef}
+            className="pop-box"
             tabIndex={-1}
             role="dialog"
             aria-modal="true"
@@ -95,6 +97,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
               {copy.title[0]}
               {copy.title[1] && (
                 <>
+                  {" "}
                   <br />
                   {copy.title[1]}
                 </>

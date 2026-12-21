@@ -779,7 +779,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .rev-nav { order: 1; justify-content: center; margin-top: 24px; }
 }
 
-/* ---------- Phones: fewer services in the bottom form (the popup keeps them, cards preselect them) ---------- */
+/* ---------- Phones: fewer services in the bottom form (the popup keeps all six) ---------- */
 @media (max-width: 767px) {
   #start .lf-chip:is([data-chip="Новий продукт"], [data-chip="UI/UX"]) { display: none; }
 }
@@ -787,4 +787,36 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* ---------- Phones: copyright goes last in the footer, below the legal links ---------- */
 @media (max-width: 767px) {
   .foot-copy { order: 1; margin-top: 10px; }
+}
+
+/* ---------- Phones: menu ---------- */
+@media (max-width: 767px) {
+  .site-header__menu-card a[href="/#faq"] { display: none; }
+  /* messengers: frosted pills with lime line icons, like the rest of the site */
+  .site-header__menu-msg { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .site-header__menu-msg a { height: 44px; box-sizing: border-box; padding: 0 16px 0 13px; gap: 8px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); font-size: 15px; font-weight: 600; color: #fff; white-space: nowrap; }
+  .site-header__menu-msg a:active { background: rgba(255,255,255,.14); }
+  .mm-ico { background: none; }
+  .mm-ico svg { width: 18px; height: 18px; fill: none; stroke: #D2F53F; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* CTA: the size of the hero button, lime, centred */
+  .site-header__menu-cta { align-self: center; flex: none; height: 58px; padding: 0 7px 0 24px; gap: 14px; font-size: 17px; font-weight: 600; white-space: nowrap; }
+  .site-header__menu-cta .site-header__cta-dot { width: 44px; height: 44px; }
+  /* once the menu itself scrolls, the top bar turns into dark frosted glass */
+  .site-header__bar::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease; background: rgba(20,26,20,.9); box-shadow: 0 1px 0 rgba(255,255,255,.1); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  .site-header.is-menu-scrolled .site-header__bar::before { opacity: 1; }
+}
+
+/* ---------- Phones: the lead popup fills the screen, the cross stays in the corner ---------- */
+@media (max-width: 767px) {
+  .pop-layer { display: block !important; padding: 0 !important; overscroll-behavior: contain; background: #181e17 !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .pop-glow, #popup-title br { display: none; }
+  #popup-title { font-size: 28px !important; text-wrap: balance; }
+  .pop-box {
+    display: flex; flex-direction: column; justify-content: center;
+    width: 100% !important; min-height: 100dvh; margin: 0 !important;
+    padding: calc(76px + env(safe-area-inset-top)) max(20px, calc(50% - 300px)) calc(32px + env(safe-area-inset-bottom)) !important;
+    background: radial-gradient(420px 420px at 100% 0, rgba(210,245,63,.16), rgba(210,245,63,0)), linear-gradient(160deg, #283024, #141a14) !important;
+    border: 0 !important; border-radius: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+  .pop-box .pop-close { position: fixed !important; z-index: 5; top: calc(16px + env(safe-area-inset-top)) !important; right: 16px !important; width: 46px !important; height: 46px !important; background: #2f372b !important; border-color: rgba(255,255,255,.24) !important; }
 }

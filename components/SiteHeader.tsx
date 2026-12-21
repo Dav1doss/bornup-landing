@@ -22,6 +22,7 @@ const Arrow = ({ size = 13 }: { size?: number }) => (
 export default function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [menuScrolled, setMenuScrolled] = useState(false); // the open menu itself is scrolled (short screens)
   const [active, setActive] = useState("");
 
   useEffect(() => {
@@ -59,11 +60,12 @@ export default function SiteHeader() {
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
       document.body.style.overflow = prev;
+      setMenuScrolled(false);
     };
   }, [open]);
 
   return (
-    <div className={`site-header${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
+    <div className={`site-header${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}${open && menuScrolled ? " is-menu-scrolled" : ""}`}>
       <div className="site-header__bar">
         <a href="/" className="site-header__logo" aria-label="BornUp — на головну" onClick={() => setOpen(false)}>
           <img src={open ? "/img/logo-light.svg" : "/img/logo.svg"} alt="BornUp" />
@@ -94,7 +96,7 @@ export default function SiteHeader() {
           <span />
         </button>
       </div>
-      <div id="mobile-menu" className="site-header__menu" hidden={!open} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+      <div id="mobile-menu" className="site-header__menu" hidden={!open} onScroll={(e) => setMenuScrolled(e.currentTarget.scrollTop > 4)} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
         <nav className="site-header__menu-card" aria-label="Мобільне меню">
           {LINKS.map(([href, label], i) => (
             <a key={href} href={href} onClick={() => setOpen(false)} className={active === href ? "is-active" : undefined} style={{ "--i": i } as React.CSSProperties}>
