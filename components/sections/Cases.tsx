@@ -20,7 +20,7 @@ export default function Cases() {
         </p>
       </div>
       <div className="cz-row" style={{ display: "flex", gap: "56px", alignItems: "center", marginTop: "64px" }}>
-        <div className="cz-vis" style={{ width: "720px", flex: "none" }}>
+        <div className="cz-vis" data-case="aroma" style={{ width: "720px", flex: "none" }}>
           <div style={{ position: "relative", height: "460px", borderRadius: "26px", overflow: "hidden", background: "linear-gradient(135deg, #3d2b22, #9a6a46)" }}>
             <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 15% 0%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%)" }}></div>
             <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "44px 44px", WebkitMaskImage: "linear-gradient(180deg, #000, transparent 85%)", maskImage: "linear-gradient(180deg, #000, transparent 85%)" }}></div>
@@ -107,6 +107,9 @@ export default function Cases() {
           <h3 className="cz-h3" style={{ margin: "22px 0 0", fontSize: "44px", lineHeight: "1.02", fontWeight: "800", letterSpacing: "-0.04em", color: "#121611" }}>
             Aroma
           </h3>
+          <p className="cz-about" style={{ margin: "8px 0 0", fontSize: "17px", lineHeight: "26px", fontWeight: "600", color: "#55584f" }}>
+            Обсмажування й доставка спешелті-кави
+          </p>
           <p style={{ margin: "14px 0 0", fontSize: "16.5px", lineHeight: "26px", fontWeight: "500", color: "#33362f" }}>
             <b style={{ color: "#121611" }}>
               Запит:
@@ -130,10 +133,10 @@ export default function Cases() {
             </div>
           </div>
           <div style={{ marginTop: "28px" }}>
-            <button type="button" className="btn-pill btn-dark cz-more" data-case="aroma" aria-label="Детальніше про кейс Aroma">
-              <span>Детальніше</span>
-              <span aria-hidden="true" className="btn-dot">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
+            <button type="button" className="cz-more" data-case="aroma" aria-label="Детальніше про кейс Aroma">
+              <span className="cz-more__text">Детальніше</span>
+              <span className="cz-more__dot" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
                   <path d="M7 17L17 7" />
                   <path d="M8 7h9v9" />
                 </svg>
@@ -154,6 +157,9 @@ export default function Cases() {
           <h3 className="cz-h3" style={{ margin: "22px 0 0", fontSize: "44px", lineHeight: "1.02", fontWeight: "800", letterSpacing: "-0.04em", color: "#121611" }}>
             Lumen Clinic
           </h3>
+          <p className="cz-about" style={{ margin: "8px 0 0", fontSize: "17px", lineHeight: "26px", fontWeight: "600", color: "#55584f" }}>
+            Мережа приватних медичних клінік
+          </p>
           <p style={{ margin: "14px 0 0", fontSize: "16.5px", lineHeight: "26px", fontWeight: "500", color: "#33362f" }}>
             <b style={{ color: "#121611" }}>
               Запит:
@@ -177,10 +183,10 @@ export default function Cases() {
             </div>
           </div>
           <div style={{ marginTop: "28px" }}>
-            <button type="button" className="btn-pill btn-dark cz-more" data-case="lumen" aria-label="Детальніше про кейс Lumen Clinic">
-              <span>Детальніше</span>
-              <span aria-hidden="true" className="btn-dot">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
+            <button type="button" className="cz-more" data-case="lumen" aria-label="Детальніше про кейс Lumen Clinic">
+              <span className="cz-more__text">Детальніше</span>
+              <span className="cz-more__dot" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
                   <path d="M7 17L17 7" />
                   <path d="M8 7h9v9" />
                 </svg>
@@ -188,7 +194,7 @@ export default function Cases() {
             </button>
           </div>
         </div>
-        <div className="cz-vis" style={{ width: "720px", flex: "none" }}>
+        <div className="cz-vis" data-case="lumen" style={{ width: "720px", flex: "none" }}>
           <div style={{ position: "relative", height: "460px", borderRadius: "26px", overflow: "hidden", background: "linear-gradient(135deg, #1f4b5a, #5fa3a8)" }}>
             <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 15% 0%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%)" }}></div>
             <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "44px 44px", WebkitMaskImage: "linear-gradient(180deg, #000, transparent 85%)", maskImage: "linear-gradient(180deg, #000, transparent 85%)" }}></div>
@@ -266,7 +272,7 @@ export default function Cases() {
         </div>
       </div>
       <div className="cz-row" style={{ display: "flex", gap: "56px", alignItems: "center", marginTop: "72px" }}>
-        <div className="cz-vis" style={{ width: "720px", flex: "none" }}>
+        <div className="cz-vis" data-case="orbita" style={{ width: "720px", flex: "none" }}>
           <div style={{ position: "relative", height: "460px", borderRadius: "26px", overflow: "hidden", background: "linear-gradient(135deg, #2b2a6b, #6a63d6)" }}>
             <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 15% 0%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%)" }}></div>
             <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "44px 44px", WebkitMaskImage: "linear-gradient(180deg, #000, transparent 85%)", maskImage: "linear-gradient(180deg, #000, transparent 85%)" }}></div>
@@ -353,6 +359,9 @@ export default function Cases() {
           <h3 className="cz-h3" style={{ margin: "22px 0 0", fontSize: "44px", lineHeight: "1.02", fontWeight: "800", letterSpacing: "-0.04em", color: "#121611" }}>
             Orbita CRM
           </h3>
+          <p className="cz-about" style={{ margin: "8px 0 0", fontSize: "17px", lineHeight: "26px", fontWeight: "600", color: "#55584f" }}>
+            CRM для малого бізнесу
+          </p>
           <p style={{ margin: "14px 0 0", fontSize: "16.5px", lineHeight: "26px", fontWeight: "500", color: "#33362f" }}>
             <b style={{ color: "#121611" }}>
               Запит:
@@ -376,10 +385,10 @@ export default function Cases() {
             </div>
           </div>
           <div style={{ marginTop: "28px" }}>
-            <button type="button" className="btn-pill btn-dark cz-more" data-case="orbita" aria-label="Детальніше про кейс Orbita CRM">
-              <span>Детальніше</span>
-              <span aria-hidden="true" className="btn-dot">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
+            <button type="button" className="cz-more" data-case="orbita" aria-label="Детальніше про кейс Orbita CRM">
+              <span className="cz-more__text">Детальніше</span>
+              <span className="cz-more__dot" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
                   <path d="M7 17L17 7" />
                   <path d="M8 7h9v9" />
                 </svg>
@@ -400,6 +409,9 @@ export default function Cases() {
           <h3 className="cz-h3" style={{ margin: "22px 0 0", fontSize: "44px", lineHeight: "1.02", fontWeight: "800", letterSpacing: "-0.04em", color: "#121611" }}>
             Brightpath
           </h3>
+          <p className="cz-about" style={{ margin: "8px 0 0", fontSize: "17px", lineHeight: "26px", fontWeight: "600", color: "#55584f" }}>
+            Онлайн-школа англійської для IT-фахівців
+          </p>
           <p style={{ margin: "14px 0 0", fontSize: "16.5px", lineHeight: "26px", fontWeight: "500", color: "#33362f" }}>
             <b style={{ color: "#121611" }}>
               Запит:
@@ -423,10 +435,10 @@ export default function Cases() {
             </div>
           </div>
           <div style={{ marginTop: "28px" }}>
-            <button type="button" className="btn-pill btn-dark cz-more" data-case="brightpath" aria-label="Детальніше про кейс Brightpath">
-              <span>Детальніше</span>
-              <span aria-hidden="true" className="btn-dot">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
+            <button type="button" className="cz-more" data-case="brightpath" aria-label="Детальніше про кейс Brightpath">
+              <span className="cz-more__text">Детальніше</span>
+              <span className="cz-more__dot" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
                   <path d="M7 17L17 7" />
                   <path d="M8 7h9v9" />
                 </svg>
@@ -434,7 +446,7 @@ export default function Cases() {
             </button>
           </div>
         </div>
-        <div className="cz-vis" style={{ width: "720px", flex: "none" }}>
+        <div className="cz-vis" data-case="brightpath" style={{ width: "720px", flex: "none" }}>
           <div style={{ position: "relative", height: "460px", borderRadius: "26px", overflow: "hidden", background: "linear-gradient(135deg, #7a2e3a, #e07a5f)" }}>
             <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 15% 0%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%)" }}></div>
             <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "44px 44px", WebkitMaskImage: "linear-gradient(180deg, #000, transparent 85%)", maskImage: "linear-gradient(180deg, #000, transparent 85%)" }}></div>

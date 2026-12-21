@@ -1,5 +1,12 @@
-/** Case studies shown in the «Детальніше» window. Placeholder content until real cases are ready. */
-export type CaseData = { slug: string; grad: string; type: string; name: string; req: string; chips: string[]; big: string; bigLabel: string; label: string; before: string; after: string };
+/**
+ * Case studies. Card text (type, what the company does, key request) and the screenshots shown in the case viewer.
+ * Placeholder content: replace the images in /public/cases/ with real screenshots (any number per case, any height).
+ */
+export type CaseShot = { src: string; alt: string; w: number; h: number };
+export type CaseData = {
+  slug: string; grad: string; type: string; name: string; about: string; req: string; chips: string[];
+  big: string; bigLabel: string; label: string; before: string; after: string; shots: CaseShot[];
+};
 
 export const CASES: CaseData[] = [
   {
@@ -18,7 +25,22 @@ export const CASES: CaseData[] = [
     "bigLabel": "продажів за 3 міс.",
     "label": "конверсія кошика",
     "before": "1.8%",
-    "after": "4.6%"
+    "after": "4.6%",
+    "about": "Обсмажування й доставка спешелті-кави",
+    "shots": [
+      {
+        "src": "/cases/aroma-desktop.webp",
+        "alt": "Aroma: сайт на комп'ютері",
+        "w": 1440,
+        "h": 2876
+      },
+      {
+        "src": "/cases/aroma-mobile.webp",
+        "alt": "Aroma: екрани на телефоні",
+        "w": 1440,
+        "h": 900
+      }
+    ]
   },
   {
     "slug": "lumen",
@@ -36,7 +58,22 @@ export const CASES: CaseData[] = [
     "bigLabel": "записів онлайн",
     "label": "записів онлайн / міс.",
     "before": "120",
-    "after": "410"
+    "after": "410",
+    "about": "Мережа приватних медичних клінік",
+    "shots": [
+      {
+        "src": "/cases/lumen-desktop.webp",
+        "alt": "Lumen Clinic: сайт на комп'ютері",
+        "w": 1440,
+        "h": 2792
+      },
+      {
+        "src": "/cases/lumen-mobile.webp",
+        "alt": "Lumen Clinic: екрани на телефоні",
+        "w": 1440,
+        "h": 900
+      }
+    ]
   },
   {
     "slug": "orbita",
@@ -54,7 +91,22 @@ export const CASES: CaseData[] = [
     "bigLabel": "реєстрацій",
     "label": "тріал → оплата",
     "before": "9%",
-    "after": "14%"
+    "after": "14%",
+    "about": "CRM для малого бізнесу",
+    "shots": [
+      {
+        "src": "/cases/orbita-desktop.webp",
+        "alt": "Orbita CRM: сайт на комп'ютері",
+        "w": 1440,
+        "h": 2708
+      },
+      {
+        "src": "/cases/orbita-mobile.webp",
+        "alt": "Orbita CRM: екрани на телефоні",
+        "w": 1440,
+        "h": 900
+      }
+    ]
   },
   {
     "slug": "brightpath",
@@ -72,6 +124,21 @@ export const CASES: CaseData[] = [
     "bigLabel": "вартість ліда",
     "label": "ціна ліда",
     "before": "11 $",
-    "after": "6.5 $"
+    "after": "6.5 $",
+    "about": "Онлайн-школа англійської для IT-фахівців",
+    "shots": [
+      {
+        "src": "/cases/brightpath-desktop.webp",
+        "alt": "Brightpath: сайт на комп'ютері",
+        "w": 1440,
+        "h": 2792
+      },
+      {
+        "src": "/cases/brightpath-mobile.webp",
+        "alt": "Brightpath: екрани на телефоні",
+        "w": 1440,
+        "h": 900
+      }
+    ]
   }
 ];
