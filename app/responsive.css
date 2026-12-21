@@ -757,3 +757,13 @@ section[id], header[id] { scroll-margin-top: 80px; }
 @media (max-width: 767px) {
   #start .start-plate { margin-left: -20px !important; margin-right: -20px !important; padding-left: 12px !important; padding-right: 12px !important; }
 }
+
+/* ---------- Phones: the lime «UI/UX для вебсервісів» card looks like the other service cards ---------- */
+@media (max-width: 767px) {
+  #services .svc-card:has(> [data-topic="webapp"]) { background: linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%) !important; border-color: rgba(255,255,255,.12) !important; box-shadow: 0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30) !important; }
+  #services [data-topic="webapp"] + div .svc-arrow { --ring: rgba(210,245,63,.14); background: #D2F53F !important; color: #121611 !important; }
+  #services [data-topic="webapp"] + div h3, #services [data-topic="webapp"] + div p b { color: #ffffff !important; }
+  #services [data-topic="webapp"] + div p { color: #b9bdb3 !important; }
+  #services [data-topic="webapp"] + div p + div span { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.14); color: #e6e8df !important; }
+  #services [data-topic="webapp"] ~ .svc-ill { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)) !important; border: 1px solid rgba(255,255,255,.06); }
+}
