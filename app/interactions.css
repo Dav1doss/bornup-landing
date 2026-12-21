@@ -113,7 +113,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 }
 
 /* process stages */
-.proc-row-btn .proc-row { transition: background-color .25s var(--t-out); border-radius: 20px; }
+.proc-row-btn .proc-row { transition: background-color .25s var(--t-out); }
 @media (hover: hover) { .proc-row-btn:hover .proc-row { background-color: #ffffff !important; } }
 
 /* ---------- lead form ---------- */

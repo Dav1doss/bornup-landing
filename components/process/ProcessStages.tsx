@@ -4,8 +4,10 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { STAGE_CARDS, STAGE_ROWS } from "./stages";
 
 const COUNT = STAGE_ROWS.length;
-/** Extra scroll distance (in viewport heights) spent on each stage while the section is pinned. */
-const STEP_VH = 30;
+/** Where the pinned block sticks: just under the fixed header. */
+const PIN_TOP = 84;
+/** Scroll distance (px) spent on each stage while the section is pinned. */
+const STEP_PX = 260;
 
 type Ctx = { active: number; setActive: (i: number) => void; scrollMode: boolean };
 const StageCtx = createContext<Ctx>({ active: 1, setActive: () => {}, scrollMode: false });
@@ -16,6 +18,8 @@ const StageCtx = createContext<Ctx>({ active: 1, setActive: () => {}, scrollMode
  */
 export function ProcessScroll({ children }: { children: ReactNode }) {
   const outer = useRef<HTMLDivElement>(null);
+  const inner = useRef<HTMLDivElement>(null);
+  const [innerH, setInnerH] = useState(0);
   const [active, setActive] = useState(1);
   const [scrollMode, setScrollMode] = useState(false);
 
@@ -27,6 +31,15 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
+  // The track is only as tall as the pinned content plus the scroll spent on the stages,
+  // so once the last stage is reached the next section is already coming into view.
+  useEffect(() => {
+    if (!scrollMode || !inner.current) return;
+    const ro = new ResizeObserver(([e]) => setInnerH(e.contentRect.height));
+    ro.observe(inner.current);
+    return () => ro.disconnect();
+  }, [scrollMode]);
+
   useEffect(() => {
     if (!scrollMode) return;
     let raf = 0;
@@ -36,8 +49,8 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
         const el = outer.current;
         if (!el) return;
         const r = el.getBoundingClientRect();
-        const span = r.height - window.innerHeight;
-        const p = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0;
+        const span = COUNT * STEP_PX;
+        const p = Math.min(1, Math.max(0, (PIN_TOP - r.top) / span));
         setActive(Math.min(COUNT - 1, Math.floor(p * COUNT)));
       });
     };
@@ -55,15 +68,14 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
   const jump = (i: number) => {
     const el = outer.current;
     if (!scrollMode || !el) return setActive(i);
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const span = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + span * ((i + 0.5) / COUNT), behavior: "smooth" });
+    const top = el.getBoundingClientRect().top + window.scrollY - PIN_TOP;
+    window.scrollTo({ top: top + COUNT * STEP_PX * ((i + 0.5) / COUNT), behavior: "smooth" });
   };
 
   return (
     <StageCtx.Provider value={{ active, setActive: jump, scrollMode }}>
-      <div ref={outer} className={`proc-scroll${scrollMode ? " is-pinned" : ""}`} style={scrollMode ? { height: `calc(100vh + ${COUNT * STEP_VH}vh)` } : undefined}>
-        <div className="proc-sticky" style={scrollMode ? { position: "sticky", top: 84 } : undefined}>
+      <div ref={outer} className={`proc-scroll${scrollMode ? " is-pinned" : ""}`} style={scrollMode && innerH ? { height: innerH + COUNT * STEP_PX } : undefined}>
+        <div ref={inner} className="proc-sticky" style={scrollMode ? { position: "sticky", top: PIN_TOP } : undefined}>
           {children}
         </div>
       </div>

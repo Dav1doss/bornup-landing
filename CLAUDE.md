@@ -38,11 +38,12 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 ## Behaviour added after the canvas port
 
 - Buttons: black, lime (`.is-lime`) and outline (`.btn-outline`) pills — see the families at the top of `app/interactions.css`. No shadows on buttons.
-- Cases: «Детальніше» opens `components/CaseModal.tsx` with data from `components/cases-data.ts` (placeholder content).
+- Cases: the lime arrow reveals «Детальніше» on hover; it (or the case picture) opens the case viewer `components/CaseModal.tsx` — screenshots from `/public/cases/` + a consultation plate. Data in `components/cases-data.ts` (placeholder screenshots and content).
 - About direction chips and service cards open the lead popup with the matching service preselected (`data-service`) and their own headline and subtitle (`data-topic` → `components/popup-copy.ts`).
 - Lead form: one service at a time; phone mask per country (`COUNTRIES` in `LeadForm.tsx`).
-- Reviews are a slider (`components/ReviewsNav.tsx`).
-- «Етапи»: rows are compact while pinned; the open card tightens only on short screens (≤ 820px / ≤ 680px tall).
+- Reviews are a looping slider with faded edges (`components/ReviewsNav.tsx`).
+- «Стек» section (`components/sections/Stack.tsx`, data in `components/tools-data.ts`, icons from Simple Icons) sits between «Етапи» and «Відгуки».
+- «Етапи»: the pinned track is content height + 260px per stage, so the next section shows up right after the last stage. Collapsed rows have no rounding; the open card tightens only on short screens (≤ 820px / ≤ 680px tall).
 
 ## Next steps
 

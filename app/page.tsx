@@ -5,6 +5,7 @@ import Services from "@/components/sections/Services";
 import Cases from "@/components/sections/Cases";
 import CtaCases from "@/components/sections/CtaCases";
 import Process from "@/components/sections/Process";
+import Stack from "@/components/sections/Stack";
 import Reviews from "@/components/sections/Reviews";
 import Faq from "@/components/sections/Faq";
 import Start from "@/components/sections/Start";
@@ -25,6 +26,7 @@ export default function Home() {
           <Cases />
           <CtaCases />
           <Process />
+          <Stack />
           <Reviews />
           <Faq />
           <Start />

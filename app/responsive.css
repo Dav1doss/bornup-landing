@@ -477,7 +477,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* Process on laptops: the whole stages plate (progress bar, open card, four rows) fits in the window.
    Rows lose their subtitle (the open card says more), the open card gets tighter type and a shorter mock. */
 @media (min-width: 1200px) {
-  .proc-scroll.is-pinned .proc-row { padding: 10px 24px !important; gap: 16px !important; grid-template-columns: 40px 1fr auto 36px !important; }
+  .proc-scroll.is-pinned .proc-row { padding: 18px 30px !important; gap: 18px !important; grid-template-columns: 40px 1fr auto 36px !important; }
   .proc-scroll.is-pinned .proc-row > span:first-child { width: 40px !important; height: 40px !important; border-radius: 12px !important; }
   .proc-scroll.is-pinned .proc-row > span:last-child { width: 36px !important; height: 36px !important; }
   .proc-scroll.is-pinned .proc-row h3 { font-size: 20px !important; margin-top: 2px !important; }
@@ -493,7 +493,18 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* Reviews: a slider on every screen (3 cards per view on desktop). */
 .rev-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .rev-grid::-webkit-scrollbar { display: none; }
-@media (min-width: 1200px) { .rev-card { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; } }
+@media (min-width: 1200px) {
+  .rev-grid { margin-left: -84px; margin-right: -84px; padding: 0 84px 8px; scroll-padding: 0 84px; }
+  .rev-card { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; }
+}
+/* Cards slide out of and into a soft fade at both edges instead of being cut. */
+.rev-grid {
+  --fade: 84px;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
+}
+@media (max-width: 1199px) { .rev-grid { --fade: 40px; scroll-padding: 0 40px; } }
+@media (max-width: 767px) { .rev-grid { --fade: 20px; scroll-padding: 0 20px; } }
 
 /* Footer background runs edge to edge; its content stays in the 1440 column. */
 @media (min-width: 1200px) { .foot { padding-left: max(96px, calc((100% - 1248px) / 2)) !important; padding-right: max(96px, calc((100% - 1248px) / 2)) !important; } }
@@ -505,6 +516,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* Short laptop screens (≤ 820px tall): the open stage card tightens a little so the whole plate stays in view.
    Taller screens keep the card exactly as designed. */
 @media (min-width: 1200px) and (max-height: 820px) {
+  .proc-scroll.is-pinned .proc-row { padding-top: 12px !important; padding-bottom: 12px !important; }
   .proc-scroll.is-pinned .proc-card { padding: 26px 30px !important; gap: 26px !important; }
   .proc-scroll.is-pinned .proc-card h3 { margin-top: 12px !important; font-size: 30px !important; }
   .proc-scroll.is-pinned .proc-card p { margin-top: 8px !important; font-size: 15px !important; line-height: 23px !important; }
@@ -518,3 +530,9 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .proc-scroll.is-pinned .proc-row { padding-top: 7px !important; padding-bottom: 7px !important; }
   .proc-scroll.is-pinned .proc-card > div:nth-child(3) > div:nth-child(4) { display: none !important; }
 }
+
+/* Stages: only the open stage is rounded; collapsed rows are plain strips with roomy padding. */
+.proc-row-btn, .proc-row-btn .proc-row { border-radius: 0 !important; }
+.proc-row-btn:focus-visible { border-radius: 0 !important; }
+@media (max-width: 1199px) { #stack { padding-top: 96px !important; padding-bottom: 96px !important; } }
+@media (max-width: 767px) { #stack { padding-top: 72px !important; padding-bottom: 72px !important; } }
