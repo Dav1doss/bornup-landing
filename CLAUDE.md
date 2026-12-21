@@ -38,6 +38,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 
 ## Behaviour added after the canvas port
 
+- Desktop side padding is 64px (header, hero, sections, about plate, footer); the contact plate «Розкажіть про вашу ідею» is as wide as the «Наші послуги» block (12px from the edges).
 - «Кейси»: the gap below the last case equals the side padding (96 / 40 / 20px).
 - Form inputs: 50px tall, fully rounded (pill). No note under the submit button.
 - FAQ (desktop): the left column (heading + «Не знайшли відповідь?») is sticky (top 96px) down to the section's bottom; the section uses `overflow: clip` so sticky works.
@@ -51,7 +52,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - About direction chips and service cards open the lead popup with their own headline and subtitle (`data-topic` → `components/popup-copy.ts`).
 - Lead form: no service chosen by default, one at a time (tap again to clear), no dot on chips; phone mask per country (`COUNTRIES` in `LeadForm.tsx`: the 12 countries of the redisaas.digital form, same order), country dropdown with search and a radio marker. Browser autofill keeps the field's own background (`:-webkit-autofill` rules in `interactions.css`).
 - Reviews are an endless slider (cards are cloned before/after the real set) with faded edges (`components/ReviewsNav.tsx`).
-- «Стек» section (`components/sections/Stack.tsx`, data in `components/tools-data.ts`, icons from Simple Icons, brand colour on hover) sits between «Етапи» and «Відгуки».
+- «Стек» section (`components/sections/Stack.tsx`, data in `components/tools-data.ts`, icons from Simple Icons, brand colour on hover) sits between «Етапи» and «Відгуки». Heading «Інструменти, які ми використовуємо» + lead + «Обговорити проєкт» button (opens the popup). Cards are full-width rows that stick under the header one by one and pile up (after the «Експертиза» block on redisaas.digital); `components/StackStick.tsx` shrinks and dims the covered ones.
 - «Етапи»: the pinned track is the tallest content height seen + 200px per stage (never shrinks, to avoid jumps). One wheel/trackpad gesture switches exactly one stage (the page jumps to that stage's slice); past the first/last stage the page scrolls normally. Collapsed rows have no rounding; the open card tightens only on short screens (≤ 820px / ≤ 680px tall).
 
 ## Mobile (< 768px)
