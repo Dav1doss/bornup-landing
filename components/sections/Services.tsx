@@ -605,7 +605,9 @@ export default function Services() {
                 <b style={{ color: "#ffffff" }}>
                   безкоштовній консультації
                 </b>
-                &nbsp;— підберемо формат, а&nbsp;за&nbsp;24&nbsp;години покажемо{" "}
+                &nbsp;— підберемо формат,
+                <br />
+                а&nbsp;за&nbsp;24&nbsp;години покажемо{" "}
                 <b style={{ color: "#ffffff" }}>
                   клікабельний прототип
                 </b>
