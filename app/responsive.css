@@ -543,8 +543,8 @@ section[id], header[id] { scroll-margin-top: 80px; }
 
 /* Stages: only the open stage is rounded; collapsed rows are plain strips with roomy padding. */
 .proc-row-btn .proc-row { border-radius: 0 !important; }
-/* hover: a rounded white plate on the button itself, so the dividers between rows stay straight */
-.proc-row-btn { display: block; border-radius: 20px !important; transition: background-color .25s cubic-bezier(.2,.8,.2,1); }
+/* hover: a white plate on the button itself, rounded like the open card */
+.proc-row-btn { display: block; border-radius: 26px !important; transition: background-color .25s cubic-bezier(.2,.8,.2,1); }
 .proc-row-btn:focus-visible { border-radius: 20px !important; }
 @media (max-width: 1199px) { #stack { padding-top: 96px !important; padding-bottom: 96px !important; } }
 @media (max-width: 767px) { #stack { padding-top: 72px !important; padding-bottom: 72px !important; } }

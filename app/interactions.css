@@ -105,8 +105,9 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 }
 
 /* process stages */
-.proc-row-btn .proc-row { transition: background-color .25s var(--t-out); }
-@media (hover: hover) { .proc-row-btn:hover { background-color: #ffffff !important; } .proc-row-btn:hover .proc-row, .proc-row-btn:hover + * .proc-row { border-top-color: transparent !important; } }
+/* hover behaves like the open stage: same rounding, and the dividers above and below disappear */
+.proc-row-btn .proc-row { transition: background-color .25s var(--t-out), border-color .25s var(--t-out); }
+@media (hover: hover) { .proc-row-btn:hover { background-color: #ffffff !important; } .proc-row-btn:hover .proc-row, .proc-stage:hover + .proc-stage .proc-row { border-top-color: transparent !important; } }
 
 /* ---------- lead form ---------- */
 .lf { font-family: 'Montserrat', 'Onest', sans-serif; }
