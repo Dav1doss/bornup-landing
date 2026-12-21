@@ -589,9 +589,9 @@ export default function Services() {
             <img alt="" aria-hidden="true" src="/img/star.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "30px", bottom: "6px", width: "44px", transform: "rotate(16deg)", filter: "drop-shadow(0 8px 12px rgba(120,160,10,.35))", "--d": "1.4s" }} className="ax-3d" />
           </div>
         </div>
-        <div className="svc-cta" style={{ gridColumn: "span 12", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "32px", padding: "36px 40px", borderRadius: "28px", background: "rgba(255,255,255,.04)", border: "1.5px dashed rgba(255,255,255,.22)" }}>
+        <div className="svc-cta" style={{ gridColumn: "span 12", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "32px", padding: "36px 40px", borderRadius: "28px", background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.12)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "24px" }}>
-            <span style={{ width: "64px", height: "64px", borderRadius: "20px", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center", flex: "none", boxShadow: "0 10px 24px rgba(150,190,20,.28)" }}>
+            <span className="svc-cta-ico" style={{ width: "64px", height: "64px", borderRadius: "20px", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center", flex: "none", boxShadow: "0 10px 24px rgba(150,190,20,.28)" }}>
               <svg aria-hidden="true" fill="#121611" height="28" viewBox="0 0 24 24" width="28">
                 <path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" />
               </svg>
