@@ -783,3 +783,8 @@ section[id], header[id] { scroll-margin-top: 80px; }
 @media (max-width: 767px) {
   #start .lf-chip:is([data-chip="Новий продукт"], [data-chip="UI/UX"]) { display: none; }
 }
+
+/* ---------- Phones: copyright goes last in the footer, below the legal links ---------- */
+@media (max-width: 767px) {
+  .foot-copy { order: 1; margin-top: 10px; }
+}
