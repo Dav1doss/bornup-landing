@@ -76,7 +76,8 @@ export default function SiteHeader() {
           ))}
         </nav>
         <a href="#contact" className="site-header__cta">
-          <span>Обговорити проєкт</span>
+          <span className="site-header__cta-full">Обговорити проєкт</span>
+          <span className="site-header__cta-short">Консультація</span>
           <span className="site-header__cta-dot" aria-hidden="true">
             <Arrow />
           </span>

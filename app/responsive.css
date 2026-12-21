@@ -69,6 +69,7 @@
   color: #fff;
   transition: background-color .2s ease, color .2s ease;
 }
+.site-header__cta-short { display: none; }
 .site-header__cta-dot--lime { width: 44px; height: 44px; background: #D2F53F; color: #121611; }
 .site-header__burger {
   display: none;
@@ -352,10 +353,15 @@ section[id], header[id] { scroll-margin-top: 80px; }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 767px) {
-  .site-header__bar { height: 68px; padding: 0 16px 0 20px; grid-template-columns: 1fr auto; }
+  .site-header__bar { height: 68px; padding: 0 16px 0 20px; grid-template-columns: 1fr auto auto; column-gap: 10px; }
   .site-header.is-scrolled .site-header__bar { height: 64px; }
   .site-header__logo { width: 122px; height: 43px; }
-  .site-header__cta { display: none; }
+  /* phones: a compact «Консультація» button next to the burger */
+  .site-header__cta { height: 42px; padding: 0 5px 0 16px; gap: 8px; font-size: 14px; }
+  .site-header__cta .site-header__cta-full { display: none; }
+  .site-header__cta .site-header__cta-short { display: inline; }
+  .site-header__cta .site-header__cta-dot { width: 30px; height: 30px; }
+  .site-header.is-open .site-header__cta { visibility: hidden; }
   .site-header__burger { width: 44px; height: 44px; }
   .site-header__burger span { left: 12px; right: 12px; }
   .site-header__burger span:first-child { top: 16px; }
@@ -680,4 +686,14 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .foot-bottom { align-items: center !important; text-align: center; }
   .foot-copy { align-items: center; }
   .foot-legal { justify-content: center; }
+}
+@media (max-width: 380px) {
+  .site-header__bar { padding: 0 12px 0 16px !important; column-gap: 8px !important; }
+  .site-header__logo { width: 108px !important; height: 38px !important; }
+  .site-header__cta { height: 40px !important; padding: 0 4px 0 12px !important; gap: 6px !important; font-size: 13px !important; }
+  .site-header__cta .site-header__cta-dot { width: 28px !important; height: 28px !important; }
+}
+@media (max-width: 340px) {
+  .site-header__cta { padding: 0 12px !important; }
+  .site-header__cta .site-header__cta-dot { display: none !important; }
 }
