@@ -102,9 +102,17 @@ export default function Footer() {
             Born to Grow · Built to Win
           </span>
         </span>
-        <a href="/privacy" style={{ color: "#8d9188", textDecoration: "underline", textUnderlineOffset: "4px", textDecorationColor: "rgba(255,255,255,.18)" }}>
-          Політика конфіденційності
-        </a>
+        <span className="foot-legal" style={{ display: "flex", flexWrap: "wrap", gap: "12px 28px" }}>
+          <a href="/privacy" style={{ color: "#8d9188", textDecoration: "underline", textUnderlineOffset: "4px", textDecorationColor: "rgba(255,255,255,.18)" }}>
+            Політика конфіденційності
+          </a>
+          <a href="/oferta" style={{ color: "#8d9188", textDecoration: "underline", textUnderlineOffset: "4px", textDecorationColor: "rgba(255,255,255,.18)" }}>
+            Публічна оферта
+          </a>
+          <a href="/rekvizyty" style={{ color: "#8d9188", textDecoration: "underline", textUnderlineOffset: "4px", textDecorationColor: "rgba(255,255,255,.18)" }}>
+            Реквізити
+          </a>
+        </span>
       </div>
     </footer>
   );

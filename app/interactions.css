@@ -64,13 +64,8 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 .rb:disabled { opacity: .3; }
 
 /* ---------- 3. text links ---------- */
-/* header nav: white pill on hover (from design), lime dot for the section on screen */
-.site-header__nav a { position: relative; }
-.site-header__nav a::after {
-  content: ""; position: absolute; left: 50%; bottom: -4px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%;
-  background: #8DBF00; opacity: 0; scale: .4; transition: opacity .25s var(--t-out), scale .25s var(--t-spring);
-}
-.site-header__nav a.is-active::after { opacity: 1; scale: 1; }
+/* header nav: white pill on hover (from design); the section on screen gets the same pill */
+.nav-link.is-active::before { opacity: 1; }
 .nav-link:not(:hover)::before { transition-duration: .15s; }
 @media (hover: none) { .nav-link:hover::before { opacity: 0; } }
 

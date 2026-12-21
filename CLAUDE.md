@@ -30,7 +30,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 ## Service pages
 
 - `app/not-found.tsx` (404), `app/error.tsx` (500) and `app/global-error.tsx` share `components/StatusScreen.tsx` inside `components/ServiceShell.tsx` (header + footer). Styles: `app/pages.css`.
-- `app/privacy/page.tsx` is a DRAFT policy: the owner details, address and retention period are placeholders.
+- Legal pages share `components/LegalPage.tsx`: `/privacy`, `/oferta` (public offer), `/rekvizyty` (requisites). All are DRAFTS; the details live in `lib/legal.ts` as [placeholders] and need a lawyer's review.
 - `robots.ts`, `sitemap.ts`, `manifest.ts`, `opengraph-image.png`, `apple-icon.png`. Base URL comes from `NEXT_PUBLIC_SITE_URL` (`lib/site.ts`).
 - Header and footer links use `/#section` so they work from any page. The popup provider lives in `app/layout.tsx`.
 - Interaction states (hover, focus, press) live in `app/interactions.css`, matching the «Інтерактивні стани» board.
@@ -54,4 +54,4 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 
 ## Next steps
 
-Fill the legal details in `/privacy`, real social links, final FAQ copy, set `NEXT_PUBLIC_SITE_URL` once the domain is bought.
+Fill the legal details in `lib/legal.ts` and the [__] gaps in `/oferta`, real social links, final FAQ copy, set `NEXT_PUBLIC_SITE_URL` once the domain is bought.

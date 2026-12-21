@@ -206,3 +206,16 @@
 
 /* more air between cases */
 @media (min-width: 1200px) { .cz-row + .cz-row { margin-top: 112px !important; } }
+
+/* key–value rows (requisites) */
+.legal__rows { margin: 0; display: flex; flex-direction: column; }
+.legal__rows > div { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; padding: 14px 0; border-top: 1px solid #efebe3; }
+.legal__rows > div:first-child { border-top: 0; padding-top: 0; }
+.legal__rows dt { font-size: 15px; font-weight: 600; color: #8b8e85; }
+.legal__rows dd { margin: 0; font-weight: 600; color: #121611; overflow-wrap: anywhere; }
+.legal__mono { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.legal__grid--single { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+.legal__lead a { color: #121611; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #8DBF00; }
+@media (max-width: 767px) {
+  .legal__rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

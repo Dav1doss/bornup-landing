@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import ServiceShell from "@/components/ServiceShell";
+import LegalPage from "@/components/LegalPage";
+import { LEGAL } from "@/lib/legal";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -9,9 +10,9 @@ export const metadata: Metadata = {
 };
 
 /* NOTE: draft. The legal entity, address and retention period must be confirmed before launch. */
-const UPDATED = "21 грудня 2026";
-const OWNER = "ФОП [Прізвище Ім’я По батькові], РНОКПП [—]"; // TODO: real details
-const ADDRESS = "[поштова адреса]"; // TODO
+const UPDATED = LEGAL.updated;
+const OWNER = `${LEGAL.owner}, РНОКПП ${LEGAL.taxId}`;
+const ADDRESS = LEGAL.address;
 
 const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
   {
@@ -127,41 +128,11 @@ const SECTIONS: { id: string; title: string; body: React.ReactNode }[] = [
 
 export default function Privacy() {
   return (
-    <ServiceShell>
-      <article className="legal">
-        <header className="legal__head">
-          <h1 className="legal__title">Політика конфіденційності</h1>
-          <p className="legal__lead">
-            Коротко: ми отримуємо лише те, що ви вводите у&nbsp;форму, використовуємо це, щоб відповісти на&nbsp;заявку, і&nbsp;видаляємо на&nbsp;ваше прохання.
-          </p>
-          <p className="legal__date">Оновлено {UPDATED}</p>
-        </header>
-
-        <div className="legal__grid">
-          <nav className="legal__toc" aria-label="Зміст">
-            <p>Зміст</p>
-            <ol>
-              {SECTIONS.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`}>{s.title}</a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-
-          <div className="legal__body">
-            {SECTIONS.map((s, i) => (
-              <section key={s.id} id={s.id} className="legal__card">
-                <h2>
-                  <span>{String(i + 1).padStart(2, "0")}</span>
-                  {s.title}
-                </h2>
-                {s.body}
-              </section>
-            ))}
-          </div>
-        </div>
-      </article>
-    </ServiceShell>
+    <LegalPage
+      title="Політика конфіденційності"
+      lead={<>Коротко: ми отримуємо лише те, що ви вводите у&nbsp;форму, використовуємо це, щоб відповісти на&nbsp;заявку, і&nbsp;видаляємо на&nbsp;ваше прохання.</>}
+      updated={UPDATED}
+      sections={SECTIONS}
+    />
   );
 }
