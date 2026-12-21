@@ -250,3 +250,6 @@
 @media (max-width: 767px) {
   .legal__rows > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
+
+/* «Розробка»: four chips in the first row, so Node.js starts the second one */
+@media (min-width: 768px) { .stack__card--dev ul { max-width: 610px; } }
