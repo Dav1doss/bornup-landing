@@ -473,3 +473,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
 .proc-progress span.is-on { background: #121611; }
 @media (prefers-reduced-motion: reduce) { .proc-fold, .proc-stage .proc-card * { transition: none !important; animation: none !important; } }
 @media (max-width: 1320px) { .proc-card { grid-template-columns: 1fr !important; } }
+
+/* Process: on desktop the left column sits in the vertical middle of the stages plate. */
+@media (min-width: 1200px) { .proc-grid { align-items: center !important; } }

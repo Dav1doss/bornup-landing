@@ -14,7 +14,7 @@ export default function Process() {
             до&nbsp;пікселя
           </h2>
           <p style={{ margin: "22px 0 0", maxWidth: "560px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "18px", lineHeight: "30px", fontWeight: "500", color: "#33362f" }}>
-            Клікабельний прототип&nbsp;— уже на&nbsp;другому етапі: ви&nbsp;бачите продукт щеще&nbsp;до&nbsp;початку розробки.nbsp;доще&nbsp;до&nbsp;початку розробки.nbsp;початкуще&nbsp;до&nbsp;початку розробки.nbsp;розробки.
+            Клікабельний прототип&nbsp;— уже на&nbsp;другому етапі: ви&nbsp;бачите продукт ще&nbsp;до&nbsp;початку&nbsp;розробки.
           </p>
           <div style={{ display: "flex", alignItems: "center", gap: "18px", marginTop: "36px" }}>
             <a className="btn-xl" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#141a14", color: "#ffffff" }}>
