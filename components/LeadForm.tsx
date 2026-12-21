@@ -39,13 +39,35 @@ function format(raw: string, c: Country) {
   return out;
 }
 
+/** Small drawn flags (20×14). Accurate enough to recognise at this size. */
+const FLAGS: Record<string, React.ReactNode> = {
+  UA: (<><rect width="20" height="7" fill="#0057B7" /><rect y="7" width="20" height="7" fill="#FFD700" /></>),
+  PL: (<><rect width="20" height="7" fill="#FFFFFF" /><rect y="7" width="20" height="7" fill="#DC143C" /></>),
+  DE: (<><rect width="20" height="4.67" fill="#000000" /><rect y="4.67" width="20" height="4.67" fill="#DD0000" /><rect y="9.33" width="20" height="4.67" fill="#FFCE00" /></>),
+  CZ: (<><rect width="20" height="7" fill="#FFFFFF" /><rect y="7" width="20" height="7" fill="#D7141A" /><path d="M0 0 10 7 0 14Z" fill="#11457E" /></>),
+  GB: (
+    <>
+      <rect width="20" height="14" fill="#012169" />
+      <path d="M0 0 20 14M20 0 0 14" stroke="#FFFFFF" strokeWidth="2.8" />
+      <path d="M0 0 20 14M20 0 0 14" stroke="#C8102E" strokeWidth="1.2" />
+      <path d="M10 0v14M0 7h20" stroke="#FFFFFF" strokeWidth="4.2" />
+      <path d="M10 0v14M0 7h20" stroke="#C8102E" strokeWidth="2.4" />
+    </>
+  ),
+  US: (
+    <>
+      <rect width="20" height="14" fill="#FFFFFF" />
+      {[0, 2, 4, 6, 8, 10, 12].map((y) => (<rect key={y} y={y * 1.077} width="20" height="1.077" fill="#B22234" />))}
+      <rect width="9" height="7.54" fill="#3C3B6E" />
+    </>
+  ),
+};
+
 function Flag({ c }: { c: Country }) {
   return (
-    <span aria-hidden="true" className="lf-flag">
-      {c.flag.map((col, i) => (
-        <span key={i} style={{ background: col }} />
-      ))}
-    </span>
+    <svg className="lf-flag" width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
+      {FLAGS[c.code]}
+    </svg>
   );
 }
 
@@ -261,7 +283,7 @@ export default function LeadForm({ align = "left", source, note = true }: { alig
                   >
                     <Flag c={c} />
                     {c.name}
-                    <span>{c.dial}</span>
+                    <span className="lf-menu__dial">{c.dial}</span>
                   </li>
                 ))}
               </ul>

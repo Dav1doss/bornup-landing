@@ -114,7 +114,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 
 /* process stages */
 .proc-row-btn .proc-row { transition: background-color .25s var(--t-out); }
-@media (hover: hover) { .proc-row-btn:hover .proc-row { background-color: #ffffff !important; } }
+@media (hover: hover) { .proc-row-btn:hover { background-color: #ffffff !important; } .proc-row-btn:hover .proc-row, .proc-row-btn:hover + * .proc-row { border-top-color: transparent !important; } }
 
 /* ---------- lead form ---------- */
 .lf { font-family: 'Montserrat', 'Onest', sans-serif; }
@@ -171,8 +171,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 .lf-cc:focus-visible { outline: none !important; background: rgba(210,245,63,.12); }
 .lf-cc__chev { opacity: .6; transition: rotate .25s var(--t-out); }
 .is-open .lf-cc__chev { rotate: 180deg; }
-.lf-flag { display: inline-flex; flex-direction: column; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; flex: none; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
-.lf-flag > span { flex: 1; }
+.lf-flag { display: block; flex: none; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
 .lf-menu {
   position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; min-width: 260px; margin: 0; padding: 6px; list-style: none;
   border-radius: 16px; background: #1b221a; border: 1px solid rgba(255,255,255,.12); box-shadow: 0 24px 48px rgba(0,0,0,.4);
@@ -180,10 +179,10 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 }
 @keyframes lfMenu { from { opacity: 0; scale: .96; translate: 0 -6px; } }
 .lf-menu li { display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: 500 14px 'Montserrat', sans-serif; color: #e6e8df; }
-.lf-menu li span:last-child { margin-left: auto; color: #8d9188; font-weight: 600; }
+.lf-menu__dial { margin-left: auto; color: #8d9188; font-weight: 600; }
 .lf-menu li.is-hl { background: rgba(255,255,255,.08); }
 .lf-menu li.is-on { color: #D2F53F; }
-.lf-menu li.is-on span:last-child { color: #D2F53F; }
+.lf-menu li.is-on .lf-menu__dial { color: #D2F53F; }
 
 /* consent checkbox */
 .lf-consent { position: relative; display: flex; align-items: center; gap: 12px; margin-top: 22px; cursor: pointer; font-size: 13.5px; line-height: 20px; font-weight: 500; color: #b9bdb3; }

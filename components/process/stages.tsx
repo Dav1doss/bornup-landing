@@ -180,13 +180,6 @@ export const STAGE_CARDS = [
             Карта сторінок
           </span>
         </div>
-        <div style={{ display: "flex", gap: "6px", marginTop: "auto", paddingTop: "24px", maxWidth: "260px" }}>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
-        </div>
       </div>
       <div style={{ position: "relative", height: "240px" }}>
         <div style={{ position: "absolute", left: "0", right: "24px", top: "0", bottom: "0", borderRadius: "16px", background: "#f3efe9", overflow: "hidden", border: "1px solid rgba(255,255,255,.4)" }}>
@@ -284,13 +277,6 @@ export const STAGE_CARDS = [
             Клікабельний макет
           </span>
         </div>
-        <div style={{ display: "flex", gap: "6px", marginTop: "auto", paddingTop: "24px", maxWidth: "260px" }}>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
-        </div>
       </div>
       <div className="proc-mock" style={{ position: "relative", height: "230px" }}>
         <div style={{ position: "absolute", left: "0", right: "24px", top: "0", bottom: "0", borderRadius: "16px", background: "#f3efe9", overflow: "hidden", border: "1px solid rgba(255,255,255,.4)" }}>
@@ -375,13 +361,6 @@ export const STAGE_CARDS = [
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
             Адаптив
           </span>
-        </div>
-        <div style={{ display: "flex", gap: "6px", marginTop: "auto", paddingTop: "24px", maxWidth: "260px" }}>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
         </div>
       </div>
       <div style={{ position: "relative", height: "240px" }}>
@@ -474,13 +453,6 @@ export const STAGE_CARDS = [
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
             Тестовий домен
           </span>
-        </div>
-        <div style={{ display: "flex", gap: "6px", marginTop: "auto", paddingTop: "24px", maxWidth: "260px" }}>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "rgba(255,255,255,.14)" }}></span>
         </div>
       </div>
       <div style={{ position: "relative", height: "240px" }}>
@@ -625,13 +597,6 @@ export const STAGE_CARDS = [
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
             Запуск
           </span>
-        </div>
-        <div style={{ display: "flex", gap: "6px", marginTop: "auto", paddingTop: "24px", maxWidth: "260px" }}>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
-          <span style={{ flex: "1", height: "4px", borderRadius: "2px", background: "#D2F53F" }}></span>
         </div>
       </div>
       <div style={{ position: "relative", height: "240px" }}>
