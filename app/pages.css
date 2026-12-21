@@ -35,7 +35,6 @@
   transition: background-color .25s cubic-bezier(.2,.8,.2,1), border-color .25s, color .25s, scale .15s;
 }
 @media (hover: hover) { .st__ghost:hover { background: #fff; color: #121611; border-color: #fff; } }
-.st__ghost:active { scale: .97; }
 .st__links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; margin-top: 44px; font-size: 14px; font-weight: 500; color: #8d9188; }
 .st__links > span { margin-right: 4px; }
 .st__chip {
@@ -138,7 +137,6 @@
   .cv__tool:hover { background: rgba(18,22,17,.8); }
   .cv__nav:hover { background: #D2F53F; color: #121611; border-color: #D2F53F; }
 }
-.cv__tool:active, .cv__nav:active { scale: .92; }
 .cv__tool:focus-visible, .cv__nav:focus-visible, .cv__dots button:focus-visible { outline: 2px solid #D2F53F; outline-offset: 3px; }
 
 .cv__dots { flex: none; display: flex; gap: 6px; padding: 9px 12px; border-radius: 999px; background: #fff; }
@@ -196,7 +194,6 @@
 .cz-more__dot { flex: none; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #D2F53F; color: #121611; transition: rotate .45s cubic-bezier(.34,1.56,.64,1), background-color .25s; }
 .cz-row:hover .cz-more__text, .cz-more:focus-visible .cz-more__text { max-width: 140px; opacity: 1; margin-right: 14px; }
 @media (hover: hover) { .cz-more:hover .cz-more__dot { rotate: 45deg; background: #c2e52a; } }
-.cz-more:active .cz-more__dot { scale: .94; }
 .cz-more:focus-visible { outline-offset: 4px; }
 @media (hover: none) { .cz-more__text { max-width: 140px; opacity: 1; margin-right: 14px; } }
 @media (prefers-reduced-motion: reduce) { .cz-more__text, .cz-more__dot { transition: none; } }

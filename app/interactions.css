@@ -32,7 +32,6 @@
   .btn-xl:hover > span:last-child, .btn-pill:hover > span:last-child, .hero__btn:hover > span:last-child, .btn-lime:hover > span:last-child,
   .btn-lime-pill:hover:not(:disabled) > .btn-dot, .site-header__cta:hover .site-header__cta-dot { rotate: 45deg; }
 }
-.btn-xl:active, .btn-pill:active, .hero__btn:active, .btn-lime:active, .btn-lime-pill:active:not(:disabled), .site-header__cta:active, .st__ghost:active { scale: .97; }
 
 /* black pill used as a <button> (case «Детальніше») */
 .btn-dark {
@@ -59,7 +58,6 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
   .fsoc:hover > * { scale: 1.15; }
   .pop-close:hover { background-color: rgba(255,255,255,.18) !important; }
 }
-.rb:not(:disabled):active, .fsoc:active, .pop-close:active { scale: .92; }
 .rb:disabled { cursor: default !important; }
 .rb:disabled { opacity: .3; }
 
@@ -95,7 +93,6 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 #services .svc-card > .svc-link { position: absolute; inset: 0; z-index: 6; border-radius: 28px; }
 #services .svc-card > .svc-link:focus-visible { outline-offset: -3px; border-radius: 28px; }
 #services .svc-card:has(.svc-link:focus-visible) .svc-arrow { opacity: 1; transform: none; }
-#services .svc-card:active { scale: .99; transition: scale .15s var(--t-out); }
 @media (hover: none) { #services .svc-arrow { opacity: 1; transform: none; } }
 @media (hover: none) { .ax-sec .svc-card [class*="ax-"] { animation: none !important; } }
 
@@ -117,18 +114,15 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 .lf-label i { font-style: normal; color: #D2F53F; margin-left: 3px; }
 .lf-label em { font-style: normal; font-weight: 500; color: #7f857a; }
 .lf-label--group { margin-bottom: 12px; }
-.lf--center .lf-label--group { text-align: center; }
 .lf-chips { display: flex; flex-wrap: wrap; gap: 10px; }
-.lf--center .lf-chips { justify-content: center; }
 .lf-chip {
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 999px; cursor: pointer;
   font: 600 14px 'Montserrat', sans-serif; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16);
   transition: background-color .25s var(--t-out), border-color .25s, box-shadow .25s, scale .15s var(--t-out);
 }
-.lf-chip.is-on { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.5); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 22px rgba(0,0,0,.25); backdrop-filter: blur(10px); }
+.lf-chip.is-on { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.45); }
 
 @media (hover: hover) { .lf-chip:not(.is-on):hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); } }
-.lf-chip:active { scale: .95; }
 @keyframes lfPop { from { scale: 0; } to { scale: 1; } }
 
 .lf { min-width: 0; }
@@ -160,8 +154,8 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 .lf-box > input:-webkit-autofill::first-line { font: 500 15px 'Montserrat', sans-serif; color: #fff; }
 .lf-box > input:autofill { background: transparent !important; }
 @media (hover: hover) { .lf-box:hover { border-color: rgba(255,255,255,.28); } }
-.lf-box:focus-within { border-color: #D2F53F; box-shadow: 0 0 0 4px rgba(210,245,63,.18); background: rgba(10,14,10,.5); }
-.lf-field.is-error .lf-box { border-color: #ff8a73; box-shadow: 0 0 0 4px rgba(255,138,115,.14); }
+.lf-box:focus-within { border-color: rgba(255,255,255,.45); background: rgba(10,14,10,.45); }
+.lf-field.is-error .lf-box { border-color: #ff8a73; }
 .lf-field.is-valid .lf-box > input { padding-right: 46px; }
 .lf-msg { display: block; margin-top: 7px; font-size: 13px; font-weight: 500; color: #ff8a73; animation: lfMsg .25s var(--t-out); }
 .lf-msg--form { margin: 14px 0 0; }
@@ -180,7 +174,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 .lf-cc .lf-flag { width: 18px; height: 13px; }
 .lf-cc__chev { width: 10px; height: 10px; margin-left: -1px; }
 @media (hover: hover) { .lf-cc:hover { background: rgba(255,255,255,.06); } }
-.lf-cc:focus-visible { outline: none !important; background: rgba(210,245,63,.12); }
+.lf-cc:focus-visible { outline: none !important; background: rgba(255,255,255,.06); }
 .lf-cc__chev { opacity: .6; transition: rotate .25s var(--t-out); }
 .is-open .lf-cc__chev { rotate: 180deg; }
 .lf-flag { display: block; flex: none; width: 20px; height: 14px; border-radius: 3px; overflow: hidden; box-shadow: 0 0 0 1px rgba(255,255,255,.18); }
@@ -197,7 +191,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   transition: border-color .2s;
 }
 .lf-menu__search::placeholder { color: #8d9188; }
-.lf-menu__search:focus { border-color: rgba(210,245,63,.6); }
+.lf-menu__search:focus { border-color: rgba(255,255,255,.4); }
 .lf-menu__list { margin: 0; padding: 0 2px 0 0; list-style: none; max-height: 220px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.25) transparent; }
 .lf-menu li { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 10px; cursor: pointer; font: 500 14px 'Montserrat', sans-serif; color: #e6e8df; }
 .lf-menu__name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -260,7 +254,6 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 /* about: direction chips open the popup; no shadows */
 .dir-chip { box-shadow: none !important; transition: background-color .25s var(--t-out), border-color .25s var(--t-out), scale .15s var(--t-out); }
 @media (hover: hover) { .dir-chip:hover { border-color: #b9b3a6 !important; } }
-.dir-chip:active { scale: .96; }
 .dir-chip:focus-visible { border-radius: 999px; }
 
 /* Popup subtitle: never more than two lines. Phones get the short version. */
