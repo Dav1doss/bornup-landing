@@ -94,13 +94,20 @@
 .site-header__burger span:last-child { top: 26px; }
 .site-header.is-open .site-header__burger span:first-child { top: 22px; transform: rotate(45deg); }
 .site-header.is-open .site-header__burger span:last-child { top: 22px; transform: rotate(-45deg); }
-.site-header__menu { padding: 8px 20px 28px; max-width: 1440px; margin: 0 auto; }
+/* Mobile menu: a full-screen panel under the bar — big numbered links, then the CTA and contacts at the bottom. */
+.site-header__menu {
+  position: absolute; left: 0; right: 0; top: 100%; height: calc(100dvh - 72px); overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 32px;
+  padding: 12px 20px calc(24px + env(safe-area-inset-bottom)); background: #f3efe9; box-sizing: border-box;
+}
 .site-header__menu[hidden] { display: none; }
 .site-header__menu nav { display: flex; flex-direction: column; }
 .site-header__menu nav a {
+  display: flex; align-items: baseline; gap: 14px;
   padding: 16px 4px;
   border-bottom: 1px solid rgba(18, 22, 17, .08);
-  font-size: 22px;
+  animation: menuIn .45s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * 40ms);
+  font-size: 28px;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: #121611;
@@ -541,3 +548,52 @@ section[id], header[id] { scroll-margin-top: 80px; }
 .hero__spark svg { animation: sparkSpin 14s linear infinite; }
 @keyframes sparkSpin { to { rotate: 360deg; } }
 @media (prefers-reduced-motion: reduce) { .hero__spark svg { animation: none; } }
+
+.site-header__menu-num { font-size: 13px; font-weight: 700; letter-spacing: 0; color: #a2a59c; min-width: 22px; }
+.site-header__menu nav a.is-active { color: #121611; }
+.site-header__menu nav a.is-active .site-header__menu-num { color: #8DBF00; }
+.site-header__menu-foot { display: flex; flex-direction: column; gap: 20px; animation: menuIn .45s .25s cubic-bezier(.2,.8,.2,1) both; }
+.site-header__menu-foot .site-header__menu-cta { margin-top: 0; justify-content: space-between; }
+.site-header__menu-contacts { display: flex; flex-direction: column; gap: 6px; }
+.site-header__menu-contacts a { padding: 6px 0; font-size: 16px; font-weight: 600; color: #55584f; text-decoration: none; }
+@keyframes menuIn { from { opacity: 0; translate: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .site-header__menu nav a, .site-header__menu-foot { animation: none; } }
+
+/* ================= Mobile pass ================= */
+/* services: illustrations keep their desktop layout and are zoomed to the card width */
+.svc-ill.is-fit { flex: none !important; width: var(--w) !important; height: var(--h) !important; min-height: 0 !important; zoom: var(--z); margin-left: calc(16px / var(--z)) !important; margin-right: calc(16px / var(--z)) !important; }
+
+@media (max-width: 767px) {
+  .site-header.is-open .site-header__menu { height: calc(100dvh - 64px); }
+
+  /* stages: a swipe slider of the open cards with numbered tabs */
+  .proc-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 32px -20px 14px; padding: 0 20px; }
+  .proc-tabs::-webkit-scrollbar { display: none; }
+  .proc-tabs button { all: unset; flex: none; display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px 0 12px; border-radius: 999px; background: #f3efe9; font: 700 14px 'Montserrat', sans-serif; color: #55584f; cursor: pointer; transition: background-color .25s, color .25s; }
+  .proc-tabs button span { font-size: 12px; color: #a2a59c; }
+  .proc-tabs button.is-on { background: #141a14; color: #fff; }
+  .proc-tabs button.is-on span { color: #D2F53F; }
+  .proc-plate { display: flex !important; gap: 12px; overflow-x: auto !important; scroll-snap-type: x mandatory; scrollbar-width: none; background: transparent !important; border: 0 !important; padding: 0 20px !important; margin: 0 -20px; border-radius: 0 !important; }
+  .proc-plate::-webkit-scrollbar { display: none; }
+  .proc-stage { flex: 0 0 88%; scroll-snap-align: center; }
+  .proc-stage .proc-fold--row { display: none !important; }
+  .proc-stage .proc-fold--card { grid-template-rows: 1fr !important; opacity: 1 !important; height: 100%; }
+  .proc-stage .proc-fold--card > div, .proc-stage .proc-card { height: 100%; box-sizing: border-box; }
+  .proc-stage .proc-card > div:nth-child(3) > * { animation: none !important; }
+
+  /* FAQ: questions first, the «Не знайшли відповідь?» card after them */
+  .faq-grid > div:first-child { display: contents; }
+  .faq-grid > div:first-child > h2 { order: 0; }
+  .faq-grid > :nth-child(2) { order: 1; }
+  .faq-aside { order: 2; }
+
+  /* footer: the two link lists side by side */
+  .foot-grid { grid-template-columns: 1fr 1fr !important; column-gap: 20px !important; }
+  .foot-grid > :first-child, .foot-grid > :last-child { grid-column: 1 / -1; }
+  footer .flink { padding: 8px 0 !important; margin-top: 0 !important; }
+
+  /* cases: «Детальніше» always visible on phones */
+  .cz-more__text { max-width: 140px !important; opacity: 1 !important; margin-right: 14px !important; }
+}
+.proc-tabs { display: none; }
+@media (max-width: 767px) { .proc-tabs { display: flex; } }

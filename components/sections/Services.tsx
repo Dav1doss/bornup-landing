@@ -1,3 +1,4 @@
+import SvcFit from "../SvcFit";
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Services() {
   return (
@@ -625,6 +626,7 @@ export default function Services() {
           </a>
         </div>
       </div>
+    <SvcFit />
     </section>
   );
 }

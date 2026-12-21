@@ -45,6 +45,13 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - «Стек» section (`components/sections/Stack.tsx`, data in `components/tools-data.ts`, icons from Simple Icons, brand colour on hover) sits between «Етапи» and «Відгуки».
 - «Етапи»: the pinned track is the tallest content height seen + 260px per stage (never shrinks, to avoid jumps), so the next section shows up right after the last stage. Collapsed rows have no rounding; the open card tightens only on short screens (≤ 820px / ≤ 680px tall).
 
+## Mobile (< 768px)
+
+- Menu: full-screen panel under the bar with numbered links, CTA and contacts; the page underneath doesn't scroll.
+- «Етапи»: a swipe slider of the open cards with numbered tabs (`MobileTabs` in `ProcessStages.tsx`).
+- Service illustrations keep their desktop layout and are zoomed to the card (`components/SvcFit.tsx`, below 1200px).
+- FAQ: questions first, then «Не знайшли відповідь?». Footer link lists sit side by side.
+
 ## Next steps
 
 Fill the legal details in `/privacy`, real social links, final FAQ copy, set `NEXT_PUBLIC_SITE_URL` once the domain is bought.

@@ -52,9 +52,13 @@ export default function SiteHeader() {
     const onResize = () => window.innerWidth >= 1200 && setOpen(false);
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", onResize);
+    // The menu covers the whole screen, so the page under it must not scroll.
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
+      document.body.style.overflow = prev;
     };
   }, [open]);
 
@@ -91,18 +95,25 @@ export default function SiteHeader() {
       </div>
       <div id="mobile-menu" className="site-header__menu" hidden={!open}>
         <nav aria-label="Мобільне меню">
-          {LINKS.map(([href, label]) => (
-            <a key={href} href={href} onClick={() => setOpen(false)}>
+          {LINKS.map(([href, label], i) => (
+            <a key={href} href={href} onClick={() => setOpen(false)} className={active === href ? "is-active" : undefined} style={{ "--i": i } as React.CSSProperties}>
+              <span className="site-header__menu-num">{String(i + 1).padStart(2, "0")}</span>
               {label}
             </a>
           ))}
         </nav>
-        <a href="#contact" className="site-header__menu-cta" onClick={() => setOpen(false)}>
-          <span>Обговорити проєкт</span>
-          <span className="site-header__cta-dot site-header__cta-dot--lime" aria-hidden="true">
-            <Arrow size={16} />
-          </span>
-        </a>
+        <div className="site-header__menu-foot">
+          <a href="#contact" className="site-header__menu-cta" onClick={() => setOpen(false)}>
+            <span>Обговорити проєкт</span>
+            <span className="site-header__cta-dot site-header__cta-dot--lime" aria-hidden="true">
+              <Arrow size={16} />
+            </span>
+          </a>
+          <div className="site-header__menu-contacts">
+            <a href="mailto:hello@bornup.com">hello@bornup.com</a>
+            <a href="https://t.me/bornup">Telegram @bornup</a>
+          </div>
+        </div>
       </div>
     </div>
   );
