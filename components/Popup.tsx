@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import LeadForm from "./LeadForm";
+import { DEFAULT_COPY, POPUP_COPY } from "./popup-copy";
 
 const F = "'Montserrat', 'Onest', sans-serif";
 const Ctx = createContext<() => void>(() => {});
@@ -12,9 +13,11 @@ export const useOpenPopup = () => useContext(Ctx);
 export function PopupProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [service, setService] = useState<string | undefined>();
+  const [topic, setTopic] = useState<string | undefined>();
   const dialogRef = useRef<HTMLDivElement>(null);
   const show = useCallback(() => {
     setService(undefined);
+    setTopic(undefined);
     setOpen(true);
   }, []);
 
@@ -25,6 +28,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
       if (a) {
         e.preventDefault();
         setService((a as HTMLElement).dataset.service);
+        setTopic((a as HTMLElement).dataset.topic);
         setOpen(true);
       }
     };
@@ -57,6 +61,8 @@ export function PopupProvider({ children }: { children: ReactNode }) {
     };
   }, [open]);
 
+  const copy = (topic && POPUP_COPY[topic]) || DEFAULT_COPY;
+
   return (
     <Ctx.Provider value={show}>
       {children}
@@ -84,12 +90,15 @@ export function PopupProvider({ children }: { children: ReactNode }) {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
             <h3 id="popup-title" style={{ margin: 0, fontFamily: F, fontSize: 30, lineHeight: 1.2, fontWeight: 800, letterSpacing: "-0.03em", color: "#ffffff", textAlign: "center" }}>
-              Прототип вашого сайту<br />за&nbsp;24&nbsp;години
+              {copy.title[0]}
+              <br />
+              {copy.title[1]}
             </h3>
             <p style={{ margin: "12px auto 28px", maxWidth: 512, fontFamily: F, fontSize: 15, lineHeight: "23px", fontWeight: 500, color: "#b9bdb3", textAlign: "center" }}>
-              Залиште контакти&nbsp;— за&nbsp;20&nbsp;хвилин <b style={{ color: "#ffffff" }}>безкоштовної консультації</b> оцінимо задачу, строки й&nbsp;бюджет, а&nbsp;наступного дня покажемо клікабельний прототип.
+              Залиште контакти&nbsp;— за&nbsp;20&nbsp;хвилин <b style={{ color: "#ffffff" }}>безкоштовної консультації</b> {copy.consult}, а&nbsp;за&nbsp;
+              <b style={{ color: "#ffffff" }}>24&nbsp;години</b> покажемо клікабельний прототип{copy.proto ? ` ${copy.proto}` : ""}.
             </p>
-            <LeadForm align="center" source={service ? `Картка послуги «${service}»` : "Попап «Обговорити проєкт»"} initialService={service} />
+            <LeadForm align="center" source={topic ? `Попап «${copy.name}»` : "Попап «Обговорити проєкт»"} initialService={service} />
           </div>
         </div>
       )}

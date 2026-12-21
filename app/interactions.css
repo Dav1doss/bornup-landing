@@ -164,10 +164,10 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 /* country code */
 .lf-cc {
   all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px 0 16px; cursor: pointer;
-  font: 600 15px 'Montserrat', sans-serif; color: #fff; border-right: 1px solid rgba(255,255,255,.12); border-radius: 16px 0 0 16px;
+  font: 600 15px 'Montserrat', sans-serif; color: #fff; border-right: 1px solid rgba(255,255,255,.12); border-radius: 16px 0 0 16px; padding: 0 10px 0 14px; gap: 7px;
   transition: background-color .2s;
 }
-.lf-box--phone input { padding-left: 14px; }
+.lf-box--phone input { padding-left: 12px; padding-right: 12px; }
 @media (hover: hover) { .lf-cc:hover { background: rgba(255,255,255,.06); } }
 .lf-cc:focus-visible { outline: none !important; background: rgba(210,245,63,.12); }
 .lf-cc__chev { opacity: .6; transition: rotate .25s var(--t-out); }

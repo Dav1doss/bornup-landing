@@ -39,7 +39,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 
 - Buttons: black, lime (`.is-lime`) and outline (`.btn-outline`) pills — see the families at the top of `app/interactions.css`. No shadows on buttons.
 - Cases: «Детальніше» opens `components/CaseModal.tsx` with data from `components/cases-data.ts` (placeholder content).
-- About direction chips and service cards open the lead popup with the matching service preselected (`data-service`).
+- About direction chips and service cards open the lead popup with the matching service preselected (`data-service`) and their own headline and subtitle (`data-topic` → `components/popup-copy.ts`).
 - Lead form: one service at a time; phone mask per country (`COUNTRIES` in `LeadForm.tsx`).
 - Reviews are a slider (`components/ReviewsNav.tsx`).
 - «Етапи»: rows are compact while pinned; the open card tightens only on short screens (≤ 820px / ≤ 680px tall).
