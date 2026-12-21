@@ -166,10 +166,10 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 /* country code */
 .lf-cc {
   all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px 0 16px; cursor: pointer;
-  font: 600 15px 'Montserrat', sans-serif; color: #fff; border-right: 1px solid rgba(255,255,255,.12); border-radius: 999px 0 0 999px; padding: 0 8px 0 16px; gap: 5px; font-size: 14px; letter-spacing: -0.01em;
+  font: 600 15px 'Montserrat', sans-serif; color: #fff; border-radius: 999px 0 0 999px; padding: 0 8px 0 16px; gap: 5px; font-size: 14px; letter-spacing: -0.01em;
   transition: background-color .2s;
 }
-.lf-box--phone > input { padding-left: 10px; padding-right: 10px; letter-spacing: -0.01em; }
+.lf-box--phone > input { padding-left: 4px; padding-right: 10px; letter-spacing: -0.01em; }
 .lf-field.is-valid .lf-box--phone > input { padding-right: 36px; }
 .lf-cc .lf-flag { width: 18px; height: 13px; }
 .lf-cc__chev { width: 10px; height: 10px; margin-left: -1px; }
