@@ -280,3 +280,23 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 /* Footer legal links: no underline; on hover they only brighten to a soft white. */
 .foot-legal a { transition: color .2s var(--t-out); }
 @media (hover: hover) { .foot-legal a:hover { color: rgba(255,255,255,.82) !important; } }
+
+/* «Етапи»: looping illustration animations, running only in the open stage card. */
+@media (prefers-reduced-motion: no-preference) {
+  .proc-stage.is-open .proc-ill__badge { animation: illFloat 4s ease-in-out infinite; }
+  .proc-stage.is-open .ill-bar { transform-origin: left center; animation: illBar 3.6s cubic-bezier(.45,0,.2,1) infinite; }
+  .proc-stage.is-open .ill-code { transform-origin: left center; animation: illType 5.4s cubic-bezier(.3,0,.2,1) infinite; }
+  .proc-stage.is-open .ill-caret { animation: illBlink 1s steps(1) infinite; }
+  .proc-stage.is-open .ill-pulse { animation: illPulse 1.8s ease-in-out infinite; }
+  .proc-stage.is-open .d1 { animation-delay: .18s; } .proc-stage.is-open .d2 { animation-delay: .36s; }
+  .proc-stage.is-open .d3 { animation-delay: .54s; } .proc-stage.is-open .d4 { animation-delay: .72s; }
+  .proc-stage.is-open .d5 { animation-delay: .9s; }  .proc-stage.is-open .d6 { animation-delay: 1.08s; }
+  .proc-stage.is-open .d7 { animation-delay: 1.26s; }
+}
+@keyframes illFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+@keyframes illBar { 0% { scale: .25 1; opacity: .5; } 35%, 80% { scale: 1 1; opacity: 1; } 100% { scale: .25 1; opacity: .5; } }
+@keyframes illType { 0% { scale: 0 1; } 22%, 82% { scale: 1 1; } 94%, 100% { scale: 0 1; } }
+@keyframes illBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes illPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(210,245,63,.6); } 50% { box-shadow: 0 0 0 5px rgba(210,245,63,0); } }
+@media (hover: hover) { .faq-cta:hover { border-color: rgba(18,22,17,.45) !important; } }
+.btn-outline.faq-cta { border: 1px solid rgba(18,22,17,.18) !important; padding-left: 24px !important; }

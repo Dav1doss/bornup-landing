@@ -15,18 +15,18 @@ export default function Faq() {
                 Не&nbsp;знайшли відповідь?
               </h3>
               <p style={{ margin: "0 0 28px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#55584f" }}>
-                Поставте питання на&nbsp;
+                Запишіться на&nbsp;
                 <b style={{ color: "#121611" }}>
-                  безкоштовній консультації
+                  безкоштовну консультацію
                 </b>
-                &nbsp;— 20 хвилин, без зобовʼязань.
+                , де ми обговоримо ваше питання та&nbsp;підберемо найкраще рішення.
               </p>
-              <a className="btn-pill btn-outline" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "52px", boxSizing: "border-box", padding: "0 6.5px 0 24px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap", background: "transparent", color: "#121611", border: "1.5px solid #121611" }}>
+              <a className="btn-pill btn-outline faq-cta" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "52px", boxSizing: "border-box", padding: "0 6px 0 24px", borderRadius: "999px", border: "1px solid rgba(18,22,17,.18)", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap", background: "transparent", color: "#121611" }}>
                 <span>
-                  Обговорити проєкт
+                  Записатися
                 </span>
                 <span aria-hidden="true" style={{ flex: "none", width: "36px", height: "36px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "#121611", color: "#ffffff" }}>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
                     <path d="M7 17L17 7" />
                     <path d="M8 7h9v9" />
                   </svg>

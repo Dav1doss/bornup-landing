@@ -181,7 +181,7 @@ export const STAGE_CARDS = [
           </span>
         </div>
       </div>
-      <div style={{ position: "relative", height: "240px" }}>
+      <div className="proc-ill" style={{ position: "relative", height: "240px" }}>
         <div style={{ position: "absolute", left: "0", right: "24px", top: "0", bottom: "0", borderRadius: "16px", background: "#f3efe9", overflow: "hidden", border: "1px solid rgba(255,255,255,.4)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#ffffff", borderBottom: "1px solid #e4dfd5" }}>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e5c1b8" }}></span>
@@ -198,15 +198,15 @@ export const STAGE_CARDS = [
             <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "10px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <span style={{ width: "12px", height: "12px", borderRadius: "4px", background: "#D2F53F" }}></span>
-                <span style={{ width: "70%", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.14)" }}></span>
+                <span className="ill-bar d0" style={{ width: "70%", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.14)" }}></span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <span style={{ width: "12px", height: "12px", borderRadius: "4px", background: "#D2F53F" }}></span>
-                <span style={{ width: "55%", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.14)" }}></span>
+                <span className="ill-bar d1" style={{ width: "55%", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.14)" }}></span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                 <span style={{ width: "12px", height: "12px", borderRadius: "4px", background: "#D2F53F" }}></span>
-                <span style={{ width: "62%", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.14)" }}></span>
+                <span className="ill-bar d2" style={{ width: "62%", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.14)" }}></span>
               </div>
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", marginTop: "16px" }}>
@@ -224,7 +224,7 @@ export const STAGE_CARDS = [
             </div>
           </div>
         </div>
-        <span style={{ position: "absolute", right: "0", bottom: "-10px", display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px 8px 8px", borderRadius: "14px", background: "rgba(20,26,20,.88)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(12px)" }}>
+        <span className="proc-ill__badge" style={{ position: "absolute", right: "0", bottom: "-10px", display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px 8px 8px", borderRadius: "14px", background: "rgba(20,26,20,.88)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(12px)" }}>
           <span style={{ width: "24px", height: "24px", borderRadius: "8px", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }}>
               <path d="M5 12.5l4.5 4.5L19 7.5" />
@@ -278,7 +278,7 @@ export const STAGE_CARDS = [
           </span>
         </div>
       </div>
-      <div className="proc-mock" style={{ position: "relative", height: "230px" }}>
+      <div className="proc-mock proc-ill" style={{ position: "relative", height: "230px" }}>
         <div style={{ position: "absolute", left: "0", right: "24px", top: "0", bottom: "0", borderRadius: "16px", background: "#f3efe9", overflow: "hidden", border: "1px solid rgba(255,255,255,.4)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#ffffff", borderBottom: "1px solid #e4dfd5" }}>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e5c1b8" }}></span>
@@ -292,7 +292,7 @@ export const STAGE_CARDS = [
             <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", lineHeight: "1.15", fontWeight: "800", color: "#121611", maxWidth: "70%" }}>
               Ваш продукт ще до&nbsp;розробки
             </span>
-            <div style={{ width: "46%", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.12)", marginTop: "10px" }}></div>
+            <div className="ill-bar d1" style={{ width: "46%", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.12)", marginTop: "10px" }}></div>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginTop: "12px", height: "26px", padding: "0 4px 0 12px", borderRadius: "13px", background: "#121611", color: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9px", fontWeight: "700" }}>
               Спробувати
               <span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "#D2F53F" }}></span>
@@ -308,7 +308,7 @@ export const STAGE_CARDS = [
         <svg width="22" height="22" viewBox="0 0 24 24" style={{ position: "absolute", left: "128px", top: "104px" }} fill="#ffffff" stroke="#121611" strokeWidth="1.6" strokeLinejoin="round">
           <path d="M4 2l16 9-7 2-3 7z" />
         </svg>
-        <span style={{ position: "absolute", right: "0", bottom: "-10px", display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px 8px 8px", borderRadius: "14px", background: "rgba(20,26,20,.88)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(12px)", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
+        <span className="proc-ill__badge" style={{ position: "absolute", right: "0", bottom: "-10px", display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px 8px 8px", borderRadius: "14px", background: "rgba(20,26,20,.88)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(12px)", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
           <span style={{ width: "24px", height: "24px", borderRadius: "8px", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
               <path d="M5 12.5l4.5 4.5L19 7.5" />
@@ -363,7 +363,7 @@ export const STAGE_CARDS = [
           </span>
         </div>
       </div>
-      <div style={{ position: "relative", height: "240px" }}>
+      <div className="proc-ill" style={{ position: "relative", height: "240px" }}>
         <div style={{ position: "absolute", left: "0", right: "24px", top: "0", bottom: "0", borderRadius: "16px", background: "#f3efe9", overflow: "hidden", border: "1px solid rgba(255,255,255,.4)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#ffffff", borderBottom: "1px solid #e4dfd5" }}>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e5c1b8" }}></span>
@@ -386,7 +386,7 @@ export const STAGE_CARDS = [
               </span>
               <div style={{ display: "flex", flexDirection: "column", gap: "6px", paddingBottom: "4px" }}>
                 <span style={{ width: "90px", height: "7px", borderRadius: "3px", background: "rgba(18,22,17,.5)" }}></span>
-                <span style={{ width: "64px", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.14)" }}></span>
+                <span className="ill-bar d1" style={{ width: "64px", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.14)" }}></span>
               </div>
             </div>
             <div style={{ display: "flex", gap: "8px", marginTop: "16px" }}>
@@ -400,7 +400,7 @@ export const STAGE_CARDS = [
             </div>
           </div>
         </div>
-        <span style={{ position: "absolute", right: "0", bottom: "-10px", display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px 8px 8px", borderRadius: "14px", background: "rgba(20,26,20,.88)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(12px)" }}>
+        <span className="proc-ill__badge" style={{ position: "absolute", right: "0", bottom: "-10px", display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px 8px 8px", borderRadius: "14px", background: "rgba(20,26,20,.88)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(12px)" }}>
           <span style={{ width: "24px", height: "24px", borderRadius: "8px", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }}>
               <path d="M5 12.5l4.5 4.5L19 7.5" />
@@ -455,7 +455,7 @@ export const STAGE_CARDS = [
           </span>
         </div>
       </div>
-      <div style={{ position: "relative", height: "240px" }}>
+      <div className="proc-ill" style={{ position: "relative", height: "240px" }}>
         <div style={{ position: "absolute", left: "0", right: "24px", top: "0", bottom: "0", borderRadius: "16px", background: "#f3efe9", overflow: "hidden", border: "1px solid rgba(255,255,255,.4)" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#ffffff", borderBottom: "1px solid #e4dfd5" }}>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e5c1b8" }}></span>
@@ -471,7 +471,7 @@ export const STAGE_CARDS = [
                 Збірка проєкту
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", height: "16px", padding: "0 7px", borderRadius: "8px", background: "#121611", fontSize: "8px", fontWeight: "700", color: "#ffffff" }}>
-                <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#D2F53F" }}></span>
+                <span className="ill-pulse" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#D2F53F" }}></span>
                 Онлайн
               </span>
             </div>
@@ -480,38 +480,38 @@ export const STAGE_CARDS = [
                 <span style={{ width: "8px", fontSize: "7px", fontWeight: "600", color: "#6f7569" }}>
                   1
                 </span>
-                <span style={{ width: "26px", height: "6px", borderRadius: "3px", background: "#D2F53F" }}></span>
-                <span style={{ width: "70px", height: "6px", borderRadius: "3px", background: "rgba(255,255,255,.3)" }}></span>
+                <span className="ill-code d0" style={{ width: "26px", height: "6px", borderRadius: "3px", background: "#D2F53F" }}></span>
+                <span className="ill-code d1" style={{ width: "70px", height: "6px", borderRadius: "3px", background: "rgba(255,255,255,.3)" }}></span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span style={{ width: "8px", fontSize: "7px", fontWeight: "600", color: "#6f7569" }}>
                   2
                 </span>
                 <span style={{ width: "10px" }}></span>
-                <span style={{ width: "38px", height: "6px", borderRadius: "3px", background: "#D2F53F" }}></span>
-                <span style={{ width: "54px", height: "6px", borderRadius: "3px", background: "rgba(255,255,255,.14)" }}></span>
+                <span className="ill-code d2" style={{ width: "38px", height: "6px", borderRadius: "3px", background: "#D2F53F" }}></span>
+                <span className="ill-code d3" style={{ width: "54px", height: "6px", borderRadius: "3px", background: "rgba(255,255,255,.14)" }}></span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span style={{ width: "8px", fontSize: "7px", fontWeight: "600", color: "#6f7569" }}>
                   3
                 </span>
                 <span style={{ width: "22px" }}></span>
-                <span style={{ width: "84px", height: "6px", borderRadius: "3px", background: "rgba(255,255,255,.3)" }}></span>
+                <span className="ill-code d4" style={{ width: "84px", height: "6px", borderRadius: "3px", background: "rgba(255,255,255,.3)" }}></span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span style={{ width: "8px", fontSize: "7px", fontWeight: "600", color: "#6f7569" }}>
                   4
                 </span>
                 <span style={{ width: "10px" }}></span>
-                <span style={{ width: "30px", height: "6px", borderRadius: "3px", background: "#D2F53F" }}></span>
-                <span style={{ width: "44px", height: "6px", borderRadius: "3px", background: "rgba(255,255,255,.14)" }}></span>
+                <span className="ill-code d5" style={{ width: "30px", height: "6px", borderRadius: "3px", background: "#D2F53F" }}></span>
+                <span className="ill-code d6" style={{ width: "44px", height: "6px", borderRadius: "3px", background: "rgba(255,255,255,.14)" }}></span>
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                 <span style={{ width: "8px", fontSize: "7px", fontWeight: "600", color: "#6f7569" }}>
                   5
                 </span>
-                <span style={{ width: "26px", height: "6px", borderRadius: "3px", background: "#D2F53F" }}></span>
-                <span style={{ width: "2px", height: "9px", background: "#ffffff" }}></span>
+                <span className="ill-code d7" style={{ width: "26px", height: "6px", borderRadius: "3px", background: "#D2F53F" }}></span>
+                <span className="ill-caret" style={{ width: "2px", height: "9px", background: "#ffffff" }}></span>
               </div>
             </div>
             <span style={{ fontSize: "10px", fontWeight: "700", color: "#121611" }}>
@@ -545,7 +545,7 @@ export const STAGE_CARDS = [
             </div>
           </div>
         </div>
-        <span style={{ position: "absolute", right: "0", bottom: "-10px", display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px 8px 8px", borderRadius: "14px", background: "rgba(20,26,20,.88)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(12px)" }}>
+        <span className="proc-ill__badge" style={{ position: "absolute", right: "0", bottom: "-10px", display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px 8px 8px", borderRadius: "14px", background: "rgba(20,26,20,.88)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(12px)" }}>
           <span style={{ width: "24px", height: "24px", borderRadius: "8px", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }}>
               <path d="M5 12.5l4.5 4.5L19 7.5" />
@@ -599,7 +599,7 @@ export const STAGE_CARDS = [
           </span>
         </div>
       </div>
-      <div style={{ position: "relative", height: "240px" }}>
+      <div className="proc-ill" style={{ position: "relative", height: "240px" }}>
         <div style={{ position: "absolute", left: "0", right: "24px", top: "0", bottom: "0", borderRadius: "16px", background: "#f3efe9", overflow: "hidden", border: "1px solid rgba(255,255,255,.4)", display: "flex", alignItems: "flex-end", justifyContent: "center", gap: "16px", padding: "0 16px 72px", boxSizing: "border-box" }}>
           <div style={{ position: "absolute", left: "0", right: "0", top: "0", display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#ffffff", borderBottom: "1px solid #e4dfd5" }}>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e5c1b8" }}></span>
@@ -623,11 +623,11 @@ export const STAGE_CARDS = [
                 </span>
               </span>
             </div>
-            <span style={{ display: "block", height: "5px", borderRadius: "3px", background: "#D2F53F" }}></span>
+            <span className="ill-bar d0" style={{ display: "block", height: "5px", borderRadius: "3px", background: "#D2F53F" }}></span>
           </div>
           <div style={{ position: "relative", width: "108px", height: "68px", borderRadius: "6px", background: "#ffffff", border: "2px solid #121611", boxSizing: "border-box" }}>
             <div style={{ position: "absolute", inset: "6px", display: "flex", flexDirection: "column", gap: "4px" }}>
-              <span style={{ width: "50%", height: "5px", borderRadius: "3px", background: "#121611" }}></span>
+              <span className="ill-bar d1" style={{ width: "50%", height: "5px", borderRadius: "3px", background: "#121611" }}></span>
               <span style={{ width: "80%", height: "4px", borderRadius: "2px", background: "rgba(18,22,17,.14)" }}></span>
               <span style={{ width: "62%", height: "4px", borderRadius: "2px", background: "rgba(18,22,17,.14)" }}></span>
               <span style={{ width: "26px", height: "9px", borderRadius: "5px", background: "#D2F53F", marginTop: "3px" }}></span>
@@ -644,7 +644,7 @@ export const STAGE_CARDS = [
           </div>
           <div style={{ position: "relative", width: "52px", height: "70px", borderRadius: "8px", background: "#ffffff", border: "2px solid #121611", boxSizing: "border-box" }}>
             <div style={{ position: "absolute", inset: "6px", display: "flex", flexDirection: "column", gap: "4px" }}>
-              <span style={{ width: "70%", height: "5px", borderRadius: "3px", background: "#121611" }}></span>
+              <span className="ill-bar d2" style={{ width: "70%", height: "5px", borderRadius: "3px", background: "#121611" }}></span>
               <span style={{ width: "100%", height: "4px", borderRadius: "2px", background: "rgba(18,22,17,.14)" }}></span>
               <span style={{ width: "100%", height: "16px", borderRadius: "4px", background: "#E6E8DF" }}></span>
               <span style={{ width: "20px", height: "8px", borderRadius: "4px", background: "#D2F53F" }}></span>
@@ -664,7 +664,7 @@ export const STAGE_CARDS = [
               <span style={{ width: "100%", height: "4px", borderRadius: "2px", background: "#121611", marginTop: "2px" }}></span>
               <span style={{ width: "100%", height: "3px", borderRadius: "2px", background: "rgba(18,22,17,.14)" }}></span>
               <span style={{ width: "100%", height: "3px", borderRadius: "2px", background: "rgba(18,22,17,.14)" }}></span>
-              <span style={{ width: "100%", height: "6px", borderRadius: "3px", background: "#D2F53F", marginTop: "2px" }}></span>
+              <span className="ill-bar d3" style={{ width: "100%", height: "6px", borderRadius: "3px", background: "#D2F53F", marginTop: "2px" }}></span>
             </div>
             <span style={{ position: "absolute", left: "50%", bottom: "-19px", transform: "translateX(-50%)", fontSize: "9px", fontWeight: "600", color: "#55584f", whiteSpace: "nowrap" }}>
               Телефон
@@ -676,7 +676,7 @@ export const STAGE_CARDS = [
             </span>
           </div>
         </div>
-        <span style={{ position: "absolute", right: "0", bottom: "-10px", display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px 8px 8px", borderRadius: "14px", background: "rgba(20,26,20,.88)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(12px)" }}>
+        <span className="proc-ill__badge" style={{ position: "absolute", right: "0", bottom: "-10px", display: "flex", alignItems: "center", gap: "8px", padding: "8px 12px 8px 8px", borderRadius: "14px", background: "rgba(20,26,20,.88)", border: "1px solid rgba(255,255,255,.18)", backdropFilter: "blur(12px)" }}>
           <span style={{ width: "24px", height: "24px", borderRadius: "8px", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }}>
               <path d="M5 12.5l4.5 4.5L19 7.5" />

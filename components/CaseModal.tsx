@@ -168,7 +168,7 @@ export default function CaseModal() {
           </div>
           <button
             type="button"
-            className="btn-dark cv__cta-btn"
+            className="btn-lime-pill cv__cta-btn"
             aria-label="Обговорити проєкт"
             onClick={() => {
               close();
