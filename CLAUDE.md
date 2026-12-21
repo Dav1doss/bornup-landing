@@ -20,6 +20,7 @@ The design lives on a Claude Design canvas: artboards `Design-Landing.dc.html` (
 
 - Every link to `#contact` opens the lead popup (`components/Popup.tsx`).
 - `components/LeadForm.tsx` posts to `/api/lead`, which forwards the lead to Telegram and/or SMTP. See `.env.example`.
+- Write `-webkit-backdrop-filter` BEFORE `backdrop-filter`: in the other order the CSS minifier drops the unprefixed one and Chrome shows no blur.
 - Selectors like `[style*="…"]` do not work, because React serialises inline styles differently. Use class names for CSS hooks (see `app/design.css`).
 
 ## Responsive
@@ -38,7 +39,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 ## Behaviour added after the canvas port
 
 - Buttons: black, lime (`.is-lime`) and outline (`.btn-outline`) pills — see the families at the top of `app/interactions.css`. No shadows on buttons.
-- Cases: the lime arrow reveals «Детальніше» on hover; it (or the case picture) opens the case viewer `components/CaseModal.tsx` — a looping slider of screenshots from `/public/cases/<slug>-N.webp` (16:10) + a consultation plate. Data in `components/cases-data.ts` (placeholder screenshots and content).
+- Cases: the lime arrow reveals «Детальніше» on hover; it (or the case picture) opens the case viewer `components/CaseModal.tsx` (after the redisaas.digital lightbox): blurred backdrop, no box, a looping slider of screenshots from `/public/cases/<slug>-N.webp` (16:10), big round arrows at the screen edges, zoom + close top-right, dots in a white pill, a glass CTA pill at the bottom. Wheel/trackpad, arrows, ←/→ and swipe switch slides. Data in `components/cases-data.ts` (placeholder screenshots and content).
 - About direction chips and service cards open the lead popup with their own headline and subtitle (`data-topic` → `components/popup-copy.ts`).
 - Lead form: no service chosen by default, one at a time (tap again to clear), no dot on chips; phone mask per country (`COUNTRIES` in `LeadForm.tsx`).
 - Reviews are an endless slider (cards are cloned before/after the real set) with faded edges (`components/ReviewsNav.tsx`).
