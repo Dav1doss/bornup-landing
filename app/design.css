@@ -78,7 +78,8 @@
 .ax-sec .ax-ua, .ax-sec .ax-en { border-radius: 7px; --lt: 4.4s; --ld: 2.4s; }
 .ax-sec .ax-ua { --lp: axLangOn; } .ax-sec .ax-en { --lp: axLangOff; }
 /* the lime arrow breathes softly while the card is hovered */
-@keyframes svcArrow { 0%, 100% { scale: 1; box-shadow: 0 0 0 0 rgba(210,245,63,.35); } 50% { scale: 1.06; box-shadow: 0 0 0 7px rgba(210,245,63,.12); } }
+@keyframes svcArrow { 0%, 100% { scale: 1; box-shadow: 0 0 0 0 var(--ring, rgba(210,245,63,.14)); } 50% { scale: 1.06; box-shadow: 0 0 0 7px var(--ring, rgba(210,245,63,.14)); } }
+#services .svc-grid > :nth-child(3) .svc-arrow { --ring: rgba(18,22,17,.14); } /* lime card, dark arrow */
 @media (hover: hover) { #services .svc-card:hover .svc-arrow { animation: svcArrow 2s ease-in-out .35s infinite; } }
 
 footer .flink:hover .fdot { background: #D2F53F !important; transform: scale(1.5); } footer .flink:hover { color: #D2F53F !important; }
