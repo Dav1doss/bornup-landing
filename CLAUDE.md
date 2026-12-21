@@ -61,7 +61,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - «Етапи»: a swipe slider of the open cards with numbered tabs (`MobileTabs` in `ProcessStages.tsx`).
 - Service illustrations keep their desktop layout and are zoomed to the card (`components/SvcFit.tsx`, below 1200px).
 - «Обговорити проєкт» (same size and look as the hero button: black, 58px, centred) is pinned to the bottom on a blurred sand gradient (`components/MobileCta.tsx`, styles at the end of `responsive.css`); it hides while the hero, the contact form or the footer is on screen.
-- FAQ: heading centred (40px), then the questions; no «Не знайшли відповідь?» plate on phones. Footer link lists sit side by side.
+- FAQ: heading centred (40px), then the questions; no «Не знайшли відповідь?» plate on phones. Footer link lists sit side by side; everything in the footer is centred (no dots before links).
 
 ## Next steps
 
