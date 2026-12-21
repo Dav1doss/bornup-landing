@@ -69,6 +69,8 @@ a:focus-visible, button:focus-visible, [role="button"]:focus-visible, summary:fo
 
 /* list links with a dot (footer) — lime text, dot grows (from design) */
 footer .flink { transition: color .2s var(--t-out) !important; padding: 4px 0; margin-top: 6px !important; }
+/* hover only over the link itself, not the empty rest of the column (phones keep the wide tap area) */
+@media (min-width: 768px) { footer .flink { width: fit-content; } }
 footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-spring) !important; }
 /* contact links with an icon tile (start section) — tile turns lime, text white */
 .clink { transition: color .2s var(--t-out) !important; }
