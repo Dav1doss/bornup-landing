@@ -767,3 +767,8 @@ section[id], header[id] { scroll-margin-top: 80px; }
   #services [data-topic="webapp"] + div p + div span { background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.14); color: #e6e8df !important; }
   #services [data-topic="webapp"] ~ .svc-ill { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)) !important; border: 1px solid rgba(255,255,255,.06); }
 }
+
+/* ---------- Phones: tool logos always in their brand colour (no hover there) ---------- */
+@media (max-width: 767px) {
+  .stack .stack__card li svg { color: var(--brand); }
+}
