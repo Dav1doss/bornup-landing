@@ -58,9 +58,9 @@ const Check = ({ size = 12 }: { size?: number }) => (
 type Status = "idle" | "sending" | "sent" | "error";
 type Errors = { name?: string; phone?: string; consent?: string };
 
-export default function LeadForm({ align = "left", source, initialService, note = true }: { align?: "left" | "center"; source: string; initialService?: string; note?: boolean }) {
+export default function LeadForm({ align = "left", source, note = true }: { align?: "left" | "center"; source: string; note?: boolean }) {
   const uid = useId();
-  const [services, setServices] = useState<string[]>([SERVICES.find((x) => x === initialService) ?? SERVICES[0]]);
+  const [services, setServices] = useState<string[]>([]) // nothing is chosen until the visitor picks a chip;
   const [consent, setConsent] = useState(true);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
@@ -118,7 +118,7 @@ export default function LeadForm({ align = "left", source, initialService, note 
 
   // One service at a time: picking a chip replaces the previous choice.
   function toggle(s: string) {
-    setServices([s]);
+    setServices((cur) => (cur[0] === s ? [] : [s]));
   }
 
   async function submit(e: FormEvent<HTMLFormElement>) {

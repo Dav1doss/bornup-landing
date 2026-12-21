@@ -39,8 +39,8 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 
 - Buttons: black, lime (`.is-lime`) and outline (`.btn-outline`) pills — see the families at the top of `app/interactions.css`. No shadows on buttons.
 - Cases: the lime arrow reveals «Детальніше» on hover; it (or the case picture) opens the case viewer `components/CaseModal.tsx` — a looping slider of screenshots from `/public/cases/<slug>-N.webp` (16:10) + a consultation plate. Data in `components/cases-data.ts` (placeholder screenshots and content).
-- About direction chips and service cards open the lead popup with the matching service preselected (`data-service`) and their own headline and subtitle (`data-topic` → `components/popup-copy.ts`).
-- Lead form: one service at a time; phone mask per country (`COUNTRIES` in `LeadForm.tsx`).
+- About direction chips and service cards open the lead popup with their own headline and subtitle (`data-topic` → `components/popup-copy.ts`).
+- Lead form: no service chosen by default, one at a time (tap again to clear), no dot on chips; phone mask per country (`COUNTRIES` in `LeadForm.tsx`).
 - Reviews are an endless slider (cards are cloned before/after the real set) with faded edges (`components/ReviewsNav.tsx`).
 - «Стек» section (`components/sections/Stack.tsx`, data in `components/tools-data.ts`, icons from Simple Icons, brand colour on hover) sits between «Етапи» and «Відгуки».
 - «Етапи»: the pinned track is the tallest content height seen + 260px per stage (never shrinks, to avoid jumps), so the next section shows up right after the last stage. Collapsed rows have no rounding; the open card tightens only on short screens (≤ 820px / ≤ 680px tall).

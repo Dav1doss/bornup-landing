@@ -102,7 +102,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
                 <b style={{ color: "#ffffff" }}>Безкоштовна консультація</b> і&nbsp;прототип <b style={{ color: "#ffffff" }}>за&nbsp;24&nbsp;години</b>.
               </span>
             </p>
-            <LeadForm align="center" note={false} source={topic ? `Попап «${copy.name}»` : "Попап «Обговорити проєкт»"} initialService={service} />
+            <LeadForm align="center" note={false} source={topic ? `Попап «${copy.name}»` : "Попап «Обговорити проєкт»"} />
           </div>
         </div>
       )}
