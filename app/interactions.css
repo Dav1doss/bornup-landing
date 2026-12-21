@@ -14,13 +14,15 @@
 
 /* ---------- 1. pills ---------- */
 .btn-xl, .btn-pill, .hero__btn, .btn-lime, .btn-lime-pill, .site-header__cta, .st__ghost {
+  box-shadow: none !important;
   transition: background-color .25s var(--t-out), color .25s var(--t-out), border-color .25s var(--t-out), box-shadow .25s var(--t-out), scale .15s var(--t-out) !important;
 }
 .btn-xl > span:last-child, .btn-pill > span:last-child, .hero__btn > span:last-child, .btn-lime > span:last-child,
 .btn-lime-pill > .btn-dot, .site-header__cta-dot { transition: rotate .45s var(--t-spring), background-color .25s, color .25s !important; }
 @media (hover: hover) {
-  .btn-xl:hover, .btn-pill:hover, .hero__btn:hover { background-color: #263122 !important; box-shadow: 0 14px 30px rgba(18,22,17,.22) !important; }
-  .btn-lime:hover, .btn-lime-pill:hover:not(:disabled) { background-color: #c6ec22 !important; box-shadow: 0 12px 34px rgba(210,245,63,.38) !important; }
+  /* buttons: no shadow on hover, the fill gets a touch darker and the arrow turns to the right */
+  .btn-xl:hover, .btn-pill:hover, .hero__btn:hover { background-color: #000000 !important; box-shadow: none !important; }
+  .btn-lime:hover, .btn-lime-pill:hover:not(:disabled) { background-color: #c2e52a !important; box-shadow: none !important; }
   .btn-xl:hover > span:last-child, .btn-pill:hover > span:last-child, .hero__btn:hover > span:last-child, .btn-lime:hover > span:last-child,
   .btn-lime-pill:hover:not(:disabled) > .btn-dot, .site-header__cta:hover .site-header__cta-dot { rotate: 45deg; }
 }

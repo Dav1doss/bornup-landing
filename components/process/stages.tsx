@@ -167,7 +167,7 @@ export const STAGE_CARDS = [
           <b style={{ color: "#ffffff" }}>
             20 хвилин консультації
           </b>
-          &nbsp;— розбираємося у&nbsp;вашому бізнесі, аудиторії та&nbsp;цілях і&nbsp;фіксуємо все в&nbsp;брифі.
+          &nbsp;— розбираємо бізнес і&nbsp;цілі, фіксуємо все в&nbsp;брифі.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
@@ -269,9 +269,9 @@ export const STAGE_CARDS = [
         </h3>
         <p style={{ margin: "12px 0 0", maxWidth: "420px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#c9ccc4" }}>
           <b style={{ color: "#ffffff" }}>
-            Прототип, який можна прокликати
+            Прототип за&nbsp;24&nbsp;години
           </b>
-          &nbsp;— ви&nbsp;бачите й&nbsp;тестуєте продукт ще до&nbsp;початку розробки.
+          &nbsp;— тестуєте продукт ще до&nbsp;розробки.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
@@ -361,9 +361,9 @@ export const STAGE_CARDS = [
         </h3>
         <p style={{ margin: "12px 0 0", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#c9ccc4" }}>
           <b style={{ color: "#ffffff" }}>
-            Фінальні макети на&nbsp;основі прототипу
+            Фінальні макети
           </b>
-          &nbsp;— у&nbsp;стилі вашого бренду, разом із&nbsp;дизайн-системою для&nbsp;розвитку продукту.
+          &nbsp;у&nbsp;стилі бренду та&nbsp;дизайн-система для&nbsp;росту.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
@@ -460,9 +460,9 @@ export const STAGE_CARDS = [
         </h3>
         <p style={{ margin: "12px 0 0", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#c9ccc4" }}>
           <b style={{ color: "#ffffff" }}>
-            Дизайн переходить у&nbsp;код без&nbsp;втрат
+            Код без&nbsp;втрат дизайну
           </b>
-          &nbsp;— бо&nbsp;дизайн і&nbsp;розробка в&nbsp;одній команді. Підключаємо форми та&nbsp;потрібні сервіси.
+          &nbsp;— одна команда. Підключаємо форми й&nbsp;сервіси.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
@@ -613,7 +613,7 @@ export const STAGE_CARDS = [
           <b style={{ color: "#ffffff" }}>
             Перевіряємо кожен екран
           </b>
-          {" "}на&nbsp;телефонах, планшетах і&nbsp;компʼютерах, виправляємо дрібниці й&nbsp;запускаємо продукт.
+          {" "}на&nbsp;всіх пристроях і&nbsp;запускаємо продукт.
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
