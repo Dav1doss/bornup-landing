@@ -96,7 +96,7 @@ const Check = ({ size = 12 }: { size?: number }) => (
 );
 
 type Status = "idle" | "sending" | "sent" | "error";
-type Errors = { name?: string; phone?: string; consent?: string };
+type Errors = { services?: string; name?: string; phone?: string; consent?: string };
 
 export default function LeadForm({ align = "left", source }: { align?: "left" | "center"; source: string; note?: boolean }) {
   const uid = useId();
@@ -115,6 +115,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
   const q = query.trim().toLowerCase().replace(/^\+/, "");
   const list = q ? COUNTRIES.filter((c) => c.name.toLowerCase().includes(q) || c.dial.slice(1).startsWith(q)) : COUNTRIES;
   const phoneRef = useRef<HTMLInputElement>(null);
+  const chipsRef = useRef<HTMLDivElement>(null);
   const ccRef = useRef<HTMLDivElement>(null);
   const phoneDigits = phone.replace(/\D/g, "").length;
   const phoneOk = phoneDigits === maskDigits(country);
@@ -169,18 +170,28 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
   // One service at a time: picking a chip replaces the previous choice.
   function toggle(s: string) {
     setServices((cur) => (cur[0] === s ? [] : [s]));
+    if (errors.services) setErrors((x) => ({ ...x, services: undefined }));
   }
 
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const errs: Errors = {};
+    if (!services.length) errs.services = "Оберіть, що потрібно зробити";
     if (!name.trim()) errs.name = "Як до вас звертатися?";
     if (!phoneDigits) errs.phone = "Вкажіть номер телефону";
     else if (!phoneOk) errs.phone = "Номер закороткий";
     if (!consent) errs.consent = "Потрібна згода на обробку даних";
     setErrors(errs);
-    if (Object.keys(errs).length) return;
+    if (Object.keys(errs).length) {
+      // The chips sit at the top of the form, so on phones they can be off screen.
+      // Centre them: a plain focus() would leave them under the sticky header.
+      if (errs.services) {
+        chipsRef.current?.querySelector("button")?.focus({ preventScroll: true });
+        chipsRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+      return;
+    }
     setSendError("");
     setStatus("sending");
     try {
@@ -218,14 +229,27 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
 
   return (
     <form onSubmit={submit} noValidate className={`lf${align === "center" ? " lf--center" : ""}`}>
-      <span className="lf-label lf-label--group">Що&nbsp;потрібно</span>
-      <div className="lf-chips" role="radiogroup" aria-label="Що потрібно">
+      <span className="lf-label lf-label--group">Що&nbsp;потрібно<i>*</i></span>
+      <div
+        ref={chipsRef}
+        className={`lf-chips${errors.services ? " is-error" : ""}`}
+        role="radiogroup"
+        aria-label="Що потрібно"
+        aria-required="true"
+        aria-invalid={!!errors.services}
+        aria-describedby={errors.services ? `lf-services-${uid}` : undefined}
+      >
         {SERVICES.map((s) => (
           <button type="button" key={s} onClick={() => toggle(s)} role="radio" aria-checked={services.includes(s)} className={`lf-chip${services.includes(s) ? " is-on" : ""}`}>
             {s}
           </button>
         ))}
       </div>
+      {errors.services && (
+        <span className="lf-msg" id={`lf-services-${uid}`} role="alert">
+          {errors.services}
+        </span>
+      )}
 
       <div className="lead-2col lf-row">
         <div className={`lf-field${errors.name ? " is-error" : ""}`}>

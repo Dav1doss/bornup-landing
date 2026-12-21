@@ -27,6 +27,9 @@ export async function POST(req: Request) {
   if (!lead.name || !lead.phone) {
     return NextResponse.json({ ok: false, error: "name_and_phone_required" }, { status: 422 });
   }
+  if (!lead.services.some(Boolean)) {
+    return NextResponse.json({ ok: false, error: "service_required" }, { status: 422 });
+  }
 
   const text = [
     "🟢 Нова заявка з сайту BornUp",

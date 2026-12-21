@@ -120,6 +120,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   font: 600 14px 'Montserrat', sans-serif; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.16);
   transition: background-color .25s var(--t-out), border-color .25s, box-shadow .25s, scale .15s var(--t-out);
 }
+.lf-chips.is-error .lf-chip { border-color: #ff8a73; }
 .lf-chip.is-on { background: rgba(255,255,255,.16); border-color: rgba(255,255,255,.45); }
 
 @media (hover: hover) { .lf-chip:not(.is-on):hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.3); } }
