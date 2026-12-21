@@ -38,8 +38,11 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 
 ## Behaviour added after the canvas port
 
+- «Кейси»: the gap below the last case equals the side padding (96 / 40 / 20px).
+- No press-to-shrink (`scale` on `:active`) anywhere. Focus/selected states in the form are quiet: lighter grey border, no lime glow.
+
 - Buttons: black, lime (`.is-lime`) and outline (`.btn-outline`) pills — see the families at the top of `app/interactions.css`. No shadows on buttons.
-- Cases: the lime arrow reveals «Детальніше» on hover; it (or the case picture) opens the case viewer `components/CaseModal.tsx` (after the redisaas.digital lightbox): blurred backdrop, no box, a looping slider of screenshots from `/public/cases/<slug>-N.webp` (16:10), big round arrows at the screen edges, zoom + close top-right, dots in a white pill, a glass CTA pill at the bottom. Wheel/trackpad, arrows, ←/→ and swipe switch slides. Data in `components/cases-data.ts` (placeholder screenshots and content).
+- Cases: the lime arrow reveals «Детальніше» on hover; it (or the case picture) opens the case viewer `components/CaseModal.tsx` (after the redisaas.digital lightbox): blurred backdrop, no box, a looping carousel of screenshots from `/public/cases/<slug>-N.webp` (16:10): the current one big and bright in the middle, previous/next peeking at the sides smaller and dimmed (click one to go to it). Big round glass arrows at the screen edges, glass close button top-right, white CTA plate (radius 24) with a black button at the bottom. No zoom, no dots. Wheel/trackpad, arrows, ←/→ and swipe switch slides. Data in `components/cases-data.ts` (placeholder screenshots and content).
 - About direction chips and service cards open the lead popup with their own headline and subtitle (`data-topic` → `components/popup-copy.ts`).
 - Lead form: no service chosen by default, one at a time (tap again to clear), no dot on chips; phone mask per country (`COUNTRIES` in `LeadForm.tsx`: the 12 countries of the redisaas.digital form, same order), country dropdown with search and a radio marker. Browser autofill keeps the field's own background (`:-webkit-autofill` rules in `interactions.css`).
 - Reviews are an endless slider (cards are cloned before/after the real set) with faded edges (`components/ReviewsNav.tsx`).

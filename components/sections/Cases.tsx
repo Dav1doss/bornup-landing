@@ -3,7 +3,7 @@ import CaseModal from "../CaseModal";
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Cases() {
   return (
-    <section className="sec" id="cases" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "320px 96px 120px", marginTop: "-200px", backgroundColor: "#ffffff", backgroundImage: "linear-gradient(to bottom, #f3efe9 0, #f3efe9 120px, #ffffff 320px)", borderRadius: "0 0 64px 64px", overflow: "hidden", isolation: "isolate", zIndex: "0", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
+    <section className="sec" id="cases" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "320px 96px 96px", marginTop: "-200px", backgroundColor: "#ffffff", backgroundImage: "linear-gradient(to bottom, #f3efe9 0, #f3efe9 120px, #ffffff 320px)", borderRadius: "0 0 64px 64px", overflow: "hidden", isolation: "isolate", zIndex: "0", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(18,22,17,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.05) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(70% 60% at 50% 200px, #000 20%, transparent 75%)", maskImage: "radial-gradient(70% 60% at 50% 200px, #000 20%, transparent 75%)" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", zIndex: "-1", right: "-260px", top: "-104px", width: "760px", height: "620px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.30), rgba(210,245,63,0))" }}></div>
       <div style={{ textAlign: "center" }}>

@@ -12,12 +12,6 @@ const ArrowL = () => (
 const ArrowR = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg>
 );
-const ZoomIn = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /><path d="M11 8v6M8 11h6" /></svg>
-);
-const ZoomOut = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" /><path d="M8 11h6" /></svg>
-);
 const Close = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12" /></svg>
 );
@@ -27,24 +21,36 @@ const ArrowUpRight = () => (
 
 /**
  * Case viewer, after the RediSaaS lightbox: a looping slider of the case screenshots on a blurred
- * backdrop, big round arrows at the screen edges, zoom and close in the top-right corner, dots under
- * the picture and a glass CTA plate at the bottom. Arrows, dots, ←/→, wheel/trackpad and swipe switch slides.
+ * backdrop, big round glass arrows at the screen edges, close in the top-right corner and a white CTA
+ * plate with a black button at the bottom. Arrows, ←/→, wheel/trackpad and swipe switch slides.
  */
 export default function CaseModal() {
   const [item, setItem] = useState<CaseData | null>(null);
   const [index, setIndex] = useState(0);
-  const [zoom, setZoom] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const touchX = useRef<number | null>(null);
   const wheelLock = useRef(0);
   const openLead = useOpenPopup();
   const count = item?.shots.length ?? 0;
 
-  const go = useCallback((d: number) => setIndex((i) => (count ? (i + d + count) % count : 0)), [count]);
-  const close = useCallback(() => {
-    setItem(null);
-    setZoom(false);
-  }, []);
+  // Hidden slides wait on the side the carousel is moving towards, so the one that comes into view
+  // slides in from the edge instead of crossing the screen. On a change of direction they are moved
+  // (invisibly) first, and the step happens a frame later.
+  const [dir, setDir] = useState(1);
+  const dirRef = useRef(1);
+  const go = useCallback(
+    (d: number) => {
+      if (!count) return;
+      const step = () => setIndex((i) => (i + d + count) % count);
+      if (Math.sign(d) !== dirRef.current) {
+        dirRef.current = Math.sign(d);
+        setDir(Math.sign(d));
+        requestAnimationFrame(() => requestAnimationFrame(step));
+      } else step();
+    },
+    [count],
+  );
+  const close = useCallback(() => setItem(null), []);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
@@ -53,7 +59,8 @@ export default function CaseModal() {
       const c = CASES.find((x) => x.slug === b.dataset.case);
       if (c) {
         setIndex(0);
-        setZoom(false);
+        setDir(1);
+        dirRef.current = 1;
         setItem(c);
       }
     };
@@ -76,7 +83,7 @@ export default function CaseModal() {
   useEffect(() => {
     if (!item) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") return zoom ? setZoom(false) : close();
+      if (e.key === "Escape") return close();
       if (e.key === "ArrowRight") return go(1);
       if (e.key === "ArrowLeft") return go(-1);
       if (e.key !== "Tab") return;
@@ -87,7 +94,7 @@ export default function CaseModal() {
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [item, go, close, zoom]);
+  }, [item, go, close]);
 
   if (!item) return null;
 
@@ -112,7 +119,7 @@ export default function CaseModal() {
   return createPortal(
     <div
       ref={boxRef}
-      className={`cv${zoom ? " is-zoom" : ""}`}
+      className="cv"
       role="dialog"
       aria-modal="true"
       aria-label={`Кейс ${item.name}: скріншоти`}
@@ -121,9 +128,6 @@ export default function CaseModal() {
       onWheel={onWheel}
     >
       <div className="cv__tools">
-        <button type="button" className="cv__tool" aria-label={zoom ? "Зменшити" : "Збільшити"} onClick={() => setZoom((z) => !z)}>
-          {zoom ? <ZoomOut /> : <ZoomIn />}
-        </button>
         <button type="button" className="cv__tool" aria-label="Закрити" onClick={close}>
           <Close />
         </button>
@@ -137,20 +141,24 @@ export default function CaseModal() {
       </button>
 
       <div className="cv__center" onClick={(e) => e.target === e.currentTarget && close()}>
-        <div className="cv__stage" aria-roledescription="слайдер" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-          <div className="cv__track" style={{ transform: `translateX(-${index * 100}%)` }}>
-            {item.shots.map((s, i) => (
-              <div className="cv__slide" key={s.src} aria-hidden={i !== index} aria-label={`${i + 1} з ${count}`}>
-                <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading={i === 0 ? "eager" : "lazy"} decoding="async" onClick={() => setZoom((z) => !z)} />
+        <div className="cv__stage" aria-roledescription="карусель" onClick={(e) => e.target === e.currentTarget && close()} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+          {item.shots.map((s, i) => {
+            let d = (i - index + count) % count;
+            if (d > count / 2 || (d === count / 2 && dir < 0)) d -= count;
+            const pos = Math.abs(d) > 1 ? 2 * Math.sign(d) : d;
+            return (
+              <div
+                className={`cv__slide${d === 0 ? " is-on" : ""}${Math.abs(d) > 1 ? " is-hidden" : ""}`}
+                key={s.src}
+                style={{ "--pos": pos } as React.CSSProperties}
+                aria-hidden={d !== 0}
+                aria-label={`${i + 1} з ${count}`}
+                onClick={d === 0 ? undefined : () => go(d)}
+              >
+                <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading={Math.abs(d) <= 1 ? "eager" : "lazy"} decoding="async" draggable={false} />
               </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="cv__dots">
-          {item.shots.map((s, i) => (
-            <button key={s.src} type="button" className={i === index ? "is-on" : ""} aria-label={`Скріншот ${i + 1}`} aria-current={i === index} onClick={() => setIndex(i)} />
-          ))}
+            );
+          })}
         </div>
 
         <div className="cv__cta">
@@ -160,7 +168,7 @@ export default function CaseModal() {
           </div>
           <button
             type="button"
-            className="btn-lime-pill cv__cta-btn"
+            className="btn-dark cv__cta-btn"
             aria-label="Обговорити проєкт"
             onClick={() => {
               close();

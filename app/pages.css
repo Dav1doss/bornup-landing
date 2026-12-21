@@ -114,76 +114,81 @@
 /* ---------- case viewer ---------- */
 /* ---------- case viewer (after the RediSaaS lightbox) ----------
    Blurred page underneath, no box: picture in the middle, big round arrows at the screen edges,
-   zoom + close top-right, dots in a white pill under the picture, glass CTA plate at the bottom. */
+   close top-right, white CTA plate with a black button at the bottom. */
 .cv {
-  --cv-w: min(1000px, calc(100vw - 260px), calc((100dvh - 300px) * 1.6));
+  --cv-w: min(1120px, calc(100vw - 340px), calc((100dvh - 250px) * 1.6));
   position: fixed; inset: 0; z-index: 1000; outline: none; overflow: hidden;
   background: rgba(40,44,38,.42); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   font-family: 'Montserrat', 'Onest', sans-serif; animation: popFade .25s ease;
 }
 .cv__center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 92px 24px 28px; }
-.cv__stage { position: relative; flex: none; width: var(--cv-w); aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden; background: #1e251d; touch-action: pan-y; animation: popIn .35s cubic-bezier(.2,.7,.2,1); transition: width .45s cubic-bezier(.2,.8,.2,1); }
-.cv__track { display: flex; height: 100%; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
-.cv__slide { flex: 0 0 100%; height: 100%; }
-.cv__slide img { display: block; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; user-select: none; -webkit-user-drag: none; }
+.cv__stage { position: relative; flex: none; width: 100vw; height: calc(var(--cv-w) / 1.6); touch-action: pan-y; margin: auto 0; animation: popIn .35s cubic-bezier(.2,.7,.2,1); }
+/* Carousel: the current shot is big and bright in the middle; the previous and next ones peek out at the
+   sides, smaller and dimmed; --pos is -1 / 0 / 1 (or ±2 for the hidden ones waiting off-stage). */
+.cv__slide {
+  --gap: 36px; --side: .8;
+  position: absolute; top: 0; left: 50%; width: var(--cv-w); height: 100%; margin-left: calc(var(--cv-w) / -2);
+  border-radius: 20px; overflow: hidden; background: #1e251d; cursor: pointer;
+  transform: translateX(calc(var(--pos) * (var(--cv-w) * (1 + var(--side)) / 2 + var(--gap)))) scale(var(--side));
+  opacity: .45; filter: saturate(.6) brightness(.8);
+  transition: transform .6s cubic-bezier(.2,.8,.2,1), opacity .45s, filter .45s;
+}
+.cv__slide img { display: block; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.cv__slide.is-on { transform: none; opacity: 1; filter: none; cursor: default; z-index: 1; }
+.cv__slide.is-hidden { opacity: 0; pointer-events: none; }
+@media (hover: hover) { .cv__slide:not(.is-on):not(.is-hidden):hover { opacity: .65; } }
 
 .cv__tools { position: absolute; top: 24px; right: 24px; z-index: 3; display: flex; gap: 12px; }
-.cv__tool, .cv__nav { all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; color: #fff; background: rgba(18,22,17,.55); border: 1px solid rgba(255,255,255,.14); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: background-color .25s, color .25s, border-color .25s, scale .15s, opacity .3s; }
+.cv__tool, .cv__nav {
+  all: unset; box-sizing: border-box; display: flex; align-items: center; justify-content: center; border-radius: 50%; cursor: pointer; color: #fff;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.4);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  transition: background-color .25s, color .25s, border-color .25s, opacity .3s;
+}
 .cv__tool { width: 52px; height: 52px; }
 .cv__tools, .cv__nav { z-index: 3; }
 .cv__nav { position: absolute; z-index: 3; top: calc(50% - 60px); translate: 0 -50%; width: 68px; height: 68px; }
 .cv__nav--prev { left: 32px; } .cv__nav--next { right: 32px; }
 @media (hover: hover) {
-  .cv__tool:hover { background: rgba(18,22,17,.8); }
-  .cv__nav:hover { background: #D2F53F; color: #121611; border-color: #D2F53F; }
+  .cv__tool:hover, .cv__nav:hover { background: rgba(255,255,255,.26); border-color: rgba(255,255,255,.6); }
 }
-.cv__tool:focus-visible, .cv__nav:focus-visible, .cv__dots button:focus-visible { outline: 2px solid #D2F53F; outline-offset: 3px; }
-
-.cv__dots { flex: none; display: flex; gap: 6px; padding: 9px 12px; border-radius: 999px; background: #fff; }
-.cv__dots button { all: unset; width: 8px; height: 8px; border-radius: 4px; background: #c9ccc3; cursor: pointer; transition: width .3s cubic-bezier(.2,.8,.2,1), background-color .25s; }
-.cv__dots button.is-on { width: 26px; background: #121611; }
+.cv__tool:focus-visible, .cv__nav:focus-visible, 
 
 .cv__cta {
   flex: none; display: flex; align-items: center; justify-content: space-between; gap: 32px;
-  width: min(820px, 100%); margin-top: auto; padding: 14px 14px 14px 36px; border-radius: 999px;
-  background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.38);
-  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-  transition: opacity .3s, translate .3s;
+  width: min(820px, 100%); margin-top: auto; padding: 16px 16px 16px 32px; border-radius: 24px;
+  background: #fff; transition: opacity .3s, translate .3s;
 }
-.cv__cta-title { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; color: #fff; }
-.cv__cta-text { margin: 4px 0 0; font-size: 15px; line-height: 22px; font-weight: 500; color: rgba(255,255,255,.78); }
-.cv__cta-btn { flex: none; height: 60px; padding: 0 10px 0 28px; font-size: 15px; }
+.cv__cta-title { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; color: #121611; }
+.cv__cta-text { margin: 4px 0 0; font-size: 15px; line-height: 22px; font-weight: 500; color: #55584f; }
+.cv__cta-btn { flex: none; height: 56px; padding: 0 9px 0 26px; font-size: 15px; }
+@media (hover: hover) { .cv__cta-btn:hover .btn-dot { rotate: 45deg; } }
+.cv__cta-btn .btn-dot { transition: rotate .45s var(--t-spring); }
 .cv__cta-btn .btn-dot { width: 42px; height: 42px; }
 
-/* zoom: the picture takes almost the whole screen, arrows and CTA step aside */
-.cv.is-zoom { --cv-w: min(calc(100vw - 48px), calc((100dvh - 150px) * 1.6)); }
-.cv.is-zoom .cv__slide img { cursor: zoom-out; }
-.cv.is-zoom .cv__nav, .cv.is-zoom .cv__cta { opacity: 0; pointer-events: none; }
-.cv.is-zoom .cv__cta { position: absolute; bottom: 0; translate: 0 20px; }
-@media (prefers-reduced-motion: reduce) { .cv__track, .cv__stage { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cv__slide { transition: opacity .2s; } }
 
 @media (max-width: 1023px) {
-  .cv { --cv-w: min(calc(100vw - 48px), calc((100dvh - 320px) * 1.6)); }
+  .cv { --cv-w: min(calc(100vw - 200px), calc((100dvh - 300px) * 1.6)); }
   .cv__nav { width: 52px; height: 52px; }
   .cv__nav--prev { left: 12px; } .cv__nav--next { right: 12px; }
 }
 @media (max-width: 767px) {
-  .cv { --cv-w: calc(100vw - 20px); }
+  .cv { --cv-w: calc(100vw - 64px); }
+  .cv__slide { --gap: 14px; border-radius: 16px; }
   .cv__center { padding: 84px 10px 14px; gap: 16px; }
   .cv__tools { top: 16px; right: 12px; gap: 10px; }
   .cv__tool { width: 46px; height: 46px; }
   .cv__stage { border-radius: 16px; margin-top: auto; }
-  .cv__dots { margin-bottom: auto; }
-  .cv__slide img { cursor: default; }
-  .cv__nav { display: none; }
-  .cv__cta { flex-direction: row; gap: 14px; padding: 12px 10px 12px 24px; }
+    .cv__nav { display: none; }
+  .cv__cta { flex-direction: row; gap: 14px; padding: 12px 10px 12px 20px; border-radius: 20px; }
   .cv__cta-title { font-size: 17px; }
   .cv__cta-text { font-size: 13px; line-height: 18px; }
   .cv__cta-label { display: none; }
   .cv__cta-btn { width: 56px; height: 56px; padding: 0; justify-content: center; }
   .cv__cta-btn .btn-dot { width: 44px; height: 44px; }
-  .cv.is-zoom { --cv-w: calc(100vw - 20px); }
-}
+  }
 
 /* ---------- case card: «Детальніше» ----------
    At rest only the lime arrow shows. Hovering the case slides the arrow right and reveals the text;
