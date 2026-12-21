@@ -60,6 +60,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - Menu (reference: redisaas.digital): dark blurred full-screen layer, links in a frosted card, centred contacts and socials, lime CTA at the bottom; light logo while open; the page underneath doesn't scroll.
 - «Етапи»: a swipe slider of the open cards with numbered tabs (`MobileTabs` in `ProcessStages.tsx`).
 - Service illustrations keep their desktop layout and are zoomed to the card (`components/SvcFit.tsx`, below 1200px).
+- «Обговорити проєкт» is pinned to the bottom on a blurred sand gradient (`components/MobileCta.tsx`, styles at the end of `responsive.css`); it hides while the hero, the contact form or the footer is on screen.
 - FAQ: questions first, then «Не знайшли відповідь?». Footer link lists sit side by side.
 
 ## Next steps
