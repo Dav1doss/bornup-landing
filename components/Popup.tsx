@@ -41,7 +41,8 @@ export function PopupProvider({ children }: { children: ReactNode }) {
     const opener = document.activeElement as HTMLElement | null;
     const focusables = () =>
       Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])') ?? []);
-    requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLInputElement>("input[name=name]")?.focus({ preventScroll: true }));
+    // Focus the window itself (not a field), so screen readers land in it but no input lights up.
+    requestAnimationFrame(() => dialogRef.current?.focus({ preventScroll: true }));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return setOpen(false);
       if (e.key !== "Tab") return;
@@ -74,6 +75,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
           <div aria-hidden="true" style={{ position: "fixed", right: 180, top: 40, width: 520, height: 520, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.28), rgba(210,245,63,0))", pointerEvents: "none" }} />
           <div
             ref={dialogRef}
+            tabIndex={-1}
             role="dialog"
             aria-modal="true"
             aria-labelledby="popup-title"

@@ -247,3 +247,6 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 
 /* FAQ «Обговорити проєкт»: no outline, just text and the dot */
 .btn-outline { border: 0 !important; padding-left: 0 !important; }
+
+/* the popup window takes focus on open but shows no ring */
+[role="dialog"]:focus { outline: none !important; }
