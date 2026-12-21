@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 
 /**
- * «Стек»: the cards stick under the header one by one and pile up (after the «Експертиза» block on
+ * «Стек» on phones: the cards stick under the header one by one and pile up (after the «Експертиза» block on
  * redisaas.digital). A card that is being covered shrinks a little and dims, so the pile reads as depth.
  */
 export default function StackStick() {
@@ -13,6 +13,10 @@ export default function StackStick() {
     let raf = 0;
     const update = () => {
       raf = 0;
+      if (getComputedStyle(cards[0]).position !== "sticky") {
+        cards.forEach((c) => { c.style.transform = ""; c.style.filter = ""; });
+        return;
+      }
       const tops = cards.map((c) => parseFloat(getComputedStyle(c).top) || 0);
       const rects = cards.map((c) => c.getBoundingClientRect());
       cards.forEach((c, i) => {
