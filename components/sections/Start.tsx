@@ -12,9 +12,7 @@ export default function Start() {
           <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
             Розкажіть
             <br />
-            про&nbsp;вашу
-            <br />
-            ідею
+            про&nbsp;вашу ідею
           </h2>
           <p style={{ margin: "24px 0 0", maxWidth: "440px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "18px", lineHeight: "30px", fontWeight: "500", color: "#c9ccc4" }}>
             Перший крок&nbsp;—{" "}

@@ -697,3 +697,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .site-header__cta { padding: 0 12px !important; }
   .site-header__cta .site-header__cta-dot { display: none !important; }
 }
+
+/* «Розкажіть / про вашу ідею»: keep two lines where the column beside the form is narrowest. */
+@media (min-width: 1281px) and (max-width: 1319px) { #start .h2x { font-size: 62px !important; } }
