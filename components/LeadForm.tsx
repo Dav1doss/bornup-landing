@@ -52,9 +52,9 @@ const Check = ({ size = 12 }: { size?: number }) => (
 type Status = "idle" | "sending" | "sent" | "error";
 type Errors = { name?: string; phone?: string; consent?: string };
 
-export default function LeadForm({ align = "left", source }: { align?: "left" | "center"; source: string }) {
+export default function LeadForm({ align = "left", source, initialService }: { align?: "left" | "center"; source: string; initialService?: string }) {
   const uid = useId();
-  const [services, setServices] = useState<string[]>([SERVICES[0]]);
+  const [services, setServices] = useState<string[]>([SERVICES.find((x) => x === initialService) ?? SERVICES[0]]);
   const [consent, setConsent] = useState(true);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});

@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import LeadForm from "./LeadForm";
 
 const F = "'Montserrat', 'Onest', sans-serif";
@@ -11,7 +11,12 @@ export const useOpenPopup = () => useContext(Ctx);
 
 export function PopupProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
-  const show = useCallback(() => setOpen(true), []);
+  const [service, setService] = useState<string | undefined>();
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const show = useCallback(() => {
+    setService(undefined);
+    setOpen(true);
+  }, []);
 
   useEffect(() => {
     // Any link pointing at #contact opens the popup instead of jumping.
@@ -19,6 +24,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
       const a = (e.target as HTMLElement).closest("a[href='#contact']");
       if (a) {
         e.preventDefault();
+        setService((a as HTMLElement).dataset.service);
         setOpen(true);
       }
     };
@@ -28,13 +34,26 @@ export function PopupProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const opener = document.activeElement as HTMLElement | null;
+    const focusables = () =>
+      Array.from(dialogRef.current?.querySelectorAll<HTMLElement>('button:not([disabled]), a[href], input:not([tabindex="-1"]), [tabindex]:not([tabindex="-1"])') ?? []);
+    requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLInputElement>("input[name=name]")?.focus({ preventScroll: true }));
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") return setOpen(false);
+      if (e.key !== "Tab") return;
+      const f = focusables();
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
     document.addEventListener("keydown", onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = prev;
+      opener?.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -48,6 +67,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
         >
           <div aria-hidden="true" style={{ position: "fixed", right: 180, top: 40, width: 520, height: 520, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.28), rgba(210,245,63,0))", pointerEvents: "none" }} />
           <div
+            ref={dialogRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="popup-title"
@@ -57,6 +77,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
             <button
               type="button"
               aria-label="Закрити"
+              className="pop-close"
               onClick={() => setOpen(false)}
               style={{ position: "absolute", right: 20, top: 20, width: 40, height: 40, borderRadius: "50%", background: "rgba(255,255,255,.08)", border: "1px solid rgba(255,255,255,.16)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
             >
@@ -68,7 +89,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
             <p style={{ margin: "12px auto 28px", maxWidth: 512, fontFamily: F, fontSize: 15, lineHeight: "23px", fontWeight: 500, color: "#b9bdb3", textAlign: "center" }}>
               Залиште контакти&nbsp;— на&nbsp;<b style={{ color: "#ffffff" }}>безкоштовній консультації</b> покажемо, як&nbsp;запустити ідею швидше й&nbsp;без&nbsp;зайвих витрат.
             </p>
-            <LeadForm align="center" source="Попап «Обговорити проєкт»" />
+            <LeadForm align="center" source={service ? `Картка послуги «${service}»` : "Попап «Обговорити проєкт»"} initialService={service} />
           </div>
         </div>
       )}

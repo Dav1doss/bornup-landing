@@ -1,7 +1,7 @@
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Services() {
   return (
-    <section id="services" style={{ margin: "120px 12px 0", position: "relative", boxSizing: "border-box", width: "1416px", padding: "0 84px 120px", backgroundColor: "#141a14", paddingTop: "120px", borderRadius: "64px", backgroundImage: "none", overflow: "hidden", isolation: "isolate", zIndex: "1" }} className="ax-sec sec">
+    <section className="sec ax-sec" id="services" style={{ margin: "120px 12px 0", position: "relative", boxSizing: "border-box", width: "auto", padding: "0 84px 120px", backgroundColor: "#141a14", paddingTop: "120px", borderRadius: "64px", backgroundImage: "none", overflow: "hidden", isolation: "isolate", zIndex: "1" }}>
       <div aria-hidden="true" style={{ position: "absolute", zIndex: "-1", left: "-300px", bottom: "-200px", width: "720px", height: "720px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.18), rgba(210,245,63,0))", pointerEvents: "none" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(60% 65% at 100% 30%, #000 0%, transparent 75%)", maskImage: "radial-gradient(60% 65% at 100% 30%, #000 0%, transparent 75%)", pointerEvents: "none" }}></div>
       <h2 className="h2x" style={{ margin: "0 auto", maxWidth: "1000px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff", textAlign: "center" }}>
@@ -21,6 +21,7 @@ export default function Services() {
       </p>
       <div className="svc-grid" style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: "20px", marginTop: "64px" }}>
         <div className="svc-card svc-span7" style={{ gridColumn: "span 7", gridRow: "span 2", position: "relative", overflow: "hidden", borderRadius: "28px", background: "radial-gradient(120% 80% at 100% 0%, #26301f 0%, #141a14 55%)", border: "1px solid rgba(210,245,63,.28)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 0 60px rgba(210,245,63,.10), 0 24px 48px rgba(0,0,0,.35)", display: "flex", flexDirection: "column" }}>
+          <a href="#contact" className="svc-link" data-service={"Лендінг або\u00a0сайт"} aria-label="Лендінги — обговорити проєкт"></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -155,6 +156,7 @@ export default function Services() {
           </div>
         </div>
         <div className="svc-card svc-span5" style={{ gridColumn: "span 5", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
+          <a href="#contact" className="svc-link" data-service={"Лендінг або\u00a0сайт"} aria-label="Корпоративні сайти — обговорити проєкт"></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -256,6 +258,7 @@ export default function Services() {
           </div>
         </div>
         <div className="svc-card svc-span5" style={{ gridColumn: "span 5", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, #DDF85E 0%, #D2F53F 60%, #c4ea2c 100%)", border: "1px solid rgba(255,255,255,.55)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 0 60px rgba(210,245,63,.25), 0 24px 48px rgba(0,0,0,.30)", display: "flex", flexDirection: "column" }}>
+          <a href="#contact" className="svc-link" data-service={"UI/UX"} aria-label="UI/UX для вебсервісів — обговорити проєкт"></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -363,6 +366,7 @@ export default function Services() {
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
+          <a href="#contact" className="svc-link" data-service={"Мобільний застосунок"} aria-label="Мобільні застосунки — обговорити проєкт"></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -436,6 +440,7 @@ export default function Services() {
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
+          <a href="#contact" className="svc-link" data-service={"Редизайн"} aria-label="Редизайн — обговорити проєкт"></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -505,6 +510,7 @@ export default function Services() {
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
+          <a href="#contact" className="svc-link" data-service={"Аудит і\u00a0брендинг"} aria-label="Аудит і брендинг — обговорити проєкт"></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>

@@ -1,5 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+[id] { scroll-margin-top: 84px; }
 body {
   margin: 0;
   background: #f3efe9;
@@ -15,8 +16,6 @@ a { color: inherit; }
 
 .lead-input::placeholder { color: #7f857a; opacity: 1; }
 .lead-input:focus { border-color: rgba(210, 245, 63, 0.6) !important; box-shadow: 0 0 0 4px rgba(210, 245, 63, 0.12) !important; }
-.btn-lime { transition: transform .2s ease, box-shadow .2s ease; }
-.btn-lime:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(210, 245, 63, 0.3); }
 
 @keyframes popFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes popIn { from { opacity: 0; transform: translateY(16px) scale(.98); } to { opacity: 1; transform: none; } }

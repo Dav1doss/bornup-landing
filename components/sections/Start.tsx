@@ -26,7 +26,7 @@ export default function Start() {
           <p style={{ margin: "40px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: ".18em", textTransform: "uppercase", color: "#8d9188" }}>
             Або напишіть
           </p>
-          <a href="mailto:hello@bornup.com" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", color: "#ffffff", textDecoration: "none" }}>
+          <a href="mailto:hello@bornup.com" className="flink clink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", color: "#ffffff", textDecoration: "none" }}>
             <span style={{ width: "40px", height: "40px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,.08)", color: "#D2F53F" }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2F53F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -35,7 +35,7 @@ export default function Start() {
             </span>
             hello@bornup.com
           </a>
-          <a href="https://t.me/bornup" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", color: "#ffffff", textDecoration: "none" }}>
+          <a href="https://t.me/bornup" className="flink clink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", color: "#ffffff", textDecoration: "none" }}>
             <span style={{ width: "40px", height: "40px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,.08)", color: "#D2F53F" }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2F53F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
                 <path d="M21 3L10 14" />
@@ -44,7 +44,7 @@ export default function Start() {
             </span>
             Telegram @bornup
           </a>
-          <a href="tel:+380000000000" className="flink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", color: "#ffffff", textDecoration: "none" }}>
+          <a href="tel:+380000000000" className="flink clink" style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "14px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", color: "#ffffff", textDecoration: "none" }}>
             <span style={{ width: "40px", height: "40px", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,.08)", color: "#D2F53F" }}>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D2F53F" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
                 <path d="M4 5h16v11H9l-5 4z" />

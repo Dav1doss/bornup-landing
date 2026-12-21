@@ -1,7 +1,8 @@
+import ReviewsNav from "../ReviewsNav";
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Reviews() {
   return (
-    <section className="sec" id="reviews" style={{ position: "relative", boxSizing: "border-box", width: "1416px", margin: "0 12px", padding: "120px 84px", background: "#141a14", overflow: "hidden", isolation: "isolate", borderRadius: "64px" }}>
+    <section className="sec" id="reviews" style={{ position: "relative", boxSizing: "border-box", width: "auto", margin: "0 12px", padding: "120px 84px", background: "#141a14", overflow: "hidden", isolation: "isolate", borderRadius: "64px" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(60% 65% at 100% 30%, #000 0%, transparent 75%)", maskImage: "radial-gradient(60% 65% at 100% 30%, #000 0%, transparent 75%)", pointerEvents: "none" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", zIndex: "-1", right: "-319px", top: "40px", width: "760px", height: "760px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,0.24), rgba(210,245,63,0.07) 55%, rgba(210,245,63,0))", pointerEvents: "none" }}></div>
       <div className="rev-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
@@ -14,13 +15,9 @@ export default function Reviews() {
             </span>
           </h2>
         </div>
-        <div style={{ display: "flex", gap: "12px" }}>
-          <span className="rb" style={{ width: "52px", height: "52px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", border: "1.5px solid rgba(255,255,255,.4)", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "20px", color: "#ffffff" }}>
-            ←
-          </span>
-          <span className="rb" style={{ width: "52px", height: "52px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", border: "1.5px solid rgba(255,255,255,.4)", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "20px", color: "#ffffff" }}>
-            →
-          </span>
+        <div className="rev-nav" style={{ display: "flex", gap: "12px" }}>
+          <button type="button" className="rb" data-dir="-1" aria-label="Попередній відгук" style={{ width: "52px", height: "52px", padding: 0, background: "transparent", cursor: "pointer", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", border: "1.5px solid rgba(255,255,255,.4)", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "20px", color: "#ffffff" }}>←</button>
+          <button type="button" className="rb" data-dir="1" aria-label="Наступний відгук" style={{ width: "52px", height: "52px", padding: 0, background: "transparent", cursor: "pointer", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", border: "1.5px solid rgba(255,255,255,.4)", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "20px", color: "#ffffff" }}>→</button>
         </div>
       </div>
       <div className="rev-grid" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "24px", marginTop: "64px" }}>
@@ -103,6 +100,7 @@ export default function Reviews() {
           </figcaption>
         </figure>
       </div>
+    <ReviewsNav />
     </section>
   );
 }

@@ -46,13 +46,14 @@ export default function FaqList() {
           <div
             key={q}
             className={`faq-item${isOpen ? " is-open" : ""}`}
-            style={{ padding: "26px 28px", borderRadius: 20, marginTop: 12, background: isOpen ? "#ffffff" : "rgba(255,255,255,.55)", boxShadow: isOpen ? "0 16px 34px rgba(60,70,20,.07)" : "none", transition: "background .25s, box-shadow .25s" }}
+            style={{ borderRadius: 20, marginTop: 12, background: isOpen ? "#ffffff" : "rgba(255,255,255,.55)", boxShadow: isOpen ? "0 16px 34px rgba(60,70,20,.07)" : "none", transition: "background .25s, box-shadow .25s" }}
           >
             <button
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? -1 : i)}
-              style={{ all: "unset", boxSizing: "border-box", width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, cursor: "pointer" }}
+              className="faq-q"
+              style={{ all: "unset", boxSizing: "border-box", padding: isOpen ? "26px 28px 14px" : "26px 28px", transition: "padding .3s ease", borderRadius: 20, width: "100%", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 24, cursor: "pointer" }}
             >
               <span role="heading" aria-level={3} style={{ margin: 0, fontFamily: F, fontSize: 19, fontWeight: 700, letterSpacing: "-0.015em", color: "#121611", display: "flex", gap: 16 }}>
                 <span style={{ flex: "none", width: 40, color: "#8b8e85", fontWeight: 700 }}>{String(i + 1).padStart(2, "0")}</span>
@@ -67,7 +68,7 @@ export default function FaqList() {
             </button>
             <div style={{ display: "grid", gridTemplateRows: isOpen ? "1fr" : "0fr", transition: "grid-template-rows .3s ease" }}>
               <div style={{ overflow: "hidden" }}>
-                <p className="faq-a" style={{ margin: "14px 64px 0 56px", fontFamily: F, fontSize: 16, lineHeight: "26px", fontWeight: 500, color: "#55584f" }}>{a}</p>
+                <p className="faq-a" style={{ margin: "0 64px 0 84px", paddingBottom: 26, fontFamily: F, fontSize: 16, lineHeight: "26px", fontWeight: 500, color: "#55584f" }}>{a}</p>
               </div>
             </div>
           </div>
