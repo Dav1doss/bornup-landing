@@ -11,15 +11,21 @@ export const SERVICES = [
   "Аудит і\u00a0брендинг",
 ];
 
-type Country = { code: string; name: string; dial: string; flag: string[]; mask: string };
+type Country = { code: string; name: string; dial: string; mask: string };
 /** Phone masks per country: each 9 is a digit. */
 const COUNTRIES: Country[] = [
-  { code: "UA", name: "Україна", dial: "+380", flag: ["#2f6fd6", "#f5cf3a"], mask: "(99) 999-99-99" },
-  { code: "PL", name: "Польща", dial: "+48", flag: ["#ffffff", "#dc2f45"], mask: "999-999-999" },
-  { code: "DE", name: "Німеччина", dial: "+49", flag: ["#111111", "#dd2c2c", "#f5c400"], mask: "9999 9999999" },
-  { code: "CZ", name: "Чехія", dial: "+420", flag: ["#ffffff", "#d7141a"], mask: "999 999 999" },
-  { code: "GB", name: "Велика Британія", dial: "+44", flag: ["#1f3a93", "#c8102e"], mask: "9999 999999" },
-  { code: "US", name: "США", dial: "+1", flag: ["#b22234", "#ffffff", "#3c3b6e"], mask: "(999) 999-9999" },
+  { code: "UA", name: "Україна", dial: "+380", mask: "(99) 999-99-99" },
+  { code: "PL", name: "Польща", dial: "+48", mask: "999-999-999" },
+  { code: "GE", name: "Грузія", dial: "+995", mask: "999 99 99 99" },
+  { code: "ES", name: "Іспанія", dial: "+34", mask: "999 99 99 99" },
+  { code: "FR", name: "Франція", dial: "+33", mask: "9 99 99 99 99" },
+  { code: "US", name: "США", dial: "+1", mask: "(999) 999-9999" },
+  { code: "GB", name: "Великобританія", dial: "+44", mask: "9999 999999" },
+  { code: "MD", name: "Молдова", dial: "+373", mask: "999 99 999" },
+  { code: "RO", name: "Румунія", dial: "+40", mask: "999 999 999" },
+  { code: "DE", name: "Німеччина", dial: "+49", mask: "9999 9999999" },
+  { code: "IT", name: "Італія", dial: "+39", mask: "999 999 9999" },
+  { code: "NL", name: "Нідерланди", dial: "+31", mask: "9 99999999" },
 ];
 
 const maskDigits = (c: Country) => c.mask.replace(/[^9]/g, "").length;
@@ -44,7 +50,19 @@ const FLAGS: Record<string, React.ReactNode> = {
   UA: (<><rect width="20" height="7" fill="#0057B7" /><rect y="7" width="20" height="7" fill="#FFD700" /></>),
   PL: (<><rect width="20" height="7" fill="#FFFFFF" /><rect y="7" width="20" height="7" fill="#DC143C" /></>),
   DE: (<><rect width="20" height="4.67" fill="#000000" /><rect y="4.67" width="20" height="4.67" fill="#DD0000" /><rect y="9.33" width="20" height="4.67" fill="#FFCE00" /></>),
-  CZ: (<><rect width="20" height="7" fill="#FFFFFF" /><rect y="7" width="20" height="7" fill="#D7141A" /><path d="M0 0 10 7 0 14Z" fill="#11457E" /></>),
+  GE: (
+    <>
+      <rect width="20" height="14" fill="#FFFFFF" />
+      <path d="M10 0v14M0 7h20" stroke="#FF0000" strokeWidth="2.4" />
+      <path d="M5 2.2v3.2M3.4 3.8h3.2M15 2.2v3.2M13.4 3.8h3.2M5 8.6v3.2M3.4 10.2h3.2M15 8.6v3.2M13.4 10.2h3.2" stroke="#FF0000" strokeWidth="1" />
+    </>
+  ),
+  ES: (<><rect width="20" height="14" fill="#AA151B" /><rect y="3.5" width="20" height="7" fill="#F1BF00" /></>),
+  FR: (<><rect width="6.67" height="14" fill="#002654" /><rect x="6.67" width="6.67" height="14" fill="#FFFFFF" /><rect x="13.33" width="6.67" height="14" fill="#CE1126" /></>),
+  MD: (<><rect width="6.67" height="14" fill="#0046AE" /><rect x="6.67" width="6.67" height="14" fill="#FFD200" /><rect x="13.33" width="6.67" height="14" fill="#CC092F" /><rect x="8.9" y="4.6" width="2.2" height="4.8" rx="1" fill="#A77B3B" /></>),
+  RO: (<><rect width="6.67" height="14" fill="#002B7F" /><rect x="6.67" width="6.67" height="14" fill="#FCD116" /><rect x="13.33" width="6.67" height="14" fill="#CE1126" /></>),
+  IT: (<><rect width="6.67" height="14" fill="#009246" /><rect x="6.67" width="6.67" height="14" fill="#FFFFFF" /><rect x="13.33" width="6.67" height="14" fill="#CE2B37" /></>),
+  NL: (<><rect width="20" height="4.67" fill="#AE1C28" /><rect y="4.67" width="20" height="4.67" fill="#FFFFFF" /><rect y="9.33" width="20" height="4.67" fill="#21468B" /></>),
   GB: (
     <>
       <rect width="20" height="14" fill="#012169" />
@@ -92,6 +110,10 @@ export default function LeadForm({ align = "left", source, note = true }: { alig
   const [name, setName] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [hl, setHl] = useState(0);
+  const [query, setQuery] = useState("");
+  const searchRef = useRef<HTMLInputElement>(null);
+  const q = query.trim().toLowerCase().replace(/^\+/, "");
+  const list = q ? COUNTRIES.filter((c) => c.name.toLowerCase().includes(q) || c.dial.slice(1).startsWith(q)) : COUNTRIES;
   const phoneRef = useRef<HTMLInputElement>(null);
   const ccRef = useRef<HTMLDivElement>(null);
   const phoneDigits = phone.replace(/\D/g, "").length;
@@ -104,6 +126,10 @@ export default function LeadForm({ align = "left", source, note = true }: { alig
     };
     document.addEventListener("mousedown", close);
     return () => document.removeEventListener("mousedown", close);
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) setQuery("");
   }, [menuOpen]);
 
   function pick(c: Country) {
@@ -122,19 +148,21 @@ export default function LeadForm({ align = "left", source, note = true }: { alig
       }
       return;
     }
-    if (e.key === "Escape") setMenuOpen(false);
+    if (e.key === "Escape") {
+      e.preventDefault();
+      setMenuOpen(false);
+      ccRef.current?.querySelector<HTMLButtonElement>(".lf-cc")?.focus();
+    } else if (e.key === "Tab") setMenuOpen(false);
+    else if (!list.length) return;
     else if (e.key === "ArrowDown") {
       e.preventDefault();
-      setHl((h) => (h + 1) % COUNTRIES.length);
+      setHl((h) => (h + 1) % list.length);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setHl((h) => (h - 1 + COUNTRIES.length) % COUNTRIES.length);
-    } else if (e.key === "Enter" || e.key === " ") {
+      setHl((h) => (h - 1 + list.length) % list.length);
+    } else if (e.key === "Enter") {
       e.preventDefault();
-      pick(COUNTRIES[hl]);
-    } else if (/^\p{L}$/u.test(e.key)) {
-      const i = COUNTRIES.findIndex((c) => c.name.toLowerCase().startsWith(e.key.toLowerCase()));
-      if (i >= 0) setHl(i);
+      pick(list[Math.min(hl, list.length - 1)]);
     }
   }
 
@@ -268,25 +296,45 @@ export default function LeadForm({ align = "left", source, note = true }: { alig
               </span>
             )}
             {menuOpen && (
-              <ul className="lf-menu" role="listbox" aria-label="Код країни">
-                {COUNTRIES.map((c, i) => (
-                  <li
-                    key={c.code}
-                    role="option"
-                    aria-selected={c.code === country.code}
-                    className={`${c.code === country.code ? "is-on" : ""}${i === hl ? " is-hl" : ""}`}
-                    onMouseEnter={() => setHl(i)}
-                    onMouseDown={(e) => {
-                      e.preventDefault();
-                      pick(c);
-                    }}
-                  >
-                    <Flag c={c} />
-                    {c.name}
-                    <span className="lf-menu__dial">{c.dial}</span>
-                  </li>
-                ))}
-              </ul>
+              <div className="lf-menu">
+                <input
+                  ref={(el) => {
+                    searchRef.current = el;
+                    if (el && document.activeElement !== el) el.focus({ preventScroll: true });
+                  }}
+                  className="lf-menu__search"
+                  type="text"
+                  placeholder="Пошук країни..."
+                  aria-label="Пошук країни"
+                  defaultValue=""
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setHl(0);
+                  }}
+                  onKeyDown={onMenuKey}
+                />
+                <ul className="lf-menu__list" role="listbox" aria-label="Код країни">
+                  {list.map((c, i) => (
+                    <li
+                      key={c.code}
+                      role="option"
+                      aria-selected={c.code === country.code}
+                      className={`${c.code === country.code ? "is-on" : ""}${i === hl ? " is-hl" : ""}`}
+                      onMouseEnter={() => setHl(i)}
+                      onMouseDown={(e) => {
+                        e.preventDefault();
+                        pick(c);
+                      }}
+                    >
+                      <Flag c={c} />
+                      <span className="lf-menu__name">{c.name}</span>
+                      <span className="lf-menu__dial">{c.dial}</span>
+                      <span className="lf-menu__radio" aria-hidden="true">{c.code === country.code && <Check size={10} />}</span>
+                    </li>
+                  ))}
+                  {!list.length && <li className="lf-menu__empty">Нічого не знайдено</li>}
+                </ul>
+              </div>
             )}
           </div>
           {errors.phone && (

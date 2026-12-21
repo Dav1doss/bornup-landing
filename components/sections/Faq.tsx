@@ -4,8 +4,8 @@ import FaqList from "../FaqList";
 export default function Faq() {
   return (
     <section className="sec" id="faq" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "120px 96px", background: "transparent", overflow: "hidden", isolation: "isolate" }}>
-      <div className="faq-grid" style={{ display: "grid", gridTemplateColumns: "470px 1fr", gap: "72px", alignItems: "center" }}>
-        <div>
+      <div className="faq-grid" style={{ display: "grid", gridTemplateColumns: "470px 1fr", gap: "72px", alignItems: "start" }}>
+        <div className="faq-side" style={{ paddingTop: "16px" }}>
           <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
             Часті запитання
           </h2>

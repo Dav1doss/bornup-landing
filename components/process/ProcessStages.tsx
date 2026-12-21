@@ -7,7 +7,7 @@ const COUNT = STAGE_ROWS.length;
 /** Where the pinned block sticks: just under the fixed header. */
 const PIN_TOP = 84;
 /** Scroll distance (px) spent on each stage while the section is pinned. */
-const STEP_PX = 260;
+const STEP_PX = 200;
 
 type Ctx = { active: number; setActive: (i: number) => void; scrollMode: boolean };
 const StageCtx = createContext<Ctx>({ active: 1, setActive: () => {}, scrollMode: false });
@@ -63,6 +63,41 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
+  }, [scrollMode]);
+
+  // Mouse wheel / trackpad while pinned: one gesture = one stage. The page doesn't creep through the
+  // track; each new gesture jumps straight to the next (or previous) stage's slice. Past the first or
+  // last stage the wheel scrolls the page as usual.
+  useEffect(() => {
+    if (!scrollMode) return;
+    let lastEvt = 0;
+    let lastSwitch = 0;
+    let switched = false;
+    const onWheel = (e: WheelEvent) => {
+      const el = outer.current;
+      if (!el || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      const now = performance.now();
+      const newGesture = now - lastEvt > 160;
+      lastEvt = now;
+      if (newGesture) switched = false;
+      // The rest of a gesture that already switched a stage is swallowed, so it can't carry the page on.
+      if (switched) return e.preventDefault();
+      const top = el.getBoundingClientRect().top;
+      const offset = PIN_TOP - top;
+      if (offset < -2 || offset > COUNT * STEP_PX) return;
+      const cur = Math.min(COUNT - 1, Math.max(0, Math.floor(offset / STEP_PX)));
+      const dir = e.deltaY > 0 ? 1 : -1;
+      const next = cur + dir;
+      if (next < 0 || next >= COUNT) return;
+      e.preventDefault();
+      if (!newGesture || now - lastSwitch < 350) return;
+      lastSwitch = now;
+      switched = true;
+      const base = top + window.scrollY - PIN_TOP;
+      window.scrollTo({ top: base + next * STEP_PX + 4, behavior: "instant" as ScrollBehavior });
+    };
+    window.addEventListener("wheel", onWheel, { passive: false });
+    return () => window.removeEventListener("wheel", onWheel);
   }, [scrollMode]);
 
   // Clicking a stage while pinned scrolls the page to that stage's slice.
