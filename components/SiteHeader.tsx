@@ -66,7 +66,7 @@ export default function SiteHeader() {
     <div className={`site-header${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
       <div className="site-header__bar">
         <a href="/#top" className="site-header__logo" aria-label="BornUp — на головну" onClick={() => setOpen(false)}>
-          <img src="/img/logo.svg" alt="BornUp" />
+          <img src={open ? "/img/logo-light.svg" : "/img/logo.svg"} alt="BornUp" />
         </a>
         <nav className="site-header__nav" aria-label="Основне меню">
           {LINKS.map(([href, label]) => (
@@ -93,27 +93,45 @@ export default function SiteHeader() {
           <span />
         </button>
       </div>
-      <div id="mobile-menu" className="site-header__menu" hidden={!open}>
-        <nav aria-label="Мобільне меню">
+      <div id="mobile-menu" className="site-header__menu" hidden={!open} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+        <nav className="site-header__menu-card" aria-label="Мобільне меню">
           {LINKS.map(([href, label], i) => (
             <a key={href} href={href} onClick={() => setOpen(false)} className={active === href ? "is-active" : undefined} style={{ "--i": i } as React.CSSProperties}>
-              <span className="site-header__menu-num">{String(i + 1).padStart(2, "0")}</span>
               {label}
             </a>
           ))}
         </nav>
-        <div className="site-header__menu-foot">
-          <a href="#contact" className="site-header__menu-cta" onClick={() => setOpen(false)}>
-            <span>Обговорити проєкт</span>
-            <span className="site-header__cta-dot site-header__cta-dot--lime" aria-hidden="true">
-              <Arrow size={16} />
-            </span>
-          </a>
-          <div className="site-header__menu-contacts">
-            <a href="mailto:hello@bornup.com">hello@bornup.com</a>
-            <a href="https://t.me/bornup">Telegram @bornup</a>
+        <div className="site-header__menu-info">
+          <p className="site-header__menu-label">Пишіть нам:</p>
+          <a className="site-header__menu-mail" href="mailto:hello@bornup.com">hello@bornup.com</a>
+          <div className="site-header__menu-msg">
+            <a href="https://t.me/bornup">
+              <span className="mm-ico mm-ico--tg" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="#fff"><path d="M21.4 4.3L2.9 11.5c-1.1.4-1.1 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5z" /></svg>
+              </span>
+              @bornup
+            </a>
+            <a href="tel:+380000000000">
+              <span className="mm-ico mm-ico--vb" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z" /></svg>
+              </span>
+              Viber / WhatsApp
+            </a>
           </div>
+          <div className="site-header__menu-soc">
+            <a href="#" aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.3L2.9 11.5c-1.1.4-1.1 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5z" /></svg></a>
+            <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg></a>
+            <a href="#" aria-label="Dribbble"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9.2" /><path d="M8.4 3.6c3.4 4.4 5.7 9.8 6.8 16.6" /><path d="M2.9 10.4c5.9.4 11.4-1 15.6-4.4" /><path d="M5.4 18.6c2.8-4.1 7.3-5.9 15.4-4.4" /></svg></a>
+            <a href="#" aria-label="Behance"><span>Bē</span></a>
+          </div>
+          <p className="site-header__menu-copy">© 2026 BornUp</p>
         </div>
+        <a href="#contact" className="site-header__menu-cta" onClick={() => setOpen(false)}>
+          <span>Обговорити проєкт</span>
+          <span className="site-header__cta-dot" aria-hidden="true">
+            <Arrow size={16} />
+          </span>
+        </a>
       </div>
     </div>
   );
