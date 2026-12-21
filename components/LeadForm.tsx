@@ -98,7 +98,7 @@ const Check = ({ size = 12 }: { size?: number }) => (
 type Status = "idle" | "sending" | "sent" | "error";
 type Errors = { name?: string; phone?: string; consent?: string };
 
-export default function LeadForm({ align = "left", source, note = true }: { align?: "left" | "center"; source: string; note?: boolean }) {
+export default function LeadForm({ align = "left", source }: { align?: "left" | "center"; source: string; note?: boolean }) {
   const uid = useId();
   const [services, setServices] = useState<string[]>([]) // nothing is chosen until the visitor picks a chip;
   const [consent, setConsent] = useState(true);
@@ -387,11 +387,6 @@ export default function LeadForm({ align = "left", source, note = true }: { alig
             </svg>
           </span>
         </button>
-        {note && (
-          <span className="lf-note">
-            Відповімо протягом робочого дня · <i>*</i> обовʼязкові поля
-          </span>
-        )}
       </div>
     </form>
   );

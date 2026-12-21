@@ -103,13 +103,13 @@ export default function Footer() {
           </span>
         </span>
         <span className="foot-legal" style={{ display: "flex", flexWrap: "wrap", gap: "12px 28px" }}>
-          <a href="/privacy" style={{ color: "#8d9188", textDecoration: "underline", textUnderlineOffset: "4px", textDecorationColor: "rgba(255,255,255,.18)" }}>
+          <a href="/privacy" style={{ color: "#8d9188", textDecoration: "none" }}>
             Політика конфіденційності
           </a>
-          <a href="/oferta" style={{ color: "#8d9188", textDecoration: "underline", textUnderlineOffset: "4px", textDecorationColor: "rgba(255,255,255,.18)" }}>
+          <a href="/oferta" style={{ color: "#8d9188", textDecoration: "none" }}>
             Публічна оферта
           </a>
-          <a href="/rekvizyty" style={{ color: "#8d9188", textDecoration: "underline", textUnderlineOffset: "4px", textDecorationColor: "rgba(255,255,255,.18)" }}>
+          <a href="/rekvizyty" style={{ color: "#8d9188", textDecoration: "none" }}>
             Реквізити
           </a>
         </span>

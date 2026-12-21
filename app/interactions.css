@@ -130,12 +130,12 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 .lf-field { min-width: 0; }
 .lf-field { display: block; margin-top: 18px; position: relative; }
 .lf-box {
-  position: relative; display: flex; align-items: center; width: 100%; min-width: 0; height: 58px; box-sizing: border-box; border-radius: 16px;
+  position: relative; display: flex; align-items: center; width: 100%; min-width: 0; height: 50px; box-sizing: border-box; border-radius: 999px;
   background: rgba(10,14,10,.35); border: 1px solid rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.04);
   transition: border-color .25s var(--t-out), box-shadow .25s var(--t-out), background-color .25s;
 }
 .lf-box > input {
-  all: unset; box-sizing: border-box; flex: 1 1 0; width: 0; min-width: 0; height: 100%; padding: 0 20px;
+  all: unset; box-sizing: border-box; flex: 1 1 0; width: 0; min-width: 0; height: 100%; padding: 0 22px;
   font: 500 15px 'Montserrat', sans-serif; color: #fff;
 }
 .lf-box > input::placeholder { color: rgba(255,255,255,.38); }
@@ -166,7 +166,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 /* country code */
 .lf-cc {
   all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 12px 0 16px; cursor: pointer;
-  font: 600 15px 'Montserrat', sans-serif; color: #fff; border-right: 1px solid rgba(255,255,255,.12); border-radius: 16px 0 0 16px; padding: 0 8px 0 12px; gap: 5px; font-size: 14px; letter-spacing: -0.01em;
+  font: 600 15px 'Montserrat', sans-serif; color: #fff; border-right: 1px solid rgba(255,255,255,.12); border-radius: 999px 0 0 999px; padding: 0 8px 0 16px; gap: 5px; font-size: 14px; letter-spacing: -0.01em;
   transition: background-color .2s;
 }
 .lf-box--phone > input { padding-left: 10px; padding-right: 10px; letter-spacing: -0.01em; }
@@ -276,3 +276,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   .svc-cta:hover .svc-cta-ico svg { rotate: 180deg; }
 }
 .lf-box--phone .lf-ok { right: 10px; }
+
+/* Footer legal links: no underline; on hover they only brighten to a soft white. */
+.foot-legal a { transition: color .2s var(--t-out); }
+@media (hover: hover) { .foot-legal a:hover { color: rgba(255,255,255,.82) !important; } }

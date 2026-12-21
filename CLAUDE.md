@@ -39,6 +39,9 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 ## Behaviour added after the canvas port
 
 - «Кейси»: the gap below the last case equals the side padding (96 / 40 / 20px).
+- Form inputs: 50px tall, fully rounded (pill). No note under the submit button.
+- FAQ (desktop): the left column (heading + «Не знайшли відповідь?») is sticky (top 96px) down to the section's bottom; the section uses `overflow: clip` so sticky works.
+- Footer legal links: no underline, hover brightens to a soft white.
 - No press-to-shrink (`scale` on `:active`) anywhere. Focus/selected states in the form are quiet: lighter grey border, no lime glow.
 
 - Buttons: black, lime (`.is-lime`) and outline (`.btn-outline`) pills — see the families at the top of `app/interactions.css`. No shadows on buttons.

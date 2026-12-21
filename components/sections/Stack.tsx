@@ -31,12 +31,12 @@ export default function Stack() {
     <section className="sec stack" id="stack" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "120px 96px", fontFamily: F }}>
       <div className="stack__head">
         <h2 className="h2x" style={{ margin: 0, fontSize: "68px", lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.035em", color: "#121611" }}>
-          Інструменти,
+          Інструменти, які&nbsp;ми
           <br />
-          які ми використовуємо
+          використовуємо
         </h2>
         <p className="stack__lead">
-          Сучасний стек і&nbsp;AI прискорюють роботу, а&nbsp;за&nbsp;якість відповідають люди. Тому прототип&nbsp;— <b>за&nbsp;24&nbsp;години</b>, а&nbsp;код&nbsp;— без&nbsp;втрат дизайну.
+          Сучасний стек і&nbsp;AI прискорюють роботу, а&nbsp;за&nbsp;якість відповідають люди. Тому прототип&nbsp;— <b>за&nbsp;24&nbsp;години</b>, а&nbsp;код&nbsp;— без&nbsp;втрат дизайну. Ми постійно вдосконалюємо навички й&nbsp;вивчаємо нові інструменти, щоб бути в&nbsp;тренді та&nbsp;виконувати роботу якісно.
         </p>
       </div>
       <div className="stack__grid">
