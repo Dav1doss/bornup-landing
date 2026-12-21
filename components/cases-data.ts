@@ -1,6 +1,6 @@
 /**
  * Case studies. Card text (type, what the company does, key request) and the screenshots shown in the case viewer.
- * Placeholder content: replace the images in /public/cases/ with real screenshots (any number per case, any height).
+ * Placeholder content: replace the images in /public/cases/ with real screenshots (any number per case, 16:10 works best).
  */
 export type CaseShot = { src: string; alt: string; w: number; h: number };
 export type CaseData = {
@@ -29,13 +29,25 @@ export const CASES: CaseData[] = [
     "about": "Обсмажування й доставка спешелті-кави",
     "shots": [
       {
-        "src": "/cases/aroma-desktop.webp",
-        "alt": "Aroma: сайт на комп'ютері",
+        "src": "/cases/aroma-1.webp",
+        "alt": "Aroma: головний екран",
         "w": 1440,
-        "h": 2876
+        "h": 900
       },
       {
-        "src": "/cases/aroma-mobile.webp",
+        "src": "/cases/aroma-2.webp",
+        "alt": "Aroma: ключовий розділ",
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "src": "/cases/aroma-3.webp",
+        "alt": "Aroma: фінальний блок",
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "src": "/cases/aroma-4.webp",
         "alt": "Aroma: екрани на телефоні",
         "w": 1440,
         "h": 900
@@ -62,13 +74,25 @@ export const CASES: CaseData[] = [
     "about": "Мережа приватних медичних клінік",
     "shots": [
       {
-        "src": "/cases/lumen-desktop.webp",
-        "alt": "Lumen Clinic: сайт на комп'ютері",
+        "src": "/cases/lumen-1.webp",
+        "alt": "Lumen Clinic: головний екран",
         "w": 1440,
-        "h": 2792
+        "h": 900
       },
       {
-        "src": "/cases/lumen-mobile.webp",
+        "src": "/cases/lumen-2.webp",
+        "alt": "Lumen Clinic: ключовий розділ",
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "src": "/cases/lumen-3.webp",
+        "alt": "Lumen Clinic: фінальний блок",
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "src": "/cases/lumen-4.webp",
         "alt": "Lumen Clinic: екрани на телефоні",
         "w": 1440,
         "h": 900
@@ -95,13 +119,25 @@ export const CASES: CaseData[] = [
     "about": "CRM для малого бізнесу",
     "shots": [
       {
-        "src": "/cases/orbita-desktop.webp",
-        "alt": "Orbita CRM: сайт на комп'ютері",
+        "src": "/cases/orbita-1.webp",
+        "alt": "Orbita CRM: головний екран",
         "w": 1440,
-        "h": 2708
+        "h": 900
       },
       {
-        "src": "/cases/orbita-mobile.webp",
+        "src": "/cases/orbita-2.webp",
+        "alt": "Orbita CRM: ключовий розділ",
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "src": "/cases/orbita-3.webp",
+        "alt": "Orbita CRM: фінальний блок",
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "src": "/cases/orbita-4.webp",
         "alt": "Orbita CRM: екрани на телефоні",
         "w": 1440,
         "h": 900
@@ -128,13 +164,25 @@ export const CASES: CaseData[] = [
     "about": "Онлайн-школа англійської для IT-фахівців",
     "shots": [
       {
-        "src": "/cases/brightpath-desktop.webp",
-        "alt": "Brightpath: сайт на комп'ютері",
+        "src": "/cases/brightpath-1.webp",
+        "alt": "Brightpath: головний екран",
         "w": 1440,
-        "h": 2792
+        "h": 900
       },
       {
-        "src": "/cases/brightpath-mobile.webp",
+        "src": "/cases/brightpath-2.webp",
+        "alt": "Brightpath: ключовий розділ",
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "src": "/cases/brightpath-3.webp",
+        "alt": "Brightpath: фінальний блок",
+        "w": 1440,
+        "h": 900
+      },
+      {
+        "src": "/cases/brightpath-4.webp",
         "alt": "Brightpath: екрани на телефоні",
         "w": 1440,
         "h": 900

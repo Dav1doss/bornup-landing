@@ -536,3 +536,8 @@ section[id], header[id] { scroll-margin-top: 80px; }
 .proc-row-btn:focus-visible { border-radius: 0 !important; }
 @media (max-width: 1199px) { #stack { padding-top: 96px !important; padding-bottom: 96px !important; } }
 @media (max-width: 767px) { #stack { padding-top: 72px !important; padding-bottom: 72px !important; } }
+
+/* Hero: the star on the lime plate turns slowly, forever */
+.hero__spark svg { animation: sparkSpin 14s linear infinite; }
+@keyframes sparkSpin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .hero__spark svg { animation: none; } }

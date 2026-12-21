@@ -35,7 +35,8 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
   // so once the last stage is reached the next section is already coming into view.
   useEffect(() => {
     if (!scrollMode || !inner.current) return;
-    const ro = new ResizeObserver(([e]) => setInnerH(e.contentRect.height));
+    // Only grows: the open card changes height between stages, and a shrinking track would make the page jump.
+    const ro = new ResizeObserver(([e]) => setInnerH((h) => Math.max(h, Math.ceil(e.contentRect.height))));
     ro.observe(inner.current);
     return () => ro.disconnect();
   }, [scrollMode]);
@@ -88,7 +89,7 @@ export default function ProcessStages() {
   return (
     <div
       className="proc-plate"
-      style={{ position: "relative", borderRadius: 30, background: "#f7f5f0", border: "1px solid #ece8df", boxShadow: "0 1px 0 rgba(255,255,255,.7) inset, 0 24px 50px rgba(60,70,20,.08)", padding: 8, overflow: "hidden" }}
+      style={{ position: "relative", borderRadius: 30, background: "#f7f5f0", border: "1px solid #ece8df", padding: 8, overflow: "hidden" }}
     >
       {STAGE_ROWS.map((row, i) => {
         const open = i === active;

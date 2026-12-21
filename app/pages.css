@@ -114,7 +114,7 @@
 
 /* ---------- case viewer ---------- */
 .cv { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(12,16,12,.72); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); animation: popFade .25s ease; }
-.cv__box { position: relative; display: flex; flex-direction: column; width: min(1200px, 100%); height: 100%; max-height: 100%; border-radius: 28px; overflow: hidden; background: #141a14; border: 1px solid rgba(255,255,255,.12); animation: popIn .3s cubic-bezier(.2,.7,.2,1); font-family: 'Montserrat', 'Onest', sans-serif; }
+.cv__box { position: relative; display: flex; flex-direction: column; width: min(1240px, 100%); height: min(100%, 940px); border-radius: 28px; overflow: hidden; background: #141a14; border: 1px solid rgba(255,255,255,.12); animation: popIn .3s cubic-bezier(.2,.7,.2,1); font-family: 'Montserrat', 'Onest', sans-serif; }
 .cv__bar { flex: none; display: flex; align-items: center; gap: 16px; padding: 16px 20px 16px 24px; border-bottom: 1px solid rgba(255,255,255,.08); }
 .cv__logo { flex: none; width: 44px; height: 44px; border-radius: 14px; }
 .cv__head { min-width: 0; flex: 1; }
@@ -123,16 +123,24 @@
 .cv__close { all: unset; flex: none; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.16); cursor: pointer; transition: background-color .25s, scale .15s; }
 @media (hover: hover) { .cv__close:hover { background: rgba(255,255,255,.18); } }
 .cv__close:active { scale: .92; }
-.cv__scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 20px 20px 24px; outline: none; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
-.cv__scroll::-webkit-scrollbar { width: 6px; }
-.cv__scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 3px; }
-.cv__shot { display: block; width: 100%; height: auto; border-radius: 18px; background: #1e251d; }
-.cv__shot + .cv__shot { margin-top: 16px; }
+.cv__body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; padding: 20px; overflow-y: auto; }
+.cv__stage { position: relative; flex: 1; min-height: 0; border-radius: 20px; overflow: hidden; background: #1e251d; touch-action: pan-y; }
+.cv__track { display: flex; height: 100%; transition: transform .55s cubic-bezier(.2,.8,.2,1); }
+.cv__slide { flex: 0 0 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.cv__slide img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.cv__nav { all: unset; position: absolute; top: 50%; translate: 0 -50%; width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; background: rgba(20,26,20,.72); color: #fff; border: 1px solid rgba(255,255,255,.2); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: background-color .25s, color .25s, scale .15s; }
+.cv__nav--prev { left: 16px; } .cv__nav--next { right: 16px; }
+@media (hover: hover) { .cv__nav:hover { background: #D2F53F; color: #121611; border-color: #D2F53F; } }
+.cv__nav:active { scale: .92; }
+.cv__dots { position: absolute; left: 50%; bottom: 16px; translate: -50% 0; display: flex; gap: 8px; padding: 8px 12px; border-radius: 999px; background: rgba(20,26,20,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.cv__dots button { all: unset; width: 8px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.4); cursor: pointer; transition: width .3s cubic-bezier(.2,.8,.2,1), background-color .25s; }
+.cv__dots button.is-on { width: 24px; background: #D2F53F; }
+@media (prefers-reduced-motion: reduce) { .cv__track { transition: none; } }
 .cv__cta {
-  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 32px; margin-top: 16px; padding: 40px 44px; border-radius: 24px;
+  flex: none; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 28px 36px; border-radius: 24px;
   background: radial-gradient(120% 160% at 100% 0%, #2c3a1f 0%, #1a2118 60%); border: 1px solid rgba(210,245,63,.22);
 }
-.cv__cta-title { margin: 0; font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
+.cv__cta-title { margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; color: #fff; }
 .cv__cta-text { margin: 10px 0 0; max-width: 560px; font-size: 16px; line-height: 25px; font-weight: 500; color: #b9bdb3; }
 .cv__cta-text b { color: #fff; }
 .cv__cta-btn { flex: none; height: 60px; padding: 0 10px 0 28px; font-size: 16px; }
@@ -142,8 +150,11 @@
   .cv__box { border-radius: 0; border: 0; }
   .cv__bar { padding: 12px 12px 12px 16px; }
   .cv__head h3 { font-size: 18px; }
-  .cv__scroll { padding: 12px 12px 16px; }
-  .cv__shot { border-radius: 12px; }
+  .cv__body { padding: 12px; gap: 12px; }
+  .cv__stage { flex: none; aspect-ratio: 16 / 10; border-radius: 14px; }
+  .cv__nav { width: 40px; height: 40px; }
+  .cv__nav--prev { left: 8px; } .cv__nav--next { right: 8px; }
+  .cv__dots { bottom: 8px; }
   .cv__cta { flex-direction: column; align-items: flex-start; padding: 28px 22px; }
   .cv__cta-title { font-size: 26px; }
   .cv__cta-btn { width: 100%; justify-content: space-between; }
@@ -153,9 +164,9 @@
    At rest only the lime arrow shows. Hovering the case slides the arrow right and reveals the text;
    hovering the button turns the arrow to the right. */
 .cz-vis[data-case] { cursor: pointer; }
-.cz-more { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; height: 56px; cursor: pointer; border-radius: 999px; font: 700 16px 'Montserrat', 'Onest', sans-serif; color: #121611; }
+.cz-more { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; height: 44px; cursor: pointer; border-radius: 999px; font: 700 15px 'Montserrat', 'Onest', sans-serif; color: #121611; }
 .cz-more__text { display: inline-block; max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; transition: max-width .45s cubic-bezier(.2,.8,.2,1), opacity .3s ease, margin .45s cubic-bezier(.2,.8,.2,1); }
-.cz-more__dot { flex: none; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #D2F53F; color: #121611; transition: rotate .45s cubic-bezier(.34,1.56,.64,1), background-color .25s; }
+.cz-more__dot { flex: none; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #D2F53F; color: #121611; transition: rotate .45s cubic-bezier(.34,1.56,.64,1), background-color .25s; }
 .cz-row:hover .cz-more__text, .cz-more:focus-visible .cz-more__text { max-width: 140px; opacity: 1; margin-right: 14px; }
 @media (hover: hover) { .cz-more:hover .cz-more__dot { rotate: 45deg; background: #c2e52a; } }
 .cz-more:active .cz-more__dot { scale: .94; }
@@ -177,7 +188,8 @@
 .stack__card--ai p { color: #b9bdb3; }
 .stack__card ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; padding: 0; list-style: none; }
 .stack__card li { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px; background: #f3efe9; font-size: 15px; font-weight: 600; color: #121611; }
-.stack__card li svg { flex: none; }
+.stack__card li svg { flex: none; transition: color .25s cubic-bezier(.2,.8,.2,1), scale .3s cubic-bezier(.34,1.56,.64,1); }
+@media (hover: hover) { .stack__card li:hover svg { color: var(--brand) !important; scale: 1.12; } }
 .stack__card--ai li { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); color: #fff; }
 .stack__card--ai li svg { color: #D2F53F; }
 @media (max-width: 1199px) {
@@ -191,3 +203,6 @@
   .stack__card h3 { font-size: 22px; }
   .stack__card li { height: 40px; font-size: 14px; padding: 0 14px 0 12px; }
 }
+
+/* more air between cases */
+@media (min-width: 1200px) { .cz-row + .cz-row { margin-top: 112px !important; } }

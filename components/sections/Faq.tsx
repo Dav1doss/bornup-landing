@@ -3,8 +3,7 @@ import FaqList from "../FaqList";
 
 export default function Faq() {
   return (
-    <section className="sec" id="faq" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "120px 96px", background: "#efebe3", overflow: "hidden", isolation: "isolate" }}>
-      <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(18,22,17,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.07) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(60% 65% at 0% 30%, #000 0%, transparent 75%)", maskImage: "radial-gradient(60% 65% at 0% 30%, #000 0%, transparent 75%)", pointerEvents: "none" }}></div>
+    <section className="sec" id="faq" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "120px 96px", background: "transparent", overflow: "hidden", isolation: "isolate" }}>
       <div className="faq-grid" style={{ display: "grid", gridTemplateColumns: "470px 1fr", gap: "72px", alignItems: "center" }}>
         <div>
           <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>

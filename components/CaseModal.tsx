@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { createPortal } from "react-dom";
 import { CASES, type CaseData } from "./cases-data";
 import { useOpenPopup } from "./Popup";
@@ -12,22 +12,36 @@ const Arrow = ({ size = 15 }: { size?: number }) => (
   </svg>
 );
 
+const Chevron = ({ dir }: { dir: -1 | 1 }) => (
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d={dir < 0 ? "M15 6l-6 6 6 6" : "M9 6l6 6-6 6"} />
+  </svg>
+);
+
 /**
- * Case viewer: full-size screenshots of the case that you scroll through, with a consultation plate at the end.
+ * Case viewer: a looping slider of the case screenshots with a consultation plate under it.
  * Opens from «Детальніше» or from a click on the case picture (anything with data-case).
+ * Arrows, dots, ← → keys and swipe move between slides; after the last slide comes the first.
  */
 export default function CaseModal() {
   const [item, setItem] = useState<CaseData | null>(null);
+  const [index, setIndex] = useState(0);
   const boxRef = useRef<HTMLDivElement>(null);
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const touchX = useRef<number | null>(null);
   const openLead = useOpenPopup();
+  const count = item?.shots.length ?? 0;
+
+  const go = useCallback((d: number) => setIndex((i) => (count ? (i + d + count) % count : 0)), [count]);
 
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>("[data-case]");
       if (!b) return;
       const c = CASES.find((x) => x.slug === b.dataset.case);
-      if (c) setItem(c);
+      if (c) {
+        setIndex(0);
+        setItem(c);
+      }
     };
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
@@ -38,12 +52,13 @@ export default function CaseModal() {
     const opener = document.activeElement as HTMLElement | null;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    scrollRef.current?.scrollTo({ top: 0 });
-    requestAnimationFrame(() => scrollRef.current?.focus({ preventScroll: true }));
+    requestAnimationFrame(() => boxRef.current?.querySelector<HTMLElement>(".cv__nav--next")?.focus({ preventScroll: true }));
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return setItem(null);
+      if (e.key === "ArrowRight") return go(1);
+      if (e.key === "ArrowLeft") return go(-1);
       if (e.key !== "Tab") return;
-      const f = Array.from(boxRef.current?.querySelectorAll<HTMLElement>("button, a[href], [tabindex='0']") ?? []);
+      const f = Array.from(boxRef.current?.querySelectorAll<HTMLElement>("button") ?? []);
       if (!f.length) return;
       if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
@@ -54,9 +69,17 @@ export default function CaseModal() {
       document.body.style.overflow = prev;
       opener?.focus({ preventScroll: true });
     };
-  }, [item]);
+  }, [item, go]);
 
   if (!item) return null;
+
+  const onTouchStart = (e: TouchEvent) => (touchX.current = e.touches[0].clientX);
+  const onTouchEnd = (e: TouchEvent) => {
+    if (touchX.current == null) return;
+    const dx = e.changedTouches[0].clientX - touchX.current;
+    if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+    touchX.current = null;
+  };
 
   // Rendered into <body> so it sits above the fixed header (the cases section has its own stacking context).
   return createPortal(
@@ -73,10 +96,27 @@ export default function CaseModal() {
           </button>
         </div>
 
-        <div ref={scrollRef} className="cv__scroll" tabIndex={0} aria-label={`Скріншоти кейсу ${item.name}`}>
-          {item.shots.map((s) => (
-            <img key={s.src} className="cv__shot" src={s.src} alt={s.alt} width={s.w} height={s.h} loading="lazy" decoding="async" />
-          ))}
+        <div className="cv__body">
+          <div className="cv__stage" aria-roledescription="слайдер" aria-label={`Скріншоти кейсу ${item.name}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+            <div className="cv__track" style={{ transform: `translateX(-${index * 100}%)` }}>
+              {item.shots.map((s, i) => (
+                <div className="cv__slide" key={s.src} aria-hidden={i !== index} aria-label={`${i + 1} з ${count}`}>
+                  <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading={i === 0 ? "eager" : "lazy"} decoding="async" />
+                </div>
+              ))}
+            </div>
+            <button type="button" className="cv__nav cv__nav--prev" aria-label="Попередній скріншот" onClick={() => go(-1)}>
+              <Chevron dir={-1} />
+            </button>
+            <button type="button" className="cv__nav cv__nav--next" aria-label="Наступний скріншот" onClick={() => go(1)}>
+              <Chevron dir={1} />
+            </button>
+            <div className="cv__dots">
+              {item.shots.map((s, i) => (
+                <button key={s.src} type="button" className={i === index ? "is-on" : ""} aria-label={`Скріншот ${i + 1}`} aria-current={i === index} onClick={() => setIndex(i)} />
+              ))}
+            </div>
+          </div>
 
           <div className="cv__cta">
             <div>
