@@ -700,3 +700,12 @@ section[id], header[id] { scroll-margin-top: 80px; }
 
 /* «Розкажіть / про вашу ідею»: keep two lines where the column beside the form is narrowest. */
 @media (min-width: 1281px) and (max-width: 1319px) { #start .h2x { font-size: 62px !important; } }
+
+/* ---------- Phones: hero content centred on the vertical axis ---------- */
+@media (max-width: 767px) {
+  .hero__text { text-align: center; }
+  .hero__plate-wrap { margin-left: 0; }
+  .hero__lead { margin-left: auto; margin-right: auto; }
+  .hero__stat { align-items: center; text-align: center; }
+  .hero__btn { margin-left: 0; }
+}
