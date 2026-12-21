@@ -100,7 +100,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
                 </>
               )}
             </h3>
-            <p className="pop-sub" style={{ margin: "12px auto 28px", maxWidth: 512, fontFamily: F, fontSize: 15, lineHeight: "23px", fontWeight: 500, color: "#b9bdb3", textAlign: "center" }}>
+            <p className="pop-sub" style={{ margin: "12px auto 28px", maxWidth: 512, textWrap: "balance", fontFamily: F, fontSize: 15, lineHeight: "23px", fontWeight: 500, color: "#b9bdb3", textAlign: "center" }}>
               {copy.sub ?? (
                 <>
                   <span className="pop-sub__full">

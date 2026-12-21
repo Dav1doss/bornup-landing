@@ -58,7 +58,7 @@ export default function Start() {
             <h3 style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30px", lineHeight: "1.2", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff", textAlign: "center" }}>
               Хочете обговорити проєкт?
             </h3>
-            <p style={{ margin: "12px auto 28px", maxWidth: "512px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", lineHeight: "23px", fontWeight: "500", color: "#b9bdb3", textAlign: "center" }}>
+            <p style={{ margin: "12px auto 28px", maxWidth: "512px", textWrap: "balance", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", lineHeight: "23px", fontWeight: "500", color: "#b9bdb3", textAlign: "center" }}>
               Заповніть форму&nbsp;— і&nbsp;ми звʼяжемося з&nbsp;вами для обговорення деталей
             </p>
             <LeadForm align="left" source="Секція «Розкажіть про вашу ідею»" />
