@@ -12,6 +12,7 @@ export default function NotFound() {
     <ServiceShell>
       <StatusScreen
         code="404"
+        links={false}
         title={<>Такої сторінки немає</>}
         text={<>Можливо, посилання застаріло або в&nbsp;адресі є&nbsp;помилка. Поверніться на&nbsp;головну або розкажіть нам про свою ідею&nbsp;— відповімо протягом робочого дня.</>}
         actions={
