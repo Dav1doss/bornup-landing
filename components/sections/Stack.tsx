@@ -37,18 +37,9 @@ export default function Stack() {
           використовуємо
         </h2>
         <div className="stack__side">
-        <p className="stack__lead">
-            Сучасний стек і&nbsp;AI прискорюють роботу, а&nbsp;за&nbsp;якість відповідають люди. Тому прототип&nbsp;— <b>за&nbsp;24&nbsp;години</b>, а&nbsp;код&nbsp;— без&nbsp;втрат дизайну. Ми постійно вдосконалюємо навички й&nbsp;вивчаємо нові інструменти, щоб бути в&nbsp;тренді та&nbsp;виконувати роботу якісно.
+          <p className="stack__lead">
+            Сучасний стек і&nbsp;AI прискорюють роботу, а&nbsp;за&nbsp;якість відповідають люди.
           </p>
-          <a className="btn-dark stack__cta" href="#contact">
-            <span>Обговорити проєкт</span>
-            <span className="btn-dot" aria-hidden="true">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
-                <path d="M7 17L17 7" />
-                <path d="M8 7h9v9" />
-              </svg>
-            </span>
-          </a>
         </div>
       </div>
       <div className="stack__grid">
