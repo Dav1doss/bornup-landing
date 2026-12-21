@@ -660,3 +660,10 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .mcta .mcta__btn { height: 58px !important; gap: 14px !important; padding: 0 7px 0 24px !important; font-size: 17px !important; font-weight: 600 !important; text-decoration: none; }
   .mcta .mcta__btn .btn-dot { width: 44px !important; height: 44px !important; }
 }
+
+/* Phones: «Часті запитання» centred and a bit bigger; no «Не знайшли відповідь?» plate. */
+@media (max-width: 767px) {
+  #faq .faq-grid > div:first-child > h2 { text-align: center; font-size: 40px !important; line-height: 1.08 !important; }
+  #faq .faq-grid > div:first-child > div { display: none !important; }
+  #faq .faq-grid { gap: 28px !important; }
+}
