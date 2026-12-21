@@ -4,14 +4,6 @@ import StackStick from "../StackStick";
 const F = "'Montserrat', 'Onest', sans-serif";
 
 function Logo({ icon }: { icon: string | null }) {
-  if (icon === "chatgpt") {
-    return (
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
-        <path d="M8.5 12h.01M12 12h.01M15.5 12h.01" />
-      </svg>
-    );
-  }
   if (!icon) {
     return (
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
@@ -21,7 +13,7 @@ function Logo({ icon }: { icon: string | null }) {
   }
   return (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d={ICONS[icon]} />
+      <path d={ICONS[icon]} fillRule={icon === "chatgpt" ? "evenodd" : undefined} />
     </svg>
   );
 }
