@@ -13,7 +13,7 @@ The design lives on a Claude Design canvas: artboards `Design-Landing.dc.html` (
 - The vertical gap between sections is 120px.
 - No eyebrow labels above headings. No lime highlight plates on headings.
 - No drop shadows under the 3D objects (cube, star, sphere).
-- Service cards on hover only reveal the lime arrow. They do not lift, glow or outline.
+- Service cards on hover only reveal the lime arrow. They do not lift, glow or outline. The arrow pulses softly; the illustration plays its entrance once per hover, then only small inner loops run (`--in` / `--lp` in `app/design.css`).
 - Buttons: black or lime pill with a round arrow badge.
 
 ## Behaviour
