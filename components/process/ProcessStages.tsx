@@ -24,7 +24,7 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
   const [scrollMode, setScrollMode] = useState(false);
 
   useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
+    const mq = window.matchMedia("(min-width: 768px) and (min-height: 660px) and (max-width: 1199px) and (prefers-reduced-motion: no-preference), (min-width: 1200px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
     const sync = () => setScrollMode(mq.matches);
     sync();
     mq.addEventListener("change", sync);

@@ -29,7 +29,9 @@ export default function SvcFit() {
         el.style.setProperty("--h", `${h}px`);
         const side = window.innerWidth < 768 ? 32 : 16; // side margins
         el.style.setProperty("--side", `${side}px`);
-        const avail = (el.parentElement?.clientWidth ?? w) - 2 * side;
+        // tablets: the last card is split in two, text and picture
+        const box = (el.parentElement?.clientWidth ?? w) / (i === 5 && window.innerWidth >= 768 ? 2 : 1);
+        const avail = box - 2 * side;
         el.style.setProperty("--z", String(Math.min(1.4, avail / w)));
       });
     };

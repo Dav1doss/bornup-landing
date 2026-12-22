@@ -10,7 +10,7 @@ export default function Process() {
       <div className="proc-grid" style={{ display: "grid", gridTemplateColumns: "440px 1fr", gap: "56px", alignItems: "start" }}>
         <div>
           <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
-            Від думки
+            Від думки{" "}
             <br />
             до&nbsp;пікселя
           </h2>
