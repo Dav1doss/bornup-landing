@@ -133,6 +133,7 @@ export default function Privacy() {
       lead={<>Коротко: ми отримуємо лише те, що ви вводите у&nbsp;форму, використовуємо це, щоб відповісти на&nbsp;заявку, і&nbsp;видаляємо на&nbsp;ваше прохання.</>}
       updated={UPDATED}
       sections={SECTIONS}
+      tocBar
     />
   );
 }

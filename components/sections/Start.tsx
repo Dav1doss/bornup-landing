@@ -19,7 +19,7 @@ export default function Start() {
             <b style={{ color: "#ffffff" }}>
               безкоштовна консультація
             </b>
-            . Далі&nbsp;— прототип, який можна прокликати вже наступного дня.
+            . Далі&nbsp;— прототип, який можна прокликати <br className="only-phone" />вже наступного дня.
           </p>
           <p style={{ margin: "40px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "600", letterSpacing: ".18em", textTransform: "uppercase", color: "#8d9188" }}>
             Або напишіть
@@ -56,7 +56,7 @@ export default function Start() {
           <div className="start-form" style={{ boxSizing: "border-box", padding: "44px", background: "linear-gradient(160deg, rgba(255,255,255,.13) 0%, rgba(255,255,255,.04) 100%)", border: "1px solid rgba(255,255,255,.16)", borderRadius: "28px", boxShadow: "inset 0 1px 0 rgba(255,255,255,.22), 0 30px 60px rgba(0,0,0,.35)", backdropFilter: "blur(22px)", WebkitBackdropFilter: "blur(22px)" }}>
             <h3 style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30px", lineHeight: "1.2", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff", textAlign: "center" }}>
               <span className="not-phone">Хочете обговорити проєкт?</span>
-              <span className="only-phone">Записатися на&nbsp;консультацію</span>
+              <span className="only-phone">Записатися на консультацію</span>
             </h3>
             <p style={{ margin: "12px auto 28px", maxWidth: "512px", textWrap: "balance", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", lineHeight: "23px", fontWeight: "500", color: "#b9bdb3", textAlign: "center" }}>
               <span className="not-phone">Заповніть форму&nbsp;— і&nbsp;ми звʼяжемося з&nbsp;вами для обговорення деталей</span>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { COVERS } from "./case-covers";
+import { SCREENS } from "./case-screens";
 import { CASES, type CaseData } from "./cases-data";
 
 /** A case on phones: a white full-screen page (picture strip, request, what was done) with the name and the cross always on top. */
@@ -14,7 +15,10 @@ export default function CaseSheet({ item, onClose, onNext, onLead }: { item: Cas
     if (!el) return;
     el.scrollLeft = 0;
     const cover = el.firstElementChild as HTMLElement;
-    const ro = new ResizeObserver(() => cover.style.setProperty("--cz-z", String(cover.clientWidth / 720)));
+    const ro = new ResizeObserver(() => {
+      el.style.setProperty("--cz-z", String(cover.clientWidth / 720));
+      el.style.setProperty("--cs-z", String(cover.clientWidth / 320));
+    });
     ro.observe(cover);
     return () => ro.disconnect();
   }, [item]);
@@ -33,7 +37,10 @@ export default function CaseSheet({ item, onClose, onNext, onLead }: { item: Cas
       </header>
       <div className="cs-strip" ref={strip} tabIndex={0} role="group" aria-label="Скріншоти">
         <div className="cs-shot" aria-hidden="true">{COVERS[item.slug]}</div>
-        {item.shots.slice(1).map((s) => (
+        {SCREENS[item.slug]?.map((s, i) => (
+          <div className="cs-shot cs-shot--drawn" key={i} aria-hidden="true">{s}</div>
+        ))}
+        {!SCREENS[item.slug] && item.shots.slice(1).map((s) => (
           <div className="cs-shot" key={s.src}>
             <img src={s.src} alt={s.alt} width={s.w} height={s.h} decoding="async" />
           </div>

@@ -5,7 +5,7 @@ import ServiceShell from "./ServiceShell";
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
 /** Layout for legal pages (privacy, offer, requisites): title, lead, date, a sticky table of contents and numbered cards. */
-export default function LegalPage({ title, lead, updated, sections, toc = true }: { title: string; lead: ReactNode; updated: string; sections: LegalSection[]; toc?: boolean }) {
+export default function LegalPage({ title, lead, updated, sections, toc = true, tocBar = false }: { title: string; lead: ReactNode; updated: string; sections: LegalSection[]; toc?: boolean; /** phones: contents as a sticky bar instead of the list */ tocBar?: boolean }) {
   return (
     <ServiceShell>
       <article className="legal">
@@ -14,8 +14,8 @@ export default function LegalPage({ title, lead, updated, sections, toc = true }
           <p className="legal__lead">{lead}</p>
           <p className="legal__date">Оновлено {updated}</p>
         </header>
-        <div className={`legal__grid${toc ? "" : " legal__grid--single"}`}>
-          {toc && <LegalToc items={sections.map(({ id, title }) => ({ id, title }))} />}
+        <div className={`legal__grid${toc ? "" : " legal__grid--single"}${tocBar ? " legal__grid--bar" : ""}`}>
+          {tocBar && <LegalToc items={sections.map(({ id, title }) => ({ id, title }))} />}
           {toc && (
             <nav className="legal__toc" aria-label="Зміст">
               <p>Зміст</p>

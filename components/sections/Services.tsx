@@ -14,9 +14,9 @@ export default function Services() {
           втілюємо їх&nbsp;у&nbsp;робочий код
         </b>
         {" "}—
-        <br />
+        <br />{" "}
         <b style={{ color: "#ffffff", fontWeight: "700" }}>
-          без&nbsp;передачі між підрядниками
+          без&nbsp;передачі <br className="only-phone" />між підрядниками
         </b>
         .
       </p>
@@ -177,7 +177,7 @@ export default function Services() {
               Корпоративні сайти
             </h3>
             <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
-              Сайти компаній із&nbsp;CMS, блогом і&nbsp;SEO-основою,{" "}
+              Сайти компаній із&nbsp;CMS, <br className="only-phone" />блогом і&nbsp;SEO-основою,{" "}
               <b style={{ fontWeight: "700", color: "#ffffff" }}>
                 які легко вести самостійно
               </b>
@@ -279,7 +279,7 @@ export default function Services() {
               UI/UX для&nbsp;вебсервісів
             </h3>
             <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#2a2f22" }}>
-              Проєктуємо кабінети, дашборди й&nbsp;складні форми та&nbsp;
+              Проєктуємо кабінети, <br className="only-phone" />дашборди й&nbsp;складні форми та&nbsp;
               <b style={{ fontWeight: "700", color: "#121611" }}>
                 втілюємо їх&nbsp;у&nbsp;код
               </b>
@@ -388,6 +388,7 @@ export default function Services() {
             </h3>
             <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
               Застосунки для&nbsp;iOS та&nbsp;Android:{" "}
+              <br className="only-phone" />
               <b style={{ fontWeight: "700", color: "#ffffff" }}>
                 від макетів до&nbsp;релізу в&nbsp;магазинах
               </b>
@@ -610,7 +611,7 @@ export default function Services() {
                 <b style={{ color: "#ffffff" }}>
                   безкоштовній консультації
                 </b>
-                &nbsp;— підберемо формат,
+                &nbsp;— підберемо формат,{" "}
                 <br />
                 а&nbsp;за&nbsp;24&nbsp;години покажемо{" "}
                 <b style={{ color: "#ffffff" }}>

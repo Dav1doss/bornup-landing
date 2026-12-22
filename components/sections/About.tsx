@@ -65,7 +65,7 @@ export default function About() {
                 </b>
                 , проєктуємо інтерфейси,{" "}
                 <br />
-                пишемо код і&nbsp;
+                пишемо <br className="only-phone" />код і&nbsp;
                 <b style={{ color: "#121611" }}>
                   залишаємося поруч після релізу
                 </b>

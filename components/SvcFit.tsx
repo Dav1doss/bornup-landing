@@ -27,7 +27,9 @@ export default function SvcFit() {
         el.classList.add("is-fit");
         el.style.setProperty("--w", `${w}px`);
         el.style.setProperty("--h", `${h}px`);
-        const avail = (el.parentElement?.clientWidth ?? w) - 32; // 16px side margins
+        const side = window.innerWidth < 768 ? 32 : 16; // side margins
+        el.style.setProperty("--side", `${side}px`);
+        const avail = (el.parentElement?.clientWidth ?? w) - 2 * side;
         el.style.setProperty("--z", String(Math.min(1.4, avail / w)));
       });
     };

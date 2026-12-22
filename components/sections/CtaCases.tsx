@@ -20,7 +20,7 @@ export default function CtaCases() {
             <b style={{ color: "#ffffff" }}>
               безкоштовній консультації
             </b>
-            {" "}розберемо вашу задачу й&nbsp;покажемо, як&nbsp;досягти результату саме у&nbsp;вашій ніші.
+            {" "}розберемо вашу задачу й&nbsp;покажемо, як&nbsp;досягти результату саме <br className="only-phone" />у&nbsp;вашій ніші.
           </p>
           <div className="cta-row" style={{ display: "flex", alignItems: "center", gap: "24px", marginTop: "36px" }}>
             <a className="btn-xl is-lime" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#D2F53F", color: "#121611" }}>

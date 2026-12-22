@@ -10,7 +10,7 @@ export default function Footer() {
             <img src="/img/logo-light.svg" alt="BornUp" style={{ display: "block", width: "100%", height: "auto" }} />
           </a>
           <p style={{ margin: "24px 0 0", maxWidth: "320px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#b9bdb3" }}>
-            Цифрова продуктова студія: від ідеї до&nbsp;продукту, готового до&nbsp;зростання.
+            Цифрова продуктова студія: <br className="only-phone" />від ідеї до&nbsp;продукту, готового до&nbsp;зростання.
           </p>
         </div>
         <div>
