@@ -3,7 +3,7 @@ import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
-type Lead = { name?: string; phone?: string; email?: string; services?: string[]; source?: string; company?: string };
+type Lead = { name?: string; phone?: string; email?: string; services?: string[]; source?: string; trap?: string };
 
 const clean = (v: unknown, max = 300) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, max);
 
@@ -14,8 +14,11 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ ok: false, error: "bad_json" }, { status: 400 });
   }
-  // Honeypot: bots fill the hidden "company" field.
-  if (body.company) return NextResponse.json({ ok: true });
+  // Honeypot: bots fill the hidden field.
+  if (body.trap) {
+    console.warn("[lead] skipped: the hidden field was filled in");
+    return NextResponse.json({ ok: true });
+  }
 
   const lead = {
     name: clean(body.name, 120),

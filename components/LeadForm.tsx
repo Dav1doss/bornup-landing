@@ -204,7 +204,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
           email: String(fd.get("email") || "").trim(),
           services: services.map((s) => s.replace(/\u00a0/g, " ")),
           source,
-          company: String(fd.get("company") || ""), // honeypot
+          trap: String(fd.get("lf_trap") || ""), // honeypot
         }),
       });
       if (!res.ok) throw new Error(await res.text());
@@ -378,7 +378,8 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
           <input id={`lf-email-${uid}`} name="email" type="email" autoComplete="email" placeholder="name@company.com" />
         </div>
       </div>
-      <input name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="lf-hp" />
+      {/* honeypot: the name must mean nothing to browsers, or autofill fills it in and a real lead is lost */}
+      <input name="lf_trap" tabIndex={-1} autoComplete="off" aria-hidden="true" className="lf-hp" />
 
       <label className={`lf-consent${consent ? " is-on" : ""}${errors.consent ? " is-error" : ""}`}>
         <input
