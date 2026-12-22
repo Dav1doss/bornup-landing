@@ -17,9 +17,9 @@ import { PopupProvider } from "@/components/Popup";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: "BornUp — від ідеї до живого сайту", template: "%s · BornUp" },
+  title: { default: "Розробка сайтів під ключ — студія BornUp", template: "%s · BornUp" },
   description:
-    "BornUp проєктує й розробляє сайти та цифрові продукти під ключ: стратегія, клікабельний прототип за 24 години, дизайн, код і запуск.",
+    "Створюємо лендінги, корпоративні сайти, інтернет-магазини й застосунки під ключ. Клікабельний прототип за 24 години, фіксована ціна в договорі.",
   openGraph: { title: "BornUp — від ідеї до живого сайту", description: "Сайти та цифрові продукти під ключ: прототип за 24 години, дизайн, код і запуск.", siteName: "BornUp", locale: "uk_UA", type: "website", url: "/" },
   twitter: { card: "summary_large_image" },
   alternates: { canonical: "/" },

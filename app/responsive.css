@@ -520,6 +520,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* Footer background runs edge to edge; its content stays in the 1440 column. */
 @media (min-width: 1200px) { .foot { padding-left: max(64px, calc((100% - 1312px) / 2)) !important; padding-right: max(64px, calc((100% - 1312px) / 2)) !important; } }
 /* SEO text: light, barely visible scrollbar */
+.seo-link { color: #121611; font-weight: 600; text-decoration: underline; text-decoration-color: #9bbf1e; text-underline-offset: 3px; }
 .seo-scroll::-webkit-scrollbar { width: 6px; }
 .seo-scroll::-webkit-scrollbar-track { background: transparent; }
 .seo-scroll::-webkit-scrollbar-thumb { background: rgba(18,22,17,.14); border-radius: 3px; }
