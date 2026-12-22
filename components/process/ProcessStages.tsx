@@ -14,7 +14,7 @@ const StageCtx = createContext<Ctx>({ active: 1, setActive: () => {}, scrollMode
 
 /**
  * Pins the "Етапи" grid while the page scrolls past it and maps scroll progress to the open stage.
- * On phones (or with reduced motion) it falls back to a tap-to-open accordion.
+ * With reduced motion (or a very low window) it falls back to a tap-to-open accordion. Phones show MobileStages instead.
  */
 export function ProcessScroll({ children }: { children: ReactNode }) {
   const outer = useRef<HTMLDivElement>(null);
@@ -119,52 +119,9 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
   );
 }
 
-const STAGE_NAMES = ["Бриф", "Прототип", "Дизайн", "Розробка", "Тестування"];
-
-/**
- * Phones: the stages become a swipe slider of the open cards, with numbered tabs above it.
- * The tabs follow the swipe, and tapping a tab scrolls to its card.
- */
-function MobileTabs() {
-  const [cur, setCur] = useState(0);
-  useEffect(() => {
-    const plate = document.querySelector<HTMLElement>(".proc-plate");
-    if (!plate) return;
-    const onScroll = () => {
-      const w = plate.querySelector<HTMLElement>(".proc-stage")?.offsetWidth || 1;
-      setCur(Math.max(0, Math.min(STAGE_NAMES.length - 1, Math.round(plate.scrollLeft / (w + 12)))));
-    };
-    plate.addEventListener("scroll", onScroll, { passive: true });
-    return () => plate.removeEventListener("scroll", onScroll);
-  }, []);
-  // keep the active tab in view
-  useEffect(() => {
-    const tabs = document.querySelector<HTMLElement>(".proc-tabs");
-    const b = tabs?.children[cur] as HTMLElement | undefined;
-    if (tabs && b && tabs.offsetParent) tabs.scrollTo({ left: b.offsetLeft - tabs.offsetLeft - 20, behavior: "smooth" });
-  }, [cur]);
-  const go = (i: number) => {
-    const plate = document.querySelector<HTMLElement>(".proc-plate");
-    const card = plate?.querySelectorAll<HTMLElement>(".proc-stage")[i];
-    if (plate && card) plate.scrollTo({ left: card.offsetLeft - plate.offsetLeft - parseFloat(getComputedStyle(plate).paddingLeft || "0"), behavior: "smooth" });
-  };
-  return (
-    <div className="proc-tabs" role="tablist" aria-label="Етапи">
-      {STAGE_NAMES.map((n, i) => (
-        <button key={n} type="button" role="tab" aria-selected={i === cur} className={i === cur ? "is-on" : ""} onClick={() => go(i)}>
-          <span>{String(i + 1).padStart(2, "0")}</span>
-          {n}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 export default function ProcessStages() {
   const { active, setActive, scrollMode } = useContext(StageCtx);
   return (
-    <>
-    <MobileTabs />
     <div
       className="proc-plate"
       style={{ position: "relative", borderRadius: 30, background: "#f7f5f0", border: "1px solid #ece8df", padding: 8, overflow: "hidden" }}
@@ -187,6 +144,5 @@ export default function ProcessStages() {
         );
       })}
     </div>
-    </>
   );
 }

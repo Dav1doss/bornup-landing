@@ -1,5 +1,7 @@
 import CasesFit from "../CasesFit";
 import CaseModal from "../CaseModal";
+import CaseStories from "../CaseStories";
+import { COVERS } from "../case-covers";
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 export default function Cases() {
   return (
@@ -11,7 +13,7 @@ export default function Cases() {
           Ідеї, втілені в&nbsp;життя
         </h2>
         <p style={{ margin: "20px auto 0", maxWidth: "720px", fontSize: "19px", lineHeight: "29px", fontWeight: "500", color: "#55584f" }}>
-          Чотири проєкти, чотири ніші&nbsp;— і&nbsp;в&nbsp;кожному
+          Чотири проєкти, чотири ніші&nbsp;— і&nbsp;в&nbsp;кожному{" "}
           <br />
           <b style={{ color: "#121611" }}>
             вимірюваний результат
@@ -19,82 +21,11 @@ export default function Cases() {
           {" "}для&nbsp;бізнесу.
         </p>
       </div>
+      {/* phones: stories instead of the rows below */}
+      <CaseStories />
       <div className="cz-row" style={{ display: "flex", gap: "56px", alignItems: "center", marginTop: "64px" }}>
         <div className="cz-vis" data-case="aroma" style={{ width: "720px", flex: "none" }}>
-          <div style={{ position: "relative", height: "460px", borderRadius: "26px", overflow: "hidden", background: "linear-gradient(135deg, #3d2b22, #9a6a46)" }}>
-            <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 15% 0%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%)" }}></div>
-            <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "44px 44px", WebkitMaskImage: "linear-gradient(180deg, #000, transparent 85%)", maskImage: "linear-gradient(180deg, #000, transparent 85%)" }}></div>
-            <div style={{ position: "absolute", borderRadius: "13px", overflow: "hidden", background: "#fff", border: "1px solid rgba(18,22,17,.08)", boxShadow: "0 30px 60px rgba(10,14,10,.28)", left: "7%", right: "22%", top: "12%", bottom: "-30px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "4.5px", height: "23px", padding: "0 10px", background: "#f6f4ef", borderBottom: "1px solid rgba(18,22,17,.06)" }}>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#e5c1b8" }}></span>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#e8d7a4" }}></span>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#c6dcae" }}></span>
-                <span style={{ marginLeft: "9px", height: "15px", padding: "0 10px", borderRadius: "8px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", lineHeight: "15px", color: "#8b8e85" }}>
-                  aroma.example
-                </span>
-              </div>
-              <div style={{ position: "relative", height: "calc(100% - 23px)", background: "linear-gradient(135deg, #3d2b22, #9a6a46)", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 85% 15%, rgba(255,255,255,.24), rgba(255,255,255,0))" }}></div>
-                <div style={{ position: "absolute", right: "-36px", bottom: "-54px", width: "234px", height: "234px", borderRadius: "50%", background: "rgba(255,255,255,.08)" }}></div>
-                <div style={{ position: "relative", padding: "20px 23px" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "11.7px", fontWeight: "800", color: "#fff" }}>
-                      Aroma
-                    </span>
-                    <span style={{ display: "flex", gap: "13px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.1px", fontWeight: "600", color: "rgba(255,255,255,.75)" }}>
-                      <span>
-                        Каталог
-                      </span>
-                      <span>
-                        Про нас
-                      </span>
-                      <span>
-                        Контакти
-                      </span>
-                    </span>
-                  </div>
-                  <div style={{ marginTop: "31px", maxWidth: "58%", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30.6px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em", color: "#fff" }}>
-                    Кава, яку хочеться замовити
-                  </div>
-                  <div style={{ marginTop: "11px", width: "46%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
-                  <div style={{ marginTop: "5px", width: "34%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.25)" }}></div>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", marginTop: "16px", height: "29px", padding: "0 4px 0 13px", borderRadius: "14px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9.5px", fontWeight: "800", color: "#3d2b22" }}>
-                    Дізнатися більше
-                    <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }}></span>
-                  </span>
-                </div>
-                <div style={{ position: "absolute", right: "23px", top: "58px", bottom: "20px", width: "30%", borderRadius: "14px", background: "rgba(255,255,255,.16)", border: "1px solid rgba(255,255,255,.3)", backdropFilter: "blur(6px)", padding: "11px", boxSizing: "border-box" }}>
-                  <div style={{ height: "48%", borderRadius: "9px", background: "rgba(255,255,255,.28)" }}></div>
-                  <div style={{ marginTop: "9px", width: "70%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.5)" }}></div>
-                  <div style={{ marginTop: "5px", width: "50%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
-                </div>
-              </div>
-            </div>
-            <div style={{ position: "absolute", width: "133px", height: "265px", borderRadius: "27px", padding: "5px", boxSizing: "border-box", background: "#141a14", boxShadow: "0 30px 60px rgba(10,14,10,.35)", right: "5%", top: "22%", transform: "rotate(5deg)", zIndex: "3" }}>
-              <div style={{ position: "relative", height: "100%", borderRadius: "21px", overflow: "hidden", background: "#fff" }}>
-                <div style={{ position: "absolute", left: "50%", top: "5px", width: "41px", height: "10px", borderRadius: "8px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
-                <div style={{ height: "117px", background: "linear-gradient(150deg, #3d2b22, #9a6a46)", padding: "27px 11px 0", boxSizing: "border-box" }}>
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "800", color: "#fff" }}>
-                    Aroma
-                  </span>
-                  <div style={{ margin: "11px auto 0", width: "58px", height: "58px", borderRadius: "17px", background: "rgba(255,255,255,.22)", border: "1px solid rgba(255,255,255,.35)" }}></div>
-                </div>
-                <div style={{ padding: "11px 11px 0" }}>
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10.1px", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-                    Ефіопія Ґуджі
-                  </span>
-                  <span style={{ display: "block", marginTop: "2px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "600", color: "#8b8e85" }}>
-                    420 ₴
-                  </span>
-                  <div style={{ marginTop: "8px", width: "80%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
-                  <div style={{ marginTop: "5px", width: "56%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
-                  <div style={{ marginTop: "12px", height: "27px", borderRadius: "13px", background: "#D2F53F", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", fontWeight: "800", lineHeight: "27px", textAlign: "center", color: "#121611" }}>
-                    В кошик
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          {COVERS.aroma}
         </div>
         <div style={{ flex: "1", display: "flex", flexDirection: "column", justifyContent: "center", padding: "8px 8px", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -195,158 +126,12 @@ export default function Cases() {
           </div>
         </div>
         <div className="cz-vis" data-case="lumen" style={{ width: "720px", flex: "none" }}>
-          <div style={{ position: "relative", height: "460px", borderRadius: "26px", overflow: "hidden", background: "linear-gradient(135deg, #1f4b5a, #5fa3a8)" }}>
-            <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 15% 0%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%)" }}></div>
-            <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "44px 44px", WebkitMaskImage: "linear-gradient(180deg, #000, transparent 85%)", maskImage: "linear-gradient(180deg, #000, transparent 85%)" }}></div>
-            <div style={{ position: "absolute", borderRadius: "13px", overflow: "hidden", background: "#fff", border: "1px solid rgba(18,22,17,.08)", boxShadow: "0 30px 60px rgba(10,14,10,.28)", left: "7%", right: "22%", top: "12%", bottom: "-30px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "4.5px", height: "23px", padding: "0 10px", background: "#f6f4ef", borderBottom: "1px solid rgba(18,22,17,.06)" }}>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#e5c1b8" }}></span>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#e8d7a4" }}></span>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#c6dcae" }}></span>
-                <span style={{ marginLeft: "9px", height: "15px", padding: "0 10px", borderRadius: "8px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", lineHeight: "15px", color: "#8b8e85" }}>
-                  lumen.example
-                </span>
-              </div>
-              <div style={{ position: "relative", height: "calc(100% - 23px)", background: "linear-gradient(135deg, #1f4b5a, #5fa3a8)", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 85% 15%, rgba(255,255,255,.24), rgba(255,255,255,0))" }}></div>
-                <div style={{ position: "absolute", right: "-36px", bottom: "-54px", width: "234px", height: "234px", borderRadius: "50%", background: "rgba(255,255,255,.08)" }}></div>
-                <div style={{ position: "relative", padding: "20px 23px" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "11.7px", fontWeight: "800", color: "#fff" }}>
-                      Lumen Clinic
-                    </span>
-                    <span style={{ display: "flex", gap: "13px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.1px", fontWeight: "600", color: "rgba(255,255,255,.75)" }}>
-                      <span>
-                        Каталог
-                      </span>
-                      <span>
-                        Про нас
-                      </span>
-                      <span>
-                        Контакти
-                      </span>
-                    </span>
-                  </div>
-                  <div style={{ marginTop: "31px", maxWidth: "58%", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30.6px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em", color: "#fff" }}>
-                    Запис до лікаря за 30 секунд
-                  </div>
-                  <div style={{ marginTop: "11px", width: "46%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
-                  <div style={{ marginTop: "5px", width: "34%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.25)" }}></div>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", marginTop: "16px", height: "29px", padding: "0 4px 0 13px", borderRadius: "14px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9.5px", fontWeight: "800", color: "#1f4b5a" }}>
-                    Дізнатися більше
-                    <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }}></span>
-                  </span>
-                </div>
-                <div style={{ position: "absolute", right: "23px", top: "58px", bottom: "20px", width: "30%", borderRadius: "14px", background: "rgba(255,255,255,.16)", border: "1px solid rgba(255,255,255,.3)", backdropFilter: "blur(6px)", padding: "11px", boxSizing: "border-box" }}>
-                  <div style={{ height: "48%", borderRadius: "9px", background: "rgba(255,255,255,.28)" }}></div>
-                  <div style={{ marginTop: "9px", width: "70%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.5)" }}></div>
-                  <div style={{ marginTop: "5px", width: "50%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
-                </div>
-              </div>
-            </div>
-            <div style={{ position: "absolute", width: "133px", height: "265px", borderRadius: "27px", padding: "5px", boxSizing: "border-box", background: "#141a14", boxShadow: "0 30px 60px rgba(10,14,10,.35)", right: "5%", top: "22%", transform: "rotate(5deg)", zIndex: "3" }}>
-              <div style={{ position: "relative", height: "100%", borderRadius: "21px", overflow: "hidden", background: "#fff" }}>
-                <div style={{ position: "absolute", left: "50%", top: "5px", width: "41px", height: "10px", borderRadius: "8px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
-                <div style={{ height: "117px", background: "linear-gradient(150deg, #1f4b5a, #5fa3a8)", padding: "27px 11px 0", boxSizing: "border-box" }}>
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "800", color: "#fff" }}>
-                    Lumen Clinic
-                  </span>
-                  <div style={{ margin: "11px auto 0", width: "58px", height: "58px", borderRadius: "17px", background: "rgba(255,255,255,.22)", border: "1px solid rgba(255,255,255,.35)" }}></div>
-                </div>
-                <div style={{ padding: "11px 11px 0" }}>
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10.1px", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-                    Кардіолог
-                  </span>
-                  <span style={{ display: "block", marginTop: "2px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "600", color: "#8b8e85" }}>
-                    Сьогодні · 14:30
-                  </span>
-                  <div style={{ marginTop: "8px", width: "80%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
-                  <div style={{ marginTop: "5px", width: "56%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
-                  <div style={{ marginTop: "12px", height: "27px", borderRadius: "13px", background: "#D2F53F", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", fontWeight: "800", lineHeight: "27px", textAlign: "center", color: "#121611" }}>
-                    Записатися
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          {COVERS.lumen}
         </div>
       </div>
       <div className="cz-row" style={{ display: "flex", gap: "56px", alignItems: "center", marginTop: "72px" }}>
         <div className="cz-vis" data-case="orbita" style={{ width: "720px", flex: "none" }}>
-          <div style={{ position: "relative", height: "460px", borderRadius: "26px", overflow: "hidden", background: "linear-gradient(135deg, #2b2a6b, #6a63d6)" }}>
-            <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 15% 0%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%)" }}></div>
-            <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "44px 44px", WebkitMaskImage: "linear-gradient(180deg, #000, transparent 85%)", maskImage: "linear-gradient(180deg, #000, transparent 85%)" }}></div>
-            <div style={{ position: "absolute", borderRadius: "13px", overflow: "hidden", background: "#fff", border: "1px solid rgba(18,22,17,.08)", boxShadow: "0 30px 60px rgba(10,14,10,.28)", left: "7%", right: "22%", top: "12%", bottom: "-30px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "4.5px", height: "23px", padding: "0 10px", background: "#f6f4ef", borderBottom: "1px solid rgba(18,22,17,.06)" }}>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#e5c1b8" }}></span>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#e8d7a4" }}></span>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#c6dcae" }}></span>
-                <span style={{ marginLeft: "9px", height: "15px", padding: "0 10px", borderRadius: "8px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", lineHeight: "15px", color: "#8b8e85" }}>
-                  orbita.example
-                </span>
-              </div>
-              <div style={{ position: "relative", height: "calc(100% - 23px)", background: "linear-gradient(135deg, #2b2a6b, #6a63d6)", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 85% 15%, rgba(255,255,255,.24), rgba(255,255,255,0))" }}></div>
-                <div style={{ position: "absolute", right: "-36px", bottom: "-54px", width: "234px", height: "234px", borderRadius: "50%", background: "rgba(255,255,255,.08)" }}></div>
-                <div style={{ position: "relative", padding: "20px 23px" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "11.7px", fontWeight: "800", color: "#fff" }}>
-                      Orbita CRM
-                    </span>
-                    <span style={{ display: "flex", gap: "13px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.1px", fontWeight: "600", color: "rgba(255,255,255,.75)" }}>
-                      <span>
-                        Каталог
-                      </span>
-                      <span>
-                        Про нас
-                      </span>
-                      <span>
-                        Контакти
-                      </span>
-                    </span>
-                  </div>
-                  <div style={{ marginTop: "31px", maxWidth: "58%", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30.6px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em", color: "#fff" }}>
-                    Облік без хаосу
-                  </div>
-                  <div style={{ marginTop: "11px", width: "46%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
-                  <div style={{ marginTop: "5px", width: "34%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.25)" }}></div>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", marginTop: "16px", height: "29px", padding: "0 4px 0 13px", borderRadius: "14px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9.5px", fontWeight: "800", color: "#2b2a6b" }}>
-                    Дізнатися більше
-                    <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }}></span>
-                  </span>
-                </div>
-                <div style={{ position: "absolute", right: "23px", top: "58px", bottom: "20px", width: "30%", borderRadius: "14px", background: "rgba(255,255,255,.16)", border: "1px solid rgba(255,255,255,.3)", backdropFilter: "blur(6px)", padding: "11px", boxSizing: "border-box" }}>
-                  <div style={{ height: "48%", borderRadius: "9px", background: "rgba(255,255,255,.28)" }}></div>
-                  <div style={{ marginTop: "9px", width: "70%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.5)" }}></div>
-                  <div style={{ marginTop: "5px", width: "50%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
-                </div>
-              </div>
-            </div>
-            <div style={{ position: "absolute", width: "133px", height: "265px", borderRadius: "27px", padding: "5px", boxSizing: "border-box", background: "#141a14", boxShadow: "0 30px 60px rgba(10,14,10,.35)", right: "5%", top: "22%", transform: "rotate(5deg)", zIndex: "3" }}>
-              <div style={{ position: "relative", height: "100%", borderRadius: "21px", overflow: "hidden", background: "#fff" }}>
-                <div style={{ position: "absolute", left: "50%", top: "5px", width: "41px", height: "10px", borderRadius: "8px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
-                <div style={{ height: "117px", background: "linear-gradient(150deg, #2b2a6b, #6a63d6)", padding: "27px 11px 0", boxSizing: "border-box" }}>
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "800", color: "#fff" }}>
-                    Orbita CRM
-                  </span>
-                  <div style={{ margin: "11px auto 0", width: "58px", height: "58px", borderRadius: "17px", background: "rgba(255,255,255,.22)", border: "1px solid rgba(255,255,255,.35)" }}></div>
-                </div>
-                <div style={{ padding: "11px 11px 0" }}>
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10.1px", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-                    Угоди
-                  </span>
-                  <span style={{ display: "block", marginTop: "2px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "600", color: "#8b8e85" }}>
-                    86 активних
-                  </span>
-                  <div style={{ marginTop: "8px", width: "80%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
-                  <div style={{ marginTop: "5px", width: "56%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
-                  <div style={{ marginTop: "12px", height: "27px", borderRadius: "13px", background: "#D2F53F", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", fontWeight: "800", lineHeight: "27px", textAlign: "center", color: "#121611" }}>
-                    Відкрити
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          {COVERS.orbita}
         </div>
         <div style={{ flex: "1", display: "flex", flexDirection: "column", justifyContent: "center", padding: "8px 8px", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -447,80 +232,7 @@ export default function Cases() {
           </div>
         </div>
         <div className="cz-vis" data-case="brightpath" style={{ width: "720px", flex: "none" }}>
-          <div style={{ position: "relative", height: "460px", borderRadius: "26px", overflow: "hidden", background: "linear-gradient(135deg, #7a2e3a, #e07a5f)" }}>
-            <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 15% 0%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%)" }}></div>
-            <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "44px 44px", WebkitMaskImage: "linear-gradient(180deg, #000, transparent 85%)", maskImage: "linear-gradient(180deg, #000, transparent 85%)" }}></div>
-            <div style={{ position: "absolute", borderRadius: "13px", overflow: "hidden", background: "#fff", border: "1px solid rgba(18,22,17,.08)", boxShadow: "0 30px 60px rgba(10,14,10,.28)", left: "7%", right: "22%", top: "12%", bottom: "-30px" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: "4.5px", height: "23px", padding: "0 10px", background: "#f6f4ef", borderBottom: "1px solid rgba(18,22,17,.06)" }}>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#e5c1b8" }}></span>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#e8d7a4" }}></span>
-                <span style={{ width: "7.2px", height: "7.2px", borderRadius: "50%", background: "#c6dcae" }}></span>
-                <span style={{ marginLeft: "9px", height: "15px", padding: "0 10px", borderRadius: "8px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", lineHeight: "15px", color: "#8b8e85" }}>
-                  brightpath.example
-                </span>
-              </div>
-              <div style={{ position: "relative", height: "calc(100% - 23px)", background: "linear-gradient(135deg, #7a2e3a, #e07a5f)", overflow: "hidden" }}>
-                <div style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 85% 15%, rgba(255,255,255,.24), rgba(255,255,255,0))" }}></div>
-                <div style={{ position: "absolute", right: "-36px", bottom: "-54px", width: "234px", height: "234px", borderRadius: "50%", background: "rgba(255,255,255,.08)" }}></div>
-                <div style={{ position: "relative", padding: "20px 23px" }}>
-                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-                    <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "11.7px", fontWeight: "800", color: "#fff" }}>
-                      Brightpath
-                    </span>
-                    <span style={{ display: "flex", gap: "13px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.1px", fontWeight: "600", color: "rgba(255,255,255,.75)" }}>
-                      <span>
-                        Каталог
-                      </span>
-                      <span>
-                        Про нас
-                      </span>
-                      <span>
-                        Контакти
-                      </span>
-                    </span>
-                  </div>
-                  <div style={{ marginTop: "31px", maxWidth: "58%", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30.6px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em", color: "#fff" }}>
-                    Англійська для карʼєри
-                  </div>
-                  <div style={{ marginTop: "11px", width: "46%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
-                  <div style={{ marginTop: "5px", width: "34%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.25)" }}></div>
-                  <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", marginTop: "16px", height: "29px", padding: "0 4px 0 13px", borderRadius: "14px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9.5px", fontWeight: "800", color: "#7a2e3a" }}>
-                    Дізнатися більше
-                    <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }}></span>
-                  </span>
-                </div>
-                <div style={{ position: "absolute", right: "23px", top: "58px", bottom: "20px", width: "30%", borderRadius: "14px", background: "rgba(255,255,255,.16)", border: "1px solid rgba(255,255,255,.3)", backdropFilter: "blur(6px)", padding: "11px", boxSizing: "border-box" }}>
-                  <div style={{ height: "48%", borderRadius: "9px", background: "rgba(255,255,255,.28)" }}></div>
-                  <div style={{ marginTop: "9px", width: "70%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.5)" }}></div>
-                  <div style={{ marginTop: "5px", width: "50%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
-                </div>
-              </div>
-            </div>
-            <div style={{ position: "absolute", width: "133px", height: "265px", borderRadius: "27px", padding: "5px", boxSizing: "border-box", background: "#141a14", boxShadow: "0 30px 60px rgba(10,14,10,.35)", right: "5%", top: "22%", transform: "rotate(5deg)", zIndex: "3" }}>
-              <div style={{ position: "relative", height: "100%", borderRadius: "21px", overflow: "hidden", background: "#fff" }}>
-                <div style={{ position: "absolute", left: "50%", top: "5px", width: "41px", height: "10px", borderRadius: "8px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
-                <div style={{ height: "117px", background: "linear-gradient(150deg, #7a2e3a, #e07a5f)", padding: "27px 11px 0", boxSizing: "border-box" }}>
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "800", color: "#fff" }}>
-                    Brightpath
-                  </span>
-                  <div style={{ margin: "11px auto 0", width: "58px", height: "58px", borderRadius: "17px", background: "rgba(255,255,255,.22)", border: "1px solid rgba(255,255,255,.35)" }}></div>
-                </div>
-                <div style={{ padding: "11px 11px 0" }}>
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10.1px", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-                    Пробний урок
-                  </span>
-                  <span style={{ display: "block", marginTop: "2px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "600", color: "#8b8e85" }}>
-                    Безкоштовно
-                  </span>
-                  <div style={{ marginTop: "8px", width: "80%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
-                  <div style={{ marginTop: "5px", width: "56%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
-                  <div style={{ marginTop: "12px", height: "27px", borderRadius: "13px", background: "#D2F53F", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", fontWeight: "800", lineHeight: "27px", textAlign: "center", color: "#121611" }}>
-                    Почати
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          {COVERS.brightpath}
         </div>
       </div>
     <CaseModal />

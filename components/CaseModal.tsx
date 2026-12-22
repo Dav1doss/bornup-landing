@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { createPortal } from "react-dom";
+import CaseSheet from "./CaseSheet";
 import { CASES, type CaseData } from "./cases-data";
 import { useOpenPopup } from "./Popup";
 
@@ -23,10 +24,12 @@ const ArrowUpRight = () => (
  * Case viewer, after the RediSaaS lightbox: a looping slider of the case screenshots on a blurred
  * backdrop, big round glass arrows at the screen edges, close in the top-right corner and a white CTA
  * plate with a black button at the bottom. Arrows, ←/→, wheel/trackpad and swipe switch slides.
+ * Phones get a page about the case instead (CaseSheet).
  */
 export default function CaseModal() {
   const [item, setItem] = useState<CaseData | null>(null);
   const [index, setIndex] = useState(0);
+  const [phone, setPhone] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
   const touchX = useRef<number | null>(null);
   const wheelLock = useRef(0);
@@ -69,7 +72,20 @@ export default function CaseModal() {
   }, []);
 
   useEffect(() => {
-    if (!item) return;
+    const mq = matchMedia("(max-width: 767px)");
+    const sync = () => setPhone(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const isOpen = item !== null;
+  useEffect(() => {
+    window.dispatchEvent(new CustomEvent("case-modal", { detail: isOpen })); // the phone stories wait meanwhile
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen) return;
     const opener = document.activeElement as HTMLElement | null;
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -78,7 +94,7 @@ export default function CaseModal() {
       document.body.style.overflow = prev;
       opener?.focus({ preventScroll: true });
     };
-  }, [item]);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!item) return;
@@ -114,6 +130,27 @@ export default function CaseModal() {
     if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
     touchX.current = null;
   };
+
+  const lead = () => {
+    close();
+    setTimeout(openLead, 0);
+  };
+
+  if (phone)
+    return createPortal(
+      <div ref={boxRef} className="cs" role="dialog" aria-modal="true" aria-label={`Кейс ${item.name}`} tabIndex={-1}>
+        <CaseSheet
+          item={item}
+          onClose={close}
+          onLead={lead}
+          onNext={(c) => {
+            setItem(c);
+            boxRef.current?.scrollTo(0, 0);
+          }}
+        />
+      </div>,
+      document.body,
+    );
 
   // Rendered into <body> so it sits above the fixed header (the cases section has its own stacking context).
   return createPortal(
@@ -170,10 +207,7 @@ export default function CaseModal() {
             type="button"
             className="btn-lime-pill cv__cta-btn"
             aria-label="Обговорити проєкт"
-            onClick={() => {
-              close();
-              setTimeout(openLead, 0);
-            }}
+            onClick={lead}
           >
             <span className="cv__cta-label">Обговорити проєкт</span>
             <span className="btn-dot" aria-hidden="true"><ArrowUpRight /></span>

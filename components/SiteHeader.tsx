@@ -11,6 +11,14 @@ const LINKS: [string, string][] = [
   ["/#faq", "FAQ"],
 ];
 
+/** Phones have a shorter menu of their own. */
+const PHONE_LINKS: [string, string][] = [
+  ["/#services", "Послуги"],
+  ["/#cases", "Кейси"],
+  ["/#stack", "Технології"],
+  ["/#start", "Контакти"],
+];
+
 const Arrow = ({ size = 13 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M7 17L17 7" />
@@ -98,11 +106,13 @@ export default function SiteHeader() {
       </div>
       <div id="mobile-menu" className="site-header__menu" hidden={!open} onScroll={(e) => setMenuScrolled(e.currentTarget.scrollTop > 4)} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
         <nav className="site-header__menu-card" aria-label="Мобільне меню">
-          {LINKS.map(([href, label], i) => (
-            <a key={href} href={href} onClick={() => setOpen(false)} className={active === href ? "is-active" : undefined} style={{ "--i": i } as React.CSSProperties}>
-              {label}
-            </a>
-          ))}
+          {[LINKS, PHONE_LINKS].map((links, k) =>
+            links.map(([href, label], i) => (
+              <a key={`${k}${href}`} href={href} onClick={() => setOpen(false)} className={`${k ? "only-phone" : "not-phone"}${active === href ? " is-active" : ""}`} style={{ "--i": i } as React.CSSProperties}>
+                {label}
+              </a>
+            )),
+          )}
         </nav>
         <div className="site-header__menu-info">
           <p className="site-header__menu-label">Пишіть нам:</p>
@@ -122,7 +132,7 @@ export default function SiteHeader() {
             </a>
           </div>
           <div className="site-header__menu-soc">
-            <a href="#" aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.3L2.9 11.5c-1.1.4-1.1 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5z" /></svg></a>
+            <a href="#" aria-label="Telegram" className="not-phone"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.3L2.9 11.5c-1.1.4-1.1 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5z" /></svg></a>
             <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg></a>
             <a href="#" aria-label="Dribbble"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9.2" /><path d="M8.4 3.6c3.4 4.4 5.7 9.8 6.8 16.6" /><path d="M2.9 10.4c5.9.4 11.4-1 15.6-4.4" /><path d="M5.4 18.6c2.8-4.1 7.3-5.9 15.4-4.4" /></svg></a>
             <a href="#" aria-label="Behance"><span>Bē</span></a>

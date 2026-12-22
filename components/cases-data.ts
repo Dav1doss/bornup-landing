@@ -4,13 +4,15 @@
  */
 export type CaseShot = { src: string; alt: string; w: number; h: number };
 export type CaseData = {
-  slug: string; grad: string; type: string; name: string; about: string; req: string; chips: string[];
+  slug: string; grad: string; initials: string; ava: string; type: string; name: string; about: string; req: string; chips: string[];
   big: string; bigLabel: string; label: string; before: string; after: string; shots: CaseShot[];
 };
 
 export const CASES: CaseData[] = [
   {
     "slug": "aroma",
+    "initials": "A",
+    "ava": "linear-gradient(140deg, #3d2b22, #a8714a)",
     "grad": "linear-gradient(135deg, #3d2b22, #9a6a46)",
     "type": "Інтернет-магазин",
     "name": "Aroma",
@@ -56,6 +58,8 @@ export const CASES: CaseData[] = [
   },
   {
     "slug": "lumen",
+    "initials": "LC",
+    "ava": "linear-gradient(140deg, #1f4b5a, #5fa3a3)",
     "grad": "linear-gradient(135deg, #1f4b5a, #5fa3a8)",
     "type": "Корпоративний сайт",
     "name": "Lumen Clinic",
@@ -101,6 +105,8 @@ export const CASES: CaseData[] = [
   },
   {
     "slug": "orbita",
+    "initials": "O",
+    "ava": "linear-gradient(140deg, #2b2a6a, #6b5fd0)",
     "grad": "linear-gradient(135deg, #2b2a6b, #6a63d6)",
     "type": "SaaS",
     "name": "Orbita CRM",
@@ -146,6 +152,8 @@ export const CASES: CaseData[] = [
   },
   {
     "slug": "brightpath",
+    "initials": "B",
+    "ava": "linear-gradient(140deg, #7a2e2a, #e0785a)",
     "grad": "linear-gradient(135deg, #7a2e3a, #e07a5f)",
     "type": "Лендінг",
     "name": "Brightpath",

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import LegalToc from "./LegalToc";
 import ServiceShell from "./ServiceShell";
 
 export type LegalSection = { id: string; title: string; body: ReactNode };
@@ -14,6 +15,7 @@ export default function LegalPage({ title, lead, updated, sections, toc = true }
           <p className="legal__date">Оновлено {updated}</p>
         </header>
         <div className={`legal__grid${toc ? "" : " legal__grid--single"}`}>
+          {toc && <LegalToc items={sections.map(({ id, title }) => ({ id, title }))} />}
           {toc && (
             <nav className="legal__toc" aria-label="Зміст">
               <p>Зміст</p>

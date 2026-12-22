@@ -241,7 +241,8 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
       >
         {SERVICES.map((s) => (
           <button type="button" key={s} data-chip={s} onClick={() => toggle(s)} role="radio" aria-checked={services.includes(s)} className={`lf-chip${services.includes(s) ? " is-on" : ""}`}>
-            {s}
+            {/* phones have room for the short name only */}
+            {s === SERVICES[5] ? <><span className="not-phone">{s}</span><span className="only-phone">Брендинг</span></> : s}
           </button>
         ))}
       </div>

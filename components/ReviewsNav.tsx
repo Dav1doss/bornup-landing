@@ -32,7 +32,9 @@ export default function ReviewsNav() {
       return originals[0].offsetWidth + gap;
     };
     const setWidth = () => step() * originals.length;
-    const home = () => originals[0].offsetLeft - grid.offsetLeft - pad();
+    // phones centre the current card, wider screens align it to the left
+    const inset = () => (getComputedStyle(originals[0]).scrollSnapAlign.includes("center") ? (grid.clientWidth - originals[0].offsetWidth) / 2 : pad());
+    const home = () => originals[0].offsetLeft - grid.offsetLeft - inset();
 
     const jump = (left: number) => {
       const snap = grid.style.scrollSnapType;
@@ -54,7 +56,11 @@ export default function ReviewsNav() {
       if (x < start - step() / 2) jump(x + w);
       else if (x >= start + w - step() / 2) jump(x - w);
     };
+    const dots = Array.from(document.querySelectorAll<HTMLElement>(".rev-dots > span"));
     const onScroll = () => {
+      const n = originals.length;
+      const cur = (((Math.round((grid.scrollLeft - home()) / step()) % n) + n) % n);
+      dots.forEach((d, i) => d.classList.toggle("is-on", i === cur));
       clearTimeout(t);
       t = window.setTimeout(settle, 140);
     };

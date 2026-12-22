@@ -1,4 +1,5 @@
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
+import MobileStages from "../process/MobileStages";
 import ProcessStages, { ProcessScroll } from "../process/ProcessStages";
 
 export default function Process() {
@@ -16,7 +17,7 @@ export default function Process() {
           <p style={{ margin: "22px 0 0", maxWidth: "560px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "18px", lineHeight: "30px", fontWeight: "500", color: "#33362f" }}>
             Клікабельний прототип&nbsp;— уже на&nbsp;другому етапі: ви&nbsp;бачите продукт ще&nbsp;до&nbsp;початку&nbsp;розробки.
           </p>
-          <div style={{ display: "flex", alignItems: "center", gap: "18px", marginTop: "36px" }}>
+          <div className="proc-cta" style={{ display: "flex", alignItems: "center", gap: "18px", marginTop: "36px" }}>
             <a className="btn-xl" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#141a14", color: "#ffffff" }}>
               <span>
                 Обговорити проєкт
@@ -31,6 +32,7 @@ export default function Process() {
           </div>
         </div>
         <ProcessStages />
+        <MobileStages />
       </div>
       </ProcessScroll>
     </section>

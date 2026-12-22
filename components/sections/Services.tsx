@@ -57,6 +57,11 @@ export default function Services() {
                 A/B-тести офера
               </span>
             </div>
+            <div className="svc-mq" aria-hidden="true">
+              {[["Структура й\u00a0тексти під\u00a0заявки", "Дизайн і\u00a0адаптивна верстка"], ["Форми, CRM та\u00a0аналітика", "A/B-тести офера"]].map((row, i) => (
+                <div key={i}>{[...row, ...row, ...row, ...row].map((t, k) => <span key={k}>{t}</span>)}</div>
+              ))}
+            </div>
           </div>
           <div className="svc-ill" style={{ position: "relative", flex: "1", minHeight: "200px", margin: "22px 16px 16px", borderRadius: "20px", background: "radial-gradient(120% 90% at 50% 120%, rgba(210,245,63,.10), rgba(210,245,63,0) 60%), linear-gradient(180deg, #1c231a 0%, #10150f 100%)", overflow: "hidden", border: "1px solid rgba(255,255,255,.08)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.07), inset 0 -30px 60px rgba(0,0,0,.25)" }}>
             <div style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px)", backgroundSize: "40px 40px", backgroundPosition: "19px 19px", WebkitMaskImage: "radial-gradient(75% 85% at 45% 55%, #000 25%, transparent 85%)", maskImage: "radial-gradient(75% 85% at 45% 55%, #000 25%, transparent 85%)" }}></div>

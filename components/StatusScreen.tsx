@@ -59,12 +59,20 @@ export default function StatusScreen({
   );
 }
 
+const Home = () => (
+  <svg className="only-phone" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M3.5 11L12 4l8.5 7" />
+    <path d="M5.5 9.5V19a1 1 0 0 0 1 1H10v-5.5h4V20h3.5a1 1 0 0 0 1-1V9.5" />
+  </svg>
+);
+
 export function PillLink({ href, children, tone = "lime" }: { href: string; children: ReactNode; tone?: "lime" | "ghost" }) {
   return (
     <a href={href} className={tone === "lime" ? "btn-lime-pill st__btn" : "st__ghost"}>
       <span>{children}</span>
       {tone === "lime" && (
         <span className="btn-dot" aria-hidden="true">
+          {href === "/" && <Home />}
           <Arrow />
         </span>
       )}
