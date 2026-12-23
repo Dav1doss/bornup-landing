@@ -348,3 +348,16 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   .lang-row a, .lang-row a:not([aria-current]):hover { flex: 1; width: auto; height: 40px; }
   .site-header__menu:has(.lang-row) { gap: 16px; }
 }
+
+/* The mouse stays on a button: a gradient runs over the round plate of the arrow, towards where the arrow points
+   (components/ArrowFlow.tsx puts the classes on). The arrow stays above it in its own colour. */
+.dot-flow { position: relative; }
+.dot-flow > svg { position: relative; z-index: 1; }
+.dot-flow::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity .3s;
+  background: linear-gradient(45deg, transparent 32%, #8FC400 42%, #F7FFD6 51%, #A9DB12 59%, transparent 68%) 100% 0 / 300% 300%;
+  animation: dotFlow 1.8s cubic-bezier(.45,0,.55,1) infinite;
+}
+.dot-flow.is-dark::before { background-image: linear-gradient(45deg, transparent 32%, #3d5200 41%, #86ad10 50%, #3d5200 59%, transparent 68%); }
+.dot-flow.is-on::before { opacity: 1; }
+@keyframes dotFlow { from { background-position: 100% 0; } to { background-position: 0 100%; } }
