@@ -24,7 +24,7 @@ const TAIL = 12;
 /** Seconds for one lap. The front takes about two thirds of it. */
 const LAP = 5.2;
 /** Brightness of the star by the share of the lap: all of it falls while the spark is behind the cubes. */
-const FLARE = [[0, 0], [0.7, 0], [0.76, 1], [0.795, 0.3], [0.83, 1], [0.86, 0.45], [0.89, 0.9], [0.985, 0], [1, 0]];
+const FLARE = [[0, 0], [0.7, 0], [0.76, 0.6], [0.795, 0.2], [0.83, 0.6], [0.86, 0.28], [0.89, 0.52], [0.985, 0], [1, 0]];
 
 const VERT = `#version 300 es
 in vec2 a; out vec2 v;
@@ -130,7 +130,7 @@ function start(canvas: HTMLCanvasElement, img: HTMLImageElement) {
   const uFlare = gl.getUniformLocation(prog, "flare");
 
   const light = new Float32Array(TAIL * 3);
-  let time = LAP * 0.7; // the show opens with the star
+  let time = LAP * 0.95; // the show opens with the spark coming out from behind the green cube, at the top
   let last = 0;
   let raf = 0;
   let seen = true;
