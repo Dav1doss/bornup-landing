@@ -23,14 +23,14 @@ export default function Hero({ t }: { t: T }) {
             <span className="hero__line">{t("Від ідеї")}</span>
             <span className="hero__line">{t("до\u00a0продукту,")}</span>
             <span className="hero__plate-wrap">
-              <span className="hero__plate">{t("готового для зростання")}</span>
+              <span className="hero__plate">{t("готового до зростання")}</span>
               <span className="hero__spark">
                 <Star size={30} fill="#121611" />
               </span>
             </span>
           </h1>
           <p className="hero__lead">
-            {t.rich("Поєднуємо <0>продуктове мислення</0>, <1>UI/UX дизайн і\u00a0розробку</1>,<2/> щоб ваша ідея стала <3>продуктом, готовим до\u00a0запуску</3>.", [<b />, <b />, <br className="hero__br" />, <b />])}
+            {t.rich("Поєднуємо <0>продуктове мислення</0>, <1>UI/UX-дизайн і\u00a0розробку</1>,<2/> щоб ваша ідея стала <3>продуктом, готовим до\u00a0запуску</3>.", [<b />, <b />, <br className="hero__br" />, <b />])}
           </p>
           <a href="#contact" className="hero__btn">
             <span>{t("Обговорити проєкт")}</span>

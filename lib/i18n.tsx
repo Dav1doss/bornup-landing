@@ -43,8 +43,8 @@ const SHORT: Partial<Record<Lang, RegExp>> = {
 /** Keeps short words with the next one and dashes with the previous one. */
 function typo(s: string, lang: Lang) {
   const short = SHORT[lang];
-  if (!short) return s.replace(/ —/g, "\u00a0—").replace(/(\d) (?=[a-zäöüß%])/gi, "$1\u00a0");
-  return s.replace(short, "$1$2\u00a0").replace(short, "$1$2\u00a0").replace(/ —/g, "\u00a0—").replace(/(\d) (?=[а-яёa-ząćęłńóśźż])/gi, "$1\u00a0");
+  if (!short) return s.replace(/ ([—–])/g, "\u00a0$1").replace(/(\d) (?=[a-zäöüß%])/gi, "$1\u00a0");
+  return s.replace(short, "$1$2\u00a0").replace(short, "$1$2\u00a0").replace(/ ([—–])/g, "\u00a0$1").replace(/(\d) (?=[а-яёa-ząćęłńóśźż])/gi, "$1\u00a0");
 }
 
 function render(s: string, slots: ReactNode[]): ReactNode {

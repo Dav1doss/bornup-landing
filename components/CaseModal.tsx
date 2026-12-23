@@ -161,7 +161,7 @@ export default function CaseModal() {
       className="cv"
       role="dialog"
       aria-modal="true"
-      aria-label={t("Кейс {name}: скріншоти", { name: item.name })}
+      aria-label={t("Кейс {name}: скриншоти", { name: item.name })}
       tabIndex={-1}
       onClick={(e) => e.target === e.currentTarget && close()}
       onWheel={onWheel}
@@ -172,10 +172,10 @@ export default function CaseModal() {
         </button>
       </div>
 
-      <button type="button" className="cv__nav cv__nav--prev" aria-label={t("Попередній скріншот")} onClick={() => go(-1)}>
+      <button type="button" className="cv__nav cv__nav--prev" aria-label={t("Попередній скриншот")} onClick={() => go(-1)}>
         <ArrowL />
       </button>
-      <button type="button" className="cv__nav cv__nav--next" aria-label={t("Наступний скріншот")} onClick={() => go(1)}>
+      <button type="button" className="cv__nav cv__nav--next" aria-label={t("Наступний скриншот")} onClick={() => go(1)}>
         <ArrowR />
       </button>
 

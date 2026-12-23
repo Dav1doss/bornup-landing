@@ -12,7 +12,7 @@ export const QUICK_LINKS: [string, string][] = [
   ["/#services", "Послуги"],
   ["/#cases", "Кейси"],
   ["/#process", "Етапи роботи"],
-  ["/#faq", "Питання й відповіді"],
+  ["/#faq", "Запитання й відповіді"],
 ];
 
 /** Dark plate with a big code made of type and 3D objects. Used by 404 and 500. */

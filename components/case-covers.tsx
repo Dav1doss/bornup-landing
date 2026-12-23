@@ -71,7 +71,7 @@ export const covers = (t: T): Record<string, ReactNode> => ({
             <div style={{ marginTop: "8px", width: "80%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
             <div style={{ marginTop: "5px", width: "56%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
             <div style={{ marginTop: "12px", height: "27px", borderRadius: "13px", background: "#D2F53F", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", fontWeight: "800", lineHeight: "27px", textAlign: "center", color: "#121611" }}>
-              {t("В кошик")}
+              {t("У кошик")}
             </div>
           </div>
         </div>

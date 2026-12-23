@@ -22,7 +22,7 @@ export default function Reviews({ t }: { t: T }) {
         <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
           <div>
             <blockquote style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
-              {t("«Ми\u00a0готувалися чекати місяць. Перший клікабельний макет побачили наступного дня, а\u00a0сайт запустили за\u00a0три тижні.»")}
+              {t("«Ми\u00a0готувалися чекати місяць. Перший клікабельний макет побачили наступного дня, а\u00a0сайт запустили за\u00a0три тижні».")}
             </blockquote>
           </div>
           <figcaption style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "24px" }}>
@@ -42,7 +42,7 @@ export default function Reviews({ t }: { t: T }) {
         <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
           <div>
             <blockquote style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
-              {t("«Команда не\u00a0просто намалювала екрани, а\u00a0розібралася в\u00a0процесах клініки. Онлайн-записів стало втричі більше.»")}
+              {t("«Команда не\u00a0просто намалювала екрани, а\u00a0розібралася в\u00a0процесах клініки. Онлайн-записів стало втричі більше».")}
             </blockquote>
           </div>
           <figcaption style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "24px" }}>
@@ -62,7 +62,7 @@ export default function Reviews({ t }: { t: T }) {
         <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
           <div>
             <blockquote style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
-              {t("«Дизайн і\u00a0код в\u00a0одних руках\u00a0— це\u00a0мінус тиждень на\u00a0кожній ітерації. Онбординг тепер проходять без\u00a0підтримки.»")}
+              {t("«Дизайн і\u00a0код в\u00a0одних руках\u00a0— це\u00a0мінус тиждень на\u00a0кожній ітерації. Онбординг тепер проходять без\u00a0підтримки».")}
             </blockquote>
           </div>
           <figcaption style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "24px" }}>
@@ -82,7 +82,7 @@ export default function Reviews({ t }: { t: T }) {
         <figure className="rev-card" style={{ margin: "0", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: "0", padding: "28px 30px", borderRadius: "24px", background: "linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.14)", boxShadow: "inset 0 1px 0 rgba(255,255,255,.14)", boxSizing: "border-box" }}>
           <div>
             <blockquote style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "600", letterSpacing: "-0.01em", color: "#ffffff" }}>
-              {t("«Ціна заявки впала майже вдвічі. Нові офери тепер тестуємо за\u00a0кілька днів, а\u00a0не\u00a0тижнів.»")}
+              {t("«Ціна заявки впала майже вдвічі. Нові офери тепер тестуємо за\u00a0кілька днів, а\u00a0не\u00a0тижнів».")}
             </blockquote>
           </div>
           <figcaption style={{ display: "flex", alignItems: "center", gap: "14px", marginTop: "24px" }}>
