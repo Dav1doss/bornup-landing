@@ -62,7 +62,7 @@ export default function About({ t }: { t: T }) {
                 {t.rich("Ми\u00a0<0>занурюємося у\u00a0ваш бізнес</0>, проєктуємо інтерфейси, <1/>пишемо <2/>код і\u00a0<3>залишаємося поруч після релізу</3>, щоб продукт ріс разом із\u00a0вами.", [<b style={{ color: "#121611" }} />, <br />, <br className="only-phone" />, <b style={{ color: "#121611" }} />])}
               </p>
             </div>
-            <img className="about__logo" src="/img/logo.svg" alt="BornUp" style={{ display: "block", width: "250px", height: "90px", opacity: "1" }} />
+            <img loading="lazy" className="about__logo" src="/img/logo.svg" alt="BornUp" style={{ display: "block", width: "250px", height: "90px", opacity: "1" }} />
           </div>
           <div className="about__dirs" style={{ position: "relative", marginTop: "68px" }}>
             <div className="about__all" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>{ALL}</div>

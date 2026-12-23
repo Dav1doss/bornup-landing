@@ -35,13 +35,13 @@ export default function StatusScreen({
     <section className="st">
       <div className="st__grid" aria-hidden="true" />
       <div className="st__glow" aria-hidden="true" />
-      <img className="st__deco st__deco--star hero-float" src="/img/star.webp" alt="" aria-hidden="true" />
-      <img className="st__deco st__deco--cube hero-float is-late" src="/img/glass-cube.webp" alt="" aria-hidden="true" />
+      <img className="st__deco st__deco--star hero-float" src="/img/star-s.webp" alt="" aria-hidden="true" />
+      <img className="st__deco st__deco--cube hero-float is-late" src="/img/glass-cube-s.webp" alt="" aria-hidden="true" />
 
       <div className="st__body">
         <p className="st__code" aria-label={t("Помилка {code}", { code })}>
           <span aria-hidden="true">{code[0]}</span>
-          <img src={code === "404" ? "/img/sphere.webp" : "/img/ivory-cube.webp"} alt="" aria-hidden="true" className="st__zero" />
+          <img src={code === "404" ? "/img/sphere-s.webp" : "/img/ivory-cube-s.webp"} alt="" aria-hidden="true" className="st__zero" />
           <span aria-hidden="true">{code[2]}</span>
         </p>
         <h1 className="st__title">{title}</h1>

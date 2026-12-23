@@ -8,7 +8,7 @@ The design lives on a Claude Design canvas: artboards `Design-Landing.dc.html` (
 
 ## Design rules (agreed with the client)
 
-- Font: Montserrat only (via `@fontsource/montserrat`). H2 is 68px/800 with letter-spacing -0.035em.
+- Font: Montserrat only (variable files in `public/fonts`). H2 is 68px/800 with letter-spacing -0.035em.
 - Colours: ink #121611, dark #141a14, lime #D2F53F, deep lime #8DBF00, sage #E6E8DF, sand #f3efe9 / #efebe3, muted text #55584f / #33362f.
 - The vertical gap between sections is 120px.
 - No eyebrow labels above headings. No lime highlight plates on headings.
@@ -84,4 +84,6 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 ## Next steps
 
 Fill the legal details in `lib/legal.ts` and the [__] gaps in `/oferta`, real social links, final FAQ copy, set `NEXT_PUBLIC_SITE_URL` once the domain is bought.
-- Hero picture: `components/HeroCluster.tsx` animates the cubes in WebGL on top of the plain `<img>` (on trial; to remove it, revert its commit or put the `<img>` back).
+- Hero picture: a still picture (`public/img/cluster-*.avif|webp`); `components/HeroRing.tsx` adds only light in WebGL: the star flares, a spark flies out of it and runs along the ring. The client did not want the cubes themselves to move.
+- Button arrows: the dot turns on hover (CSS); `components/ArrowFlow.tsx` then runs a gradient along any ↗ icon while the mouse stays on the button.
+- Speed: fonts are variable files in `public/fonts` (`app/fonts.css`, preloaded in `RootShell`); decorative pictures are the small `-s.webp` copies with `loading="lazy"`; browsers cache `public/img` and `public/cases` for a month, so give a changed picture a new name.

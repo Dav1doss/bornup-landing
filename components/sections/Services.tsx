@@ -106,7 +106,7 @@ export default function Services({ t }: { t: T }) {
                     </span>
                   </div>
                 </div>
-                <img alt="" aria-hidden="true" src="/img/star.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "12%", top: "34%", width: "78px", transform: "rotate(14deg)", filter: "drop-shadow(0 14px 18px rgba(120,160,10,.35))", "--d": "1.2s" }} className="ax-3d" />
+                <img loading="lazy" decoding="async" alt="" aria-hidden="true" src="/img/star-s.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "12%", top: "34%", width: "78px", transform: "rotate(14deg)", filter: "drop-shadow(0 14px 18px rgba(120,160,10,.35))", "--d": "1.2s" }} className="ax-3d" />
               </div>
             </div>
             <div style={{ position: "absolute", borderRadius: "26px", padding: "6px", background: "#141a14", boxShadow: "0 26px 50px rgba(0,0,0,.35)", right: "26px", bottom: "-20px", width: "140px", height: "250px", "--d": ".3s", "--tx": "70px", "--rot": "12deg" }} className="ax-phone">
@@ -347,7 +347,7 @@ export default function Services({ t }: { t: T }) {
                 </div>
               </div>
             </div>
-            <img alt="" aria-hidden="true" src="/img/glass-cube.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "8px", top: "-4px", width: "74px", transform: "rotate(10deg)", filter: "drop-shadow(0 12px 16px rgba(60,70,20,.25))", zIndex: "5", "--d": "1.4s" }} className="ax-3d" />
+            <img loading="lazy" decoding="async" alt="" aria-hidden="true" src="/img/glass-cube-s.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "8px", top: "-4px", width: "74px", transform: "rotate(10deg)", filter: "drop-shadow(0 12px 16px rgba(60,70,20,.25))", zIndex: "5", "--d": "1.4s" }} className="ax-3d" />
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
@@ -417,7 +417,7 @@ export default function Services({ t }: { t: T }) {
                 </div>
               </div>
             </div>
-            <img alt="" aria-hidden="true" src="/img/sphere.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "8%", bottom: "6px", width: "64px", filter: "drop-shadow(0 12px 16px rgba(60,70,20,.25))", zIndex: "4", "--d": "1.15s" }} className="ax-3d" />
+            <img loading="lazy" decoding="async" alt="" aria-hidden="true" src="/img/sphere-s.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "8%", bottom: "6px", width: "64px", filter: "drop-shadow(0 12px 16px rgba(60,70,20,.25))", zIndex: "4", "--d": "1.15s" }} className="ax-3d" />
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
@@ -558,8 +558,8 @@ export default function Services({ t }: { t: T }) {
                 </div>
               </div>
             </div>
-            <img alt="" aria-hidden="true" src="/img/ivory-cube.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "14px", top: "12px", width: "70px", transform: "rotate(-8deg)", filter: "drop-shadow(0 14px 18px rgba(60,70,20,.22))", "--d": "1.25s" }} className="ax-3d" />
-            <img alt="" aria-hidden="true" src="/img/star.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "30px", bottom: "6px", width: "44px", transform: "rotate(16deg)", filter: "drop-shadow(0 8px 12px rgba(120,160,10,.35))", "--d": "1.4s" }} className="ax-3d" />
+            <img loading="lazy" decoding="async" alt="" aria-hidden="true" src="/img/ivory-cube-s.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "14px", top: "12px", width: "70px", transform: "rotate(-8deg)", filter: "drop-shadow(0 14px 18px rgba(60,70,20,.22))", "--d": "1.25s" }} className="ax-3d" />
+            <img loading="lazy" decoding="async" alt="" aria-hidden="true" src="/img/star-s.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "30px", bottom: "6px", width: "44px", transform: "rotate(16deg)", filter: "drop-shadow(0 8px 12px rgba(120,160,10,.35))", "--d": "1.4s" }} className="ax-3d" />
           </div>
         </div>
         <div className="svc-cta" style={{ gridColumn: "span 12", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "32px", padding: "36px 40px", borderRadius: "28px", background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.12)" }}>

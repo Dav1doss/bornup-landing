@@ -1140,8 +1140,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* No single word left alone on the last line where the browser can avoid it */
 :where(p, h1, h2, h3, h4, li, dd) { text-wrap: pretty; }
 
-/* Living cubes in the hero (components/HeroCluster.tsx): the canvas is 5% wider than the picture on every side */
+/* Light running along the ring (components/HeroRing.tsx) */
 .hero__cubes { position: absolute; inset: 0; pointer-events: none; }
-.hero__cubes canvas { position: absolute; left: -5%; top: -5%; width: 110%; height: 110%; opacity: 0; }
-.hero__cubes.is-live canvas { opacity: 1; }
-.hero__cubes.is-live .hero__cluster { opacity: 0; }
+.hero__cubes canvas { position: absolute; inset: 0; width: 100%; height: 100%; }

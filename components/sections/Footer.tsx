@@ -8,7 +8,7 @@ export default function Footer({ t }: { t: T }) {
       <div className="foot-grid" style={{ position: "relative", display: "grid", gridTemplateColumns: "1.4fr 0.9fr 0.9fr 1.1fr", gap: "48px", paddingBottom: "64px", borderBottom: "1px solid rgba(255,255,255,.12)" }}>
         <div>
           <a href={t.href("/")} className="foot-logo" aria-label={t("BornUp — на головну")} style={{ display: "block", width: "200px", maxWidth: "100%" }}>
-            <img src="/img/logo-light.svg" alt="BornUp" style={{ display: "block", width: "100%", height: "auto" }} />
+            <img loading="lazy" src="/img/logo-light.svg" alt="BornUp" style={{ display: "block", width: "100%", height: "auto" }} />
           </a>
           <p style={{ margin: "24px 0 0", maxWidth: "320px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#b9bdb3" }}>
             {t.rich("Цифрова продуктова студія: <0/>від ідеї до\u00a0продукту, готового до\u00a0зростання.", [<br className="only-phone" />])}
