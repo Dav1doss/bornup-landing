@@ -6,6 +6,8 @@ const COPY = {
   uk: ["Щось пішло не так", "Спробуйте оновити сторінку або напишіть нам на hello@bornup.com.", "Спробувати ще раз"],
   ru: ["Что-то пошло не так", "Попробуйте обновить страницу или напишите нам на hello@bornup.com.", "Попробовать ещё раз"],
   en: ["Something went wrong", "Try refreshing the page or email us at hello@bornup.com.", "Try again"],
+  pl: ["Coś poszło nie tak", "Odśwież stronę albo napisz do nas na hello@bornup.com.", "Spróbuj ponownie"],
+  de: ["Etwas ist schiefgelaufen", "Laden Sie die Seite neu oder schreiben Sie uns an hello@bornup.com.", "Erneut versuchen"],
 };
 
 /** Last-resort screen when the root layout itself fails. Keeps its own minimal styles. */

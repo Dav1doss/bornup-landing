@@ -1133,3 +1133,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
   #start .start-form { padding: 36px 26px !important; }
   .foot-grid { grid-template-columns: 1.3fr .7fr .7fr 280px !important; gap: 28px !important; }
 }
+
+/* «Про нас»: 385px is the design height; longer translations make the plate grow instead of cutting the chips */
+@media (min-width: 1200px) { .about__plate { height: auto !important; min-height: 385px; } }

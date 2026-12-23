@@ -29,6 +29,9 @@ const COUNTRIES: Country[] = [
   { code: "NL", name: "Нідерланди", dial: "+31", mask: "9 99999999" },
 ];
 
+/** The Polish and German versions start with the local phone code. */
+const HOME_COUNTRY: Partial<Record<string, string>> = { pl: "PL", de: "DE" };
+
 const maskDigits = (c: Country) => c.mask.replace(/[^9]/g, "").length;
 
 /** Puts the typed digits into the country mask, e.g. 501234567 → (50) 123-45-67. */
@@ -107,7 +110,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [sendError, setSendError] = useState("");
-  const [country, setCountry] = useState<Country>(COUNTRIES[0]);
+  const [country, setCountry] = useState<Country>(() => COUNTRIES.find((c) => c.code === HOME_COUNTRY[t.lang]) ?? COUNTRIES[0]);
   const [phone, setPhone] = useState("");
   const [name, setName] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);

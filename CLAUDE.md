@@ -1,6 +1,6 @@
 # BornUp landing — notes for Claude Code
 
-Next.js (App Router, TypeScript) landing for BornUp, a Ukrainian studio that builds websites and digital products end to end. The site has three languages: Ukrainian (`/`, the source), Russian (`/ru`) and English (`/en`).
+Next.js (App Router, TypeScript) landing for BornUp, a Ukrainian studio that builds websites and digital products end to end. The site has five languages: Ukrainian (`/`, the source), Russian (`/ru`), English (`/en`), Polish (`/pl`) and German (`/de`).
 
 ## Source of truth
 
@@ -30,13 +30,13 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 
 ## Languages
 
-- Routes: `app/(uk)`, `app/ru`, `app/en` are three root layouts with thin files; the pages themselves are in `components/pages/`. Unknown addresses go through `[...rest]` to the 404 in that language.
-- Ukrainian text stays in the components and is the key: `t("…")`, or `t.rich("Ми <0>поруч</0>", [<b />])` with numbered inline elements. One whole sentence is one key. Translations: `i18n/{ru,en}.json` (also sent to the browser) and `i18n/{ru,en}.pages.json` (legal pages, SEO text, metadata; server only). Keys use plain spaces and hyphens; non-breaking spaces are added by `lib/i18n.tsx`.
+- Routes: `app/(uk)`, `app/ru`, `app/en`, `app/pl`, `app/de` are root layouts with thin files; the pages themselves are in `components/pages/`. Unknown addresses go through `[...rest]` to the 404 in that language.
+- Ukrainian text stays in the components and is the key: `t("…")`, or `t.rich("Ми <0>поруч</0>", [<b />])` with numbered inline elements. One whole sentence is one key. Translations: `i18n/{ru,en,pl,de}.json` (also sent to the browser) and `i18n/{ru,en,pl,de}.pages.json` (legal pages, SEO text, metadata; server only). Keys use plain spaces and hyphens; non-breaking spaces are added by `lib/i18n.tsx`.
 - Changing Ukrainian copy means changing the key in all dictionaries. A missing translation prints `[i18n]` during `next build` and falls back to Ukrainian.
 - Client components use `useT()`; server components get `t` as a prop. Internal links go through `t.href("/…")`.
 - Leads always arrive in Ukrainian (services, source) with a line «Мова сайту».
-- `components/LangSwitch.tsx`: a list in the desktop header, three buttons in the top bar of the open menu on phones and tablets.
-- hreflang, canonical and metadata: `lib/meta.ts`; share pictures per language: `app/{ru,en}/opengraph-image.png`.
+- `components/LangSwitch.tsx`: a list in the desktop header, a row of buttons in the top bar of the open menu on tablets and the first line of the menu on phones.
+- hreflang, canonical and metadata: `lib/meta.ts`; share pictures per language: `app/{ru,en,pl,de}/opengraph-image.png`. Polish addresses the reader as «Ty», German as «Sie»; both start the phone field with their own country code.
 - The translated legal pages say that the Ukrainian version is binding.
 
 ## Service pages

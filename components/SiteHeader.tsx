@@ -1,7 +1,7 @@
 "use client";
 
 import { useT } from "@/components/LangProvider";
-import LangSwitch from "@/components/LangSwitch";
+import LangSwitch, { LangLinks } from "@/components/LangSwitch";
 import { useEffect, useState } from "react";
 
 const LINKS: [string, string][] = [
@@ -111,6 +111,7 @@ export default function SiteHeader() {
         </button>
       </div>
       <div id="mobile-menu" className="site-header__menu" hidden={!open} onScroll={(e) => setMenuScrolled(e.currentTarget.scrollTop > 4)} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
+        <LangLinks className="lang-row" />
         <nav className="site-header__menu-card" aria-label={t("Мобільне меню")}>
           {[LINKS, PHONE_LINKS].map((links, k) =>
             links.map(([href, label], i) => (

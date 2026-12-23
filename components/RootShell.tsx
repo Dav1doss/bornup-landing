@@ -4,7 +4,7 @@ import LangProvider from "./LangProvider";
 import { PopupProvider } from "./Popup";
 import "@/app/styles";
 
-/** <html> shared by the three root layouts: app/(uk), app/ru and app/en. */
+/** <html> shared by the root layouts: app/(uk), app/ru, app/en, app/pl and app/de. */
 export default function RootShell({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   return (
     <html lang={lang}>

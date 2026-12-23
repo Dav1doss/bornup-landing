@@ -6,7 +6,7 @@ export const runtime = "nodejs";
 type Lead = { name?: string; phone?: string; email?: string; services?: string[]; source?: string; lang?: string; trap?: string };
 
 /** The lead itself always arrives in Ukrainian; this line tells which version of the site the client read. */
-const SITE_LANG: Record<string, string> = { uk: "українська", ru: "російська", en: "англійська" };
+const SITE_LANG: Record<string, string> = { uk: "українська", ru: "російська", en: "англійська", pl: "польська", de: "німецька" };
 
 const clean = (v: unknown, max = 300) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, max);
 

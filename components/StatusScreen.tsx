@@ -75,7 +75,7 @@ export function PillLink({ href, children, tone = "lime" }: { href: string; chil
       <span>{children}</span>
       {tone === "lime" && (
         <span className="btn-dot" aria-hidden="true">
-          {/^\/(ru|en)?$/.test(href) && <Home />}
+          {/^\/(ru|en|pl|de)?$/.test(href) && <Home />}
           <Arrow />
         </span>
       )}

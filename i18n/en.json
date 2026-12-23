@@ -1,6 +1,4 @@
 {
-  "Мова сайту: {name}": "Site language: {name}",
-  "Мова сайту": "Site language",
   "Кейс {name}": "{name} case study",
   "Кейс {name}: скріншоти": "{name} case study: screenshots",
   "Закрити": "Close",
@@ -35,6 +33,8 @@
   "**Коротка зустріч на старті** й відгуки на ключових етапах. **Решту беремо на себе**.": "**A short meeting at the start** and your feedback at key stages. **We take care of the rest**.",
   "Як почати?": "How do we get started?",
   "Залиште заявку або напишіть нам. Проведемо **безкоштовну консультацію**, а **прототип покажемо вже наступного дня**.": "Send a request or message us. We'll hold a **free consultation** and **show you a prototype the very next day**.",
+  "Мова сайту: {name}": "Site language: {name}",
+  "Мова сайту": "Site language",
   "Лендінг або сайт": "Landing page or website",
   "Редизайн": "Redesign",
   "Новий продукт": "New product",

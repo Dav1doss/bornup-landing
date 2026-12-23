@@ -337,5 +337,11 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   .lang__list a[aria-current] { background: #D2F53F; }
   .lang__list a span { display: none; }
 }
-@media (max-width: 767px) { .lang { right: 72px; } }
-@media (max-width: 350px) { .lang { right: 64px; } .lang__list a, .lang__list a:not([aria-current]):hover { width: 38px; } }
+/* five languages do not fit next to the logo on a phone, so they are the first line of the menu */
+.lang__list.lang-row { display: none; }
+@media (max-width: 767px) {
+  .site-header.is-open .lang { display: none; }
+  .lang__list.lang-row { display: flex; flex: none; }
+  .lang-row a, .lang-row a:not([aria-current]):hover { flex: 1; width: auto; height: 40px; }
+  .site-header__menu:has(.lang-row) { gap: 16px; }
+}

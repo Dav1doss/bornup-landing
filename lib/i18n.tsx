@@ -1,16 +1,18 @@
 import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 
 /**
- * Three languages. The Ukrainian text in the components is the source and the key:
+ * Five languages. The Ukrainian text in the components is the source and the key:
  * t("Наші послуги") returns it as is on the Ukrainian site and looks up i18n/<lang>.json on the others.
  * A whole sentence is one key. Inline elements are numbered: t.rich("Ми <0>поруч</0>", [<b />]).
  */
-export type Lang = "uk" | "ru" | "en";
+export type Lang = "uk" | "ru" | "en" | "pl" | "de";
 export type Dict = Record<string, string>;
 export const LANGS: { code: Lang; short: string; name: string; locale: string }[] = [
   { code: "uk", short: "UA", name: "Українська", locale: "uk_UA" },
   { code: "ru", short: "RU", name: "Русский", locale: "ru_UA" },
   { code: "en", short: "EN", name: "English", locale: "en_US" },
+  { code: "pl", short: "PL", name: "Polski", locale: "pl_PL" },
+  { code: "de", short: "DE", name: "Deutsch", locale: "de_DE" },
 ];
 
 export type T = {
@@ -30,12 +32,19 @@ export function localePath(path: string, lang: Lang) {
 }
 
 /** Language of an address: "/en/privacy" → "en". */
-export const langOf = (path: string): Lang => (path.match(/^\/(ru|en)(?=\/|$)/)?.[1] as Lang) ?? "uk";
+export const langOf = (path: string): Lang => (path.match(/^\/(ru|en|pl|de)(?=\/|$)/)?.[1] as Lang) ?? "uk";
+
+const SHORT: Partial<Record<Lang, RegExp>> = {
+  ru: /(^|[\s\u00a0(«>])([а-яё]{1,2}) (?=\S)/gi,
+  en: /(^|[\s\u00a0(“>])(a|I) (?=\S)/g,
+  pl: /(^|[\s\u00a0(„>])([aiouwz]) (?=\S)/gi,
+};
 
 /** Keeps short words with the next one and dashes with the previous one. */
 function typo(s: string, lang: Lang) {
-  const short = lang === "ru" ? /(^|[\s\u00a0(«>])([а-яё]{1,2}) (?=\S)/gi : /(^|[\s\u00a0(“>])(a|I) (?=\S)/g;
-  return s.replace(short, "$1$2\u00a0").replace(short, "$1$2\u00a0").replace(/ —/g, "\u00a0—").replace(/(\d) (?=[а-яёa-z])/gi, "$1\u00a0");
+  const short = SHORT[lang];
+  if (!short) return s.replace(/ —/g, "\u00a0—").replace(/(\d) (?=[a-zäöüß%])/gi, "$1\u00a0");
+  return s.replace(short, "$1$2\u00a0").replace(short, "$1$2\u00a0").replace(/ —/g, "\u00a0—").replace(/(\d) (?=[а-яёa-ząćęłńóśźż])/gi, "$1\u00a0");
 }
 
 function render(s: string, slots: ReactNode[]): ReactNode {
