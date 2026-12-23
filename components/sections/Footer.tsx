@@ -71,7 +71,7 @@ export default function Footer({ t }: { t: T }) {
                 <path d="M5.2 18.5c3.4-4.6 8.7-6.5 15.9-4.9" />
               </svg>
             </a>
-            <a className="fsoc" href="#" aria-label="Behance" title="Behance" style={{ width: "52px", height: "52px", borderRadius: "16px", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.14)", color: "#ffffff", textDecoration: "none", boxSizing: "border-box" }}>
+            <a className="fsoc" href="https://www.behance.net/happymanboom" target="_blank" rel="noopener" aria-label="Behance" title="Behance" style={{ width: "52px", height: "52px", borderRadius: "16px", display: "flex", alignItems: "center", justifyContent: "center", background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.14)", color: "#ffffff", textDecoration: "none", boxSizing: "border-box" }}>
               <span aria-hidden="true" style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", fontWeight: "800", letterSpacing: "-0.04em", lineHeight: "1" }}>
                 Bē
               </span>

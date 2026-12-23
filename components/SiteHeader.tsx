@@ -142,7 +142,7 @@ export default function SiteHeader() {
             <a href="#" aria-label="Telegram" className="not-phone"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M21.4 4.3L2.9 11.5c-1.1.4-1.1 1.2-.2 1.5l4.7 1.5 1.8 5.5c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.8-1.4-1.5z" /></svg></a>
             <a href="#" aria-label="Instagram"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg></a>
             <a href="#" aria-label="Dribbble"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9.2" /><path d="M8.4 3.6c3.4 4.4 5.7 9.8 6.8 16.6" /><path d="M2.9 10.4c5.9.4 11.4-1 15.6-4.4" /><path d="M5.4 18.6c2.8-4.1 7.3-5.9 15.4-4.4" /></svg></a>
-            <a href="#" aria-label="Behance"><span>Bē</span></a>
+            <a href="https://www.behance.net/happymanboom" target="_blank" rel="noopener" aria-label="Behance"><span>Bē</span></a>
           </div>
           <p className="site-header__menu-copy">© 2026 BornUp</p>
         </div>
