@@ -754,8 +754,13 @@ section[id], header[id] { scroll-margin-top: 80px; }
   /* CTA: the size of the hero button, lime, centred */
   .site-header__menu-cta { align-self: center; flex: none; height: 58px; padding: 0 7px 0 24px; gap: 14px; font-size: 17px; font-weight: 600; white-space: nowrap; }
   .site-header__menu-cta .site-header__cta-dot { width: 44px; height: 44px; }
-  /* once the menu itself scrolls, the top bar turns into dark frosted glass */
-  .site-header__bar::before { content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease; background: rgba(20,26,20,.9); box-shadow: 0 1px 0 rgba(255,255,255,.1); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+  /* once the menu itself scrolls, the top bar gets a dark blur that fades out downwards */
+  .site-header__bar::before {
+    content: ""; position: absolute; z-index: -1; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    background: linear-gradient(180deg, rgba(14,18,14,.82) 0%, rgba(14,18,14,.55) 60%, rgba(14,18,14,0) 100%);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent);
+  }
   .site-header.is-menu-scrolled .site-header__bar::before { opacity: 1; }
 }
 
@@ -1028,6 +1033,10 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .mm-ico svg { width: 15px; height: 15px; }
   .mm-ico--tg svg { fill: #D2F53F; stroke: none; }
   .site-header__menu-cta { margin-top: 12px; }
+  .site-header__menu-cta .site-header__cta-dot svg { width: 21px; height: 21px; }
+  .site-header__menu-card a, .site-header__menu-mail { font-size: 20px; }
+  .site-header__menu-card a { letter-spacing: -.26px; }
+  .site-header__menu-mail { letter-spacing: -.24px; }
 }
 
 /* =====================================================================================
