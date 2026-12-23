@@ -84,3 +84,4 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 ## Next steps
 
 Fill the legal details in `lib/legal.ts` and the [__] gaps in `/oferta`, real social links, final FAQ copy, set `NEXT_PUBLIC_SITE_URL` once the domain is bought.
+- Hero picture: `components/HeroCluster.tsx` animates the cubes in WebGL on top of the plain `<img>` (on trial; to remove it, revert its commit or put the `<img>` back).

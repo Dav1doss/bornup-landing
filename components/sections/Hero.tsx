@@ -1,3 +1,4 @@
+import HeroCluster from "@/components/HeroCluster";
 import type { T } from "@/lib/i18n";
 const Star = ({ size = 14, fill = "#8DBF00" }: { size?: number; fill?: string }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} aria-hidden="true" style={{ display: "block", flex: "none" }}>
@@ -44,7 +45,7 @@ export default function Hero({ t }: { t: T }) {
         </div>
 
         <div className="hero__visual">
-          <img className="hero__cluster" src="/img/cluster.webp" alt="" />
+          <HeroCluster />
           <div className="hero__badge hero__badge--a hero-float">
             <span className="hero__badge-icon">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
