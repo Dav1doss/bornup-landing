@@ -24,7 +24,10 @@ export type T = {
 };
 
 /** Dictionary keys have plain spaces and hyphens, so typography in the source does not matter. */
-export const keyOf = (s: string) => s.replace(/\u00a0/g, " ").replace(/\u2011/g, "-");
+export const keyOf = (s: string) => s.replace(/\u00a0/g, " ").replace(/\u2011/g, "-").replace(/\u2060/g, "");
+
+/** Text for titles and descriptions: without the invisible typography. */
+export const plain = (s: string) => s.replace(/\u2060/g, "").replace(/\u00a0/g, " ");
 
 export function localePath(path: string, lang: Lang) {
   if (lang === "uk" || !path.startsWith("/")) return path;
@@ -35,16 +38,20 @@ export function localePath(path: string, lang: Lang) {
 export const langOf = (path: string): Lang => (path.match(/^\/(ru|en|pl|de)(?=\/|$)/)?.[1] as Lang) ?? "uk";
 
 const SHORT: Partial<Record<Lang, RegExp>> = {
+  uk: /(^|[\s\u00a0(«>])([а-яіїєґ]{1,2}) (?=\S)/gi,
   ru: /(^|[\s\u00a0(«>])([а-яё]{1,2}) (?=\S)/gi,
   en: /(^|[\s\u00a0(“>])(a|I) (?=\S)/g,
   pl: /(^|[\s\u00a0(„>])([aiouwz]) (?=\S)/gi,
 };
 
-/** Keeps short words with the next one and dashes with the previous one. */
+/** Keeps short words with the next one, dashes with the previous one, and never splits a word at its hyphen or slash. */
 function typo(s: string, lang: Lang) {
   const short = SHORT[lang];
-  if (!short) return s.replace(/ ([—–])/g, "\u00a0$1").replace(/(\d) (?=[a-zäöüß%])/gi, "$1\u00a0");
-  return s.replace(short, "$1$2\u00a0").replace(short, "$1$2\u00a0").replace(/ ([—–])/g, "\u00a0$1").replace(/(\d) (?=[а-яёa-ząćęłńóśźż])/gi, "$1\u00a0");
+  const bound = short ? s.replace(short, "$1$2\u00a0").replace(short, "$1$2\u00a0") : s;
+  return bound
+    .replace(/ ([—–])/g, "\u00a0$1")
+    .replace(/(\d) (?=[\p{L}%])/gu, "$1\u00a0")
+    .replace(/(?<=[\p{L}\d])([-/])(?=[\p{L}\d])/gu, "$1\u2060");
 }
 
 function render(s: string, slots: ReactNode[]): ReactNode {
@@ -73,7 +80,7 @@ function render(s: string, slots: ReactNode[]): ReactNode {
 
 export function makeT(lang: Lang, dict: Dict): T {
   const get = (text: string) => {
-    if (lang === "uk") return text;
+    if (lang === "uk") return typo(text, lang);
     const hit = dict[keyOf(text)];
     if (hit !== undefined) return typo(hit, lang);
     if (/[А-Яа-яіїєґ]/i.test(text)) console.error(`[i18n] ${lang}: no translation for "${text}"`);

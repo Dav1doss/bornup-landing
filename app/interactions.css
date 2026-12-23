@@ -308,24 +308,26 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 /* ---------- Language switch ---------- */
 .site-header__right { display: flex; justify-content: flex-end; align-items: center; gap: 8px; }
 .lang { position: relative; }
-.lang__btn { display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: #121611; font: 600 15px/1 'Montserrat', sans-serif; cursor: pointer; transition: background-color .2s; }
+.lang__btn { display: flex; align-items: center; gap: 5px; height: 36px; padding: 0 11px; border: 0; border-radius: 999px; background: none; color: #121611; font: 600 14px/1 'Montserrat', sans-serif; cursor: pointer; transition: background-color .2s; }
 .lang__btn svg { transition: rotate .25s; }
 .lang.is-open .lang__btn { background: rgba(255,255,255,.72); }
 .lang.is-open .lang__btn svg { rotate: 180deg; }
 @media (hover: hover) { .lang__btn:hover { background: rgba(255,255,255,.72); } }
-.lang__list { visibility: hidden; opacity: 0; translate: 0 -6px; position: absolute; right: 0; top: calc(100% + 8px); min-width: 176px; padding: 8px; box-sizing: border-box; border: 1px solid #e4dfd5; border-radius: 20px; background: #fff; box-shadow: 0 16px 34px rgba(60,70,20,.1); transition: opacity .2s, translate .2s, visibility .2s; }
+.lang__list { visibility: hidden; opacity: 0; translate: 0 -4px; position: absolute; right: 0; top: calc(100% + 6px); min-width: 128px; padding: 5px; box-sizing: border-box; border: 1px solid rgba(18,22,17,.07); border-radius: 16px; background: #fff; box-shadow: 0 10px 28px rgba(18,22,17,.1); transition: opacity .18s, translate .18s, visibility .18s; }
 .lang.is-open .lang__list { visibility: visible; opacity: 1; translate: 0 0; }
-.lang__list a { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 12px; color: #121611; font-size: 15px; font-weight: 500; text-decoration: none; }
-.lang__list a b { width: 26px; font-weight: 700; color: #8b8e85; }
-.lang__list a[aria-current] { background: #E6E8DF; }
-.lang__list a[aria-current] b { color: #121611; }
-@media (hover: hover) { .lang__list a:not([aria-current]):hover { background: #f7f5f0; } }
+.lang__list a { display: flex; align-items: center; justify-content: space-between; gap: 14px; height: 32px; padding: 0 10px; border-radius: 11px; color: #5c6057; font-size: 13px; font-weight: 500; line-height: 1; text-decoration: none; transition: background-color .18s, color .18s; }
+.lang__list a[aria-current] { color: #121611; font-weight: 700; }
+@media (min-width: 1200px) {
+  .lang__list a b { display: none; }
+  .lang__list a[aria-current]::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #B9DC1F; }
+}
+@media (hover: hover) { .lang__list a:not([aria-current]):hover { background: #f3f1ea; color: #121611; } }
 @media (min-width: 1200px) and (max-width: 1359px) {
   .site-header__bar { column-gap: 20px; }
   .site-header__nav { gap: 20px; font-size: 16px; }
   .lang__btn { padding: 0 8px; }
 }
-/* phones and tablets: three buttons in the top bar while the menu is open */
+/* phones and tablets: the buttons in the top bar while the menu is open */
 @media (max-width: 1199px) {
   .site-header__right { display: contents; }
   .lang { position: absolute; right: 88px; top: 50%; translate: 0 -50%; display: none; }
@@ -335,6 +337,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   .lang__list a, .lang__list a:not([aria-current]):hover { width: 42px; height: 36px; padding: 0; justify-content: center; border-radius: 999px; background: none; }
   .lang__list a b { width: auto; font-size: 13px; font-weight: 600; color: #fff; }
   .lang__list a[aria-current] { background: #D2F53F; }
+  .lang__list a[aria-current] b { color: #121611; }
   .lang__list a span { display: none; }
 }
 /* five languages do not fit next to the logo on a phone, so they are the first line of the menu */

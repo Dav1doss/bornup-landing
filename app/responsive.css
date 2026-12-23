@@ -1136,3 +1136,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
 
 /* «Про нас»: 385px is the design height; longer translations make the plate grow instead of cutting the chips */
 @media (min-width: 1200px) { .about__plate { height: auto !important; min-height: 385px; } }
+
+/* No single word left alone on the last line where the browser can avoid it */
+:where(p, h1, h2, h3, h4, li, dd) { text-wrap: pretty; }

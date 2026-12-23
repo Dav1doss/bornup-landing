@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getT } from "./i18n-server";
-import { LANGS, localePath, type Lang } from "./i18n";
+import { LANGS, plain, localePath, type Lang } from "./i18n";
 import { SITE_URL } from "./site";
 
 /** Canonical address plus links to the same page in the other languages (hreflang). */
@@ -10,7 +10,8 @@ export const alternates = (path: string, lang: Lang): Metadata["alternates"] => 
 });
 
 export function siteMeta(lang: Lang): Metadata {
-  const t = getT(lang);
+  const tr = getT(lang);
+  const t = (s: string) => plain(tr(s));
   return {
     metadataBase: new URL(SITE_URL),
     title: { default: t("Розробка сайтів під ключ — студія BornUp"), template: "%s · BornUp" },
@@ -29,6 +30,7 @@ export function siteMeta(lang: Lang): Metadata {
 }
 
 export function pageMeta(lang: Lang, path: string, title: string, description: string): Metadata {
-  const t = getT(lang);
+  const tr = getT(lang);
+  const t = (s: string) => plain(tr(s));
   return { title: t(title), description: t(description), alternates: alternates(path, lang) };
 }

@@ -31,7 +31,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 ## Languages
 
 - Routes: `app/(uk)`, `app/ru`, `app/en`, `app/pl`, `app/de` are root layouts with thin files; the pages themselves are in `components/pages/`. Unknown addresses go through `[...rest]` to the 404 in that language.
-- Ukrainian text stays in the components and is the key: `t("…")`, or `t.rich("Ми <0>поруч</0>", [<b />])` with numbered inline elements. One whole sentence is one key. Translations: `i18n/{ru,en,pl,de}.json` (also sent to the browser) and `i18n/{ru,en,pl,de}.pages.json` (legal pages, SEO text, metadata; server only). Keys use plain spaces and hyphens; non-breaking spaces are added by `lib/i18n.tsx`.
+- Ukrainian text stays in the components and is the key: `t("…")`, or `t.rich("Ми <0>поруч</0>", [<b />])` with numbered inline elements. One whole sentence is one key. Translations: `i18n/{ru,en,pl,de}.json` (also sent to the browser) and `i18n/{ru,en,pl,de}.pages.json` (legal pages, SEO text, metadata; server only). Keys use plain spaces and hyphens; non-breaking spaces are added by `lib/i18n.tsx` (`typo`), which also keeps hyphenated words such as «UI/UX-дизайн» on one line.
 - Changing Ukrainian copy means changing the key in all dictionaries. A missing translation prints `[i18n]` during `next build` and falls back to Ukrainian.
 - Client components use `useT()`; server components get `t` as a prop. Internal links go through `t.href("/…")`.
 - Leads always arrive in Ukrainian (services, source) with a line «Мова сайту».
