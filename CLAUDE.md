@@ -1,6 +1,6 @@
 # BornUp landing — notes for Claude Code
 
-Next.js (App Router, TypeScript) landing for BornUp, a Ukrainian studio that builds websites and digital products end to end. All site copy is in Ukrainian.
+Next.js (App Router, TypeScript) landing for BornUp, a Ukrainian studio that builds websites and digital products end to end. The site has three languages: Ukrainian (`/`, the source), Russian (`/ru`) and English (`/en`).
 
 ## Source of truth
 
@@ -28,12 +28,23 @@ The design lives on a Claude Design canvas: artboards `Design-Landing.dc.html` (
 Breakpoints: desktop ≥ 1200px (the design, fluid up to 1440px), tablet 768–1199px, mobile < 768px.
 All tablet/mobile rules live in `app/responsive.css`. Because sections use inline styles, overrides there use `!important` and target class hooks (`.sec`, `.h2x`, `.svc-grid`, `.case-mock`, …) added to the section markup. The header (`components/SiteHeader.tsx`) and hero (`components/sections/Hero.tsx`) use classes only.
 
+## Languages
+
+- Routes: `app/(uk)`, `app/ru`, `app/en` are three root layouts with thin files; the pages themselves are in `components/pages/`. Unknown addresses go through `[...rest]` to the 404 in that language.
+- Ukrainian text stays in the components and is the key: `t("…")`, or `t.rich("Ми <0>поруч</0>", [<b />])` with numbered inline elements. One whole sentence is one key. Translations: `i18n/{ru,en}.json` (also sent to the browser) and `i18n/{ru,en}.pages.json` (legal pages, SEO text, metadata; server only). Keys use plain spaces and hyphens; non-breaking spaces are added by `lib/i18n.tsx`.
+- Changing Ukrainian copy means changing the key in all dictionaries. A missing translation prints `[i18n]` during `next build` and falls back to Ukrainian.
+- Client components use `useT()`; server components get `t` as a prop. Internal links go through `t.href("/…")`.
+- Leads always arrive in Ukrainian (services, source) with a line «Мова сайту».
+- `components/LangSwitch.tsx`: a list in the desktop header, three buttons in the top bar of the open menu on phones and tablets.
+- hreflang, canonical and metadata: `lib/meta.ts`; share pictures per language: `app/{ru,en}/opengraph-image.png`.
+- The translated legal pages say that the Ukrainian version is binding.
+
 ## Service pages
 
-- `app/not-found.tsx` (404), `app/error.tsx` (500) and `app/global-error.tsx` share `components/StatusScreen.tsx` inside `components/ServiceShell.tsx` (header + footer). Styles: `app/pages.css`.
+- 404 and 500 (`components/pages/NotFoundPage.tsx`, `ErrorPage.tsx`, re-exported by each language folder) and `app/global-error.tsx` share `components/StatusScreen.tsx` inside `components/ServiceShell.tsx` (header + footer). Styles: `app/pages.css`.
 - Legal pages share `components/LegalPage.tsx`: `/privacy`, `/oferta` (public offer), `/rekvizyty` (requisites). All are DRAFTS; the details live in `lib/legal.ts` as [placeholders] and need a lawyer's review.
 - `robots.ts`, `sitemap.ts`, `manifest.ts`, `opengraph-image.png`, `apple-icon.png`. Base URL comes from `NEXT_PUBLIC_SITE_URL` (`lib/site.ts`).
-- Header and footer links use `/#section` so they work from any page. The popup provider lives in `app/layout.tsx`.
+- Header and footer links use `/#section` so they work from any page. The popup provider lives in `components/RootShell.tsx`.
 - Interaction states (hover, focus, press) live in `app/interactions.css`, matching the «Інтерактивні стани» board.
 
 ## Behaviour added after the canvas port

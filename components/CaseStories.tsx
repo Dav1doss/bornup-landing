@@ -1,7 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { COVERS } from "./case-covers";
+import { useT } from "@/components/LangProvider";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { covers } from "./case-covers";
 import { CASES } from "./cases-data";
 
 const N = CASES.length;
@@ -11,6 +12,8 @@ const N = CASES.length;
  * the bar on top fills in 6 s and moves on by itself. It waits while the card is off screen, pressed, or the case is open.
  */
 export default function CaseStories() {
+  const t = useT();
+  const COVERS = useMemo(() => covers(t), [t]);
   const [active, setActive] = useState(0);
   const [dir, setDir] = useState(0);
   const [seen, setSeen] = useState(false);
@@ -74,7 +77,7 @@ export default function CaseStories() {
             key={c.slug}
             type="button"
             className={`stz-ava${i === active ? " is-on" : i < active ? " is-done" : ""}`}
-            aria-label={`Кейс ${c.name}`}
+            aria-label={t("Кейс {name}", { name: c.name })}
             aria-pressed={i === active}
             onClick={() => {
               setDir(Math.sign(i - active));
@@ -98,8 +101,8 @@ export default function CaseStories() {
             </span>
           ))}
         </div>
-        <button type="button" className="stz-tap stz-tap--prev" onClick={() => tap(-1)} aria-label="Попередній кейс" />
-        <button type="button" className="stz-tap stz-tap--next" onClick={() => tap(1)} aria-label="Наступний кейс" />
+        <button type="button" className="stz-tap stz-tap--prev" onClick={() => tap(-1)} aria-label={t("Попередній кейс")} />
+        <button type="button" className="stz-tap stz-tap--next" onClick={() => tap(1)} aria-label={t("Наступний кейс")} />
 
         {/* all cases share one grid cell, so the card is always as tall as the longest one and the page never jumps */}
         <div className="stz-stack">
@@ -109,17 +112,17 @@ export default function CaseStories() {
                 <span style={{ background: c.ava } as CSSProperties} aria-hidden="true">{c.initials}</span>
                 <div>
                   <h3>{c.name}</h3>
-                  <p>{c.type}</p>
+                  <p>{t(c.type)}</p>
                 </div>
               </div>
               <div className="stz-cover" aria-hidden="true">{COVERS[c.slug]}</div>
               <div className="stz-text">
-                <p className="stz-label is-lime">Запит клієнта</p>
-                <p className="stz-req">{c.req}</p>
-                <p className="stz-label">Що зробили</p>
+                <p className="stz-label is-lime">{t("Запит клієнта")}</p>
+                <p className="stz-req">{t(c.req)}</p>
+                <p className="stz-label">{t("Що зробили")}</p>
                 <ul>
-                  {c.chips.map((t) => (
-                    <li key={t}>{t}</li>
+                  {c.chips.map((chip) => (
+                    <li key={chip}>{t(chip)}</li>
                   ))}
                 </ul>
               </div>
@@ -128,9 +131,9 @@ export default function CaseStories() {
         </div>
 
         <div className="stz-foot">
-          <span>Торкніться, щоб гортати</span>
-          <button type="button" className="stz-more" data-case={cur.slug} aria-label={`Детальніше про кейс ${cur.name}`}>
-            Детальніше
+          <span>{t("Торкніться, щоб гортати")}</span>
+          <button type="button" className="stz-more" data-case={cur.slug} aria-label={t("Детальніше про кейс {name}", { name: cur.name })}>
+            {t("Детальніше")}
             <span aria-hidden="true">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#D2F53F" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17L17 7M8 7h9v9" /></svg>
             </span>

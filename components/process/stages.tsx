@@ -1,7 +1,9 @@
+import type { T } from "@/lib/i18n";
+
 // Stage rows (collapsed) and cards (expanded). Rows/card 02 come from the landing design,
 // cards 01, 03, 04, 05 from the canvas board "Етапи · розкриті стани".
 
-export const STAGE_ROWS = [
+export const stageRows = (t: T) => [
   (
     <div className="proc-row" style={{ display: "grid", gridTemplateColumns: "48px 1fr auto 40px", gap: "20px", alignItems: "center", padding: "22px 28px" }}>
       <span style={{ width: "48px", height: "48px", borderRadius: "14px", background: "#E6E8DF", border: "1px solid #DCDFD3", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -13,13 +15,13 @@ export const STAGE_ROWS = [
       </span>
       <div>
         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12px", fontWeight: "700", letterSpacing: ".14em", textTransform: "uppercase", color: "#a3a69d" }}>
-          01 · Розуміння
+          {t("01 · Розуміння")}
         </span>
         <h3 style={{ margin: "4px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", lineHeight: "1.2", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-          Бриф
+          {t("Бриф")}
         </h3>
         <span style={{ display: "block", marginTop: "4px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "14px", fontWeight: "500", color: "#55584f" }}>
-          Погоджений бриф і&nbsp;карта сторінок
+          {t("Погоджений бриф і\u00a0карта сторінок")}
         </span>
       </div>
       <span></span>
@@ -40,13 +42,13 @@ export const STAGE_ROWS = [
       </span>
       <div>
         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12px", fontWeight: "700", letterSpacing: ".14em", textTransform: "uppercase", color: "#a3a69d" }}>
-          02 · Прототип
+          {t("02 · Прототип")}
         </span>
         <h3 style={{ margin: "4px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", lineHeight: "1.2", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-          Інтерактивний прототип
+          {t("Інтерактивний прототип")}
         </h3>
         <span style={{ display: "block", marginTop: "4px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "14px", fontWeight: "500", color: "#55584f" }}>
-          Клікабельний макет за&nbsp;24 години
+          {t("Клікабельний макет за\u00a024 години")}
         </span>
       </div>
       <span></span>
@@ -68,13 +70,13 @@ export const STAGE_ROWS = [
       </span>
       <div>
         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12px", fontWeight: "700", letterSpacing: ".14em", textTransform: "uppercase", color: "#a3a69d" }}>
-          03 · Візуал
+          {t("03 · Візуал")}
         </span>
         <h3 style={{ margin: "4px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", lineHeight: "1.2", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-          Дизайн
+          {t("Дизайн")}
         </h3>
         <span style={{ display: "block", marginTop: "4px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "14px", fontWeight: "500", color: "#55584f" }}>
-          Фінальні макети й&nbsp;дизайн-система
+          {t("Фінальні макети й\u00a0дизайн-система")}
         </span>
       </div>
       <span></span>
@@ -96,13 +98,13 @@ export const STAGE_ROWS = [
       </span>
       <div>
         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12px", fontWeight: "700", letterSpacing: ".14em", textTransform: "uppercase", color: "#a3a69d" }}>
-          04 · Розробка
+          {t("04 · Розробка")}
         </span>
         <h3 style={{ margin: "4px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", lineHeight: "1.2", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-          Розробка та&nbsp;інтеграція
+          {t("Розробка та\u00a0інтеграція")}
         </h3>
         <span style={{ display: "block", marginTop: "4px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "14px", fontWeight: "500", color: "#55584f" }}>
-          Робоча версія на&nbsp;тестовому домені
+          {t("Робоча версія на\u00a0тестовому домені")}
         </span>
       </div>
       <span></span>
@@ -123,13 +125,13 @@ export const STAGE_ROWS = [
       </span>
       <div>
         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12px", fontWeight: "700", letterSpacing: ".14em", textTransform: "uppercase", color: "#a3a69d" }}>
-          05 · Перевірка
+          {t("05 · Перевірка")}
         </span>
         <h3 style={{ margin: "4px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", lineHeight: "1.2", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-          Тестування
+          {t("Тестування")}
         </h3>
         <span style={{ display: "block", marginTop: "4px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "14px", fontWeight: "500", color: "#55584f" }}>
-          Продукт перевірений на&nbsp;всіх пристроях
+          {t("Продукт перевірений на\u00a0всіх пристроях")}
         </span>
       </div>
       <span></span>
@@ -142,7 +144,7 @@ export const STAGE_ROWS = [
   ),
 ];
 
-export const STAGE_CARDS = [
+export const stageCards = (t: T) => [
   (
     <div style={{ position: "relative", overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 280px", gap: "32px", padding: "36px", borderRadius: "26px", background: "radial-gradient(120% 120% at 100% 0%, #26301f 0%, #141a14 60%)", border: "1px solid rgba(210,245,63,.28)" }} className="proc-card">
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px" }}></div>
@@ -157,27 +159,24 @@ export const STAGE_CARDS = [
             </svg>
           </span>
           <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: ".16em", textTransform: "uppercase", color: "#a9ada2" }}>
-            Етап 01 · Розуміння
+            {t("Етап 01 · Розуміння")}
           </span>
         </div>
         <h3 style={{ margin: "18px 0 0", fontSize: "36px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff" }}>
-          Бриф
+          {t("Бриф")}
         </h3>
         <p style={{ margin: "12px 0 0", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#c9ccc4" }}>
-          <b style={{ color: "#ffffff" }}>
-            20 хвилин консультації
-          </b>
-          &nbsp;— розбираємо бізнес і&nbsp;цілі, фіксуємо все в&nbsp;брифі.
+          {t.rich("<0>20 хвилин консультації</0>\u00a0— розбираємо бізнес і\u00a0цілі, фіксуємо все в\u00a0брифі.", [<b style={{ color: "#ffffff" }} />])}
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Консультація
+            {t("Консультація")}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Бриф
+            {t("Бриф")}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Карта сторінок
+            {t("Карта сторінок")}
           </span>
         </div>
       </div>
@@ -188,12 +187,12 @@ export const STAGE_CARDS = [
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e8d7a4" }}></span>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#c6dcae" }}></span>
             <span style={{ marginLeft: "8px", fontSize: "9px", color: "#8b8e85" }}>
-              бриф проєкту
+              {t("бриф проєкту")}
             </span>
           </div>
           <div style={{ padding: "14px 16px" }}>
             <span style={{ display: "block", fontSize: "14px", fontWeight: "800", color: "#121611" }}>
-              Цілі та&nbsp;аудиторія
+              {t("Цілі та\u00a0аудиторія")}
             </span>
             <div style={{ display: "flex", flexDirection: "column", gap: "8px", marginTop: "10px" }}>
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
@@ -231,11 +230,7 @@ export const STAGE_CARDS = [
             </svg>
           </span>
           <span style={{ fontSize: "11px", fontWeight: "700", color: "#ffffff", lineHeight: "1.2" }}>
-            Погоджено
-            <br />
-            <span style={{ fontWeight: "500", color: "#c9ccc4" }}>
-              бриф і&nbsp;карта сторінок
-            </span>
+            {t.rich("Погоджено<0/><1>бриф і\u00a0карта сторінок</1>", [<br />, <span style={{ fontWeight: "500", color: "#c9ccc4" }} />])}
           </span>
         </span>
       </div>
@@ -254,27 +249,24 @@ export const STAGE_CARDS = [
             </svg>
           </span>
           <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "700", letterSpacing: ".16em", textTransform: "uppercase", color: "#a9ada2" }}>
-            Етап 02 · Прототип
+            {t("Етап 02 · Прототип")}
           </span>
         </div>
         <h3 className="proc-h3" style={{ margin: "18px 0 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "36px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff" }}>
-          Інтерактивний прототип
+          {t("Інтерактивний прототип")}
         </h3>
         <p style={{ margin: "12px 0 0", maxWidth: "420px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#c9ccc4" }}>
-          <b style={{ color: "#ffffff" }}>
-            Прототип за&nbsp;24&nbsp;години
-          </b>
-          &nbsp;— тестуєте продукт ще до&nbsp;розробки.
+          {t.rich("<0>Прототип за\u00a024\u00a0години</0>\u00a0— тестуєте продукт ще до\u00a0розробки.", [<b style={{ color: "#ffffff" }} />])}
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Карта екранів
+            {t("Карта екранів")}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Сценарії користувача
+            {t("Сценарії користувача")}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Клікабельний макет
+            {t("Клікабельний макет")}
           </span>
         </div>
       </div>
@@ -285,17 +277,16 @@ export const STAGE_CARDS = [
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e8d7a4" }}></span>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#c6dcae" }}></span>
             <span style={{ marginLeft: "8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9px", color: "#8b8e85" }}>
-              prototype · 12 екранів
+              {t("prototype · 12 екранів")}
             </span>
           </div>
           <div style={{ padding: "14px 16px" }}>
             <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", lineHeight: "1.15", fontWeight: "800", color: "#121611", maxWidth: "70%" }}>
-              Ваш продукт ще до&nbsp;розробки
+              {t("Ваш продукт ще до\u00a0розробки")}
             </span>
             <div className="ill-bar d1" style={{ width: "46%", height: "6px", borderRadius: "3px", background: "rgba(18,22,17,.12)", marginTop: "10px" }}></div>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginTop: "12px", height: "26px", padding: "0 4px 0 12px", borderRadius: "13px", background: "#121611", color: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9px", fontWeight: "700" }}>
-              Спробувати
-              <span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "#D2F53F" }}></span>
+              {t.rich("Спробувати<0/>", [<span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "#D2F53F" }} />])}
             </span>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", marginTop: "14px" }}>
               <div style={{ height: "54px", borderRadius: "10px", background: "#ffffff", border: "1px solid #ece8df" }}></div>
@@ -315,11 +306,7 @@ export const STAGE_CARDS = [
             </svg>
           </span>
           <span style={{ fontSize: "11px", fontWeight: "700", color: "#ffffff", lineHeight: "1.2" }}>
-            Готово
-            <br />
-            <span style={{ fontWeight: "500", color: "#c9ccc4" }}>
-              за&nbsp;24 години
-            </span>
+            {t.rich("Готово<0/><1>за\u00a024 години</1>", [<br />, <span style={{ fontWeight: "500", color: "#c9ccc4" }} />])}
           </span>
         </span>
       </div>
@@ -339,27 +326,24 @@ export const STAGE_CARDS = [
             </svg>
           </span>
           <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: ".16em", textTransform: "uppercase", color: "#a9ada2" }}>
-            Етап 03 · Візуал
+            {t("Етап 03 · Візуал")}
           </span>
         </div>
         <h3 style={{ margin: "18px 0 0", fontSize: "36px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff" }}>
-          Дизайн
+          {t("Дизайн")}
         </h3>
         <p style={{ margin: "12px 0 0", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#c9ccc4" }}>
-          <b style={{ color: "#ffffff" }}>
-            Фінальні макети
-          </b>
-          &nbsp;у&nbsp;стилі бренду та&nbsp;дизайн-система для&nbsp;росту.
+          {t.rich("<0>Фінальні макети</0>\u00a0у\u00a0стилі бренду та\u00a0дизайн-система для\u00a0росту.", [<b style={{ color: "#ffffff" }} />])}
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Макети всіх екранів
+            {t("Макети всіх екранів")}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Дизайн-система
+            {t("Дизайн-система")}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Адаптив
+            {t("Адаптив")}
           </span>
         </div>
       </div>
@@ -370,7 +354,7 @@ export const STAGE_CARDS = [
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e8d7a4" }}></span>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#c6dcae" }}></span>
             <span style={{ marginLeft: "8px", fontSize: "9px", color: "#8b8e85" }}>
-              дизайн-система
+              {t("дизайн-система")}
             </span>
           </div>
           <div style={{ padding: "14px 16px" }}>
@@ -391,11 +375,10 @@ export const STAGE_CARDS = [
             </div>
             <div style={{ display: "flex", gap: "8px", marginTop: "16px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", height: "26px", padding: "0 4px 0 12px", borderRadius: "13px", background: "#121611", color: "#fff", fontSize: "9px", fontWeight: "700" }}>
-                Кнопка
-                <span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "#D2F53F" }}></span>
+                {t.rich("Кнопка<0/>", [<span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "#D2F53F" }} />])}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", height: "26px", padding: "0 12px", borderRadius: "13px", border: "1.5px solid #121611", boxSizing: "border-box", fontSize: "9px", fontWeight: "700", color: "#121611" }}>
-                Кнопка
+                {t("Кнопка")}
               </span>
             </div>
           </div>
@@ -407,11 +390,7 @@ export const STAGE_CARDS = [
             </svg>
           </span>
           <span style={{ fontSize: "11px", fontWeight: "700", color: "#ffffff", lineHeight: "1.2" }}>
-            Затверджено
-            <br />
-            <span style={{ fontWeight: "500", color: "#c9ccc4" }}>
-              макети й&nbsp;дизайн-система
-            </span>
+            {t.rich("Затверджено<0/><1>макети й\u00a0дизайн-система</1>", [<br />, <span style={{ fontWeight: "500", color: "#c9ccc4" }} />])}
           </span>
         </span>
       </div>
@@ -431,27 +410,24 @@ export const STAGE_CARDS = [
             </svg>
           </span>
           <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: ".16em", textTransform: "uppercase", color: "#a9ada2" }}>
-            Етап 04 · Розробка
+            {t("Етап 04 · Розробка")}
           </span>
         </div>
         <h3 style={{ margin: "18px 0 0", fontSize: "36px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff" }}>
-          Розробка та&nbsp;інтеграція
+          {t("Розробка та\u00a0інтеграція")}
         </h3>
         <p style={{ margin: "12px 0 0", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#c9ccc4" }}>
-          <b style={{ color: "#ffffff" }}>
-            Код без&nbsp;втрат дизайну
-          </b>
-          &nbsp;— одна команда. Підключаємо форми й&nbsp;сервіси.
+          {t.rich("<0>Код без\u00a0втрат дизайну</0>\u00a0— одна команда. Підключаємо форми й\u00a0сервіси.", [<b style={{ color: "#ffffff" }} />])}
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Верстка
+            {t("Верстка")}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Інтеграції
+            {t("Інтеграції")}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Тестовий домен
+            {t("Тестовий домен")}
           </span>
         </div>
       </div>
@@ -462,17 +438,16 @@ export const STAGE_CARDS = [
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e8d7a4" }}></span>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#c6dcae" }}></span>
             <span style={{ marginLeft: "8px", fontSize: "9px", color: "#8b8e85" }}>
-              тестовий домен
+              {t("тестовий домен")}
             </span>
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "9px", padding: "12px 14px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: "10px", fontWeight: "700", color: "#121611" }}>
-                Збірка проєкту
+                {t("Збірка проєкту")}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", height: "16px", padding: "0 7px", borderRadius: "8px", background: "#121611", fontSize: "8px", fontWeight: "700", color: "#ffffff" }}>
-                <span className="ill-pulse" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#D2F53F" }}></span>
-                Онлайн
+                {t.rich("<0/>Онлайн", [<span className="ill-pulse" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#D2F53F" }} />])}
               </span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "6px", padding: "10px 12px", borderRadius: "10px", background: "#141a14" }}>
@@ -515,7 +490,7 @@ export const STAGE_CARDS = [
               </div>
             </div>
             <span style={{ fontSize: "10px", fontWeight: "700", color: "#121611" }}>
-              Інтеграції
+              {t("Інтеграції")}
             </span>
             <div style={{ display: "flex", gap: "5px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", height: "22px", padding: "0 7px 0 4px", borderRadius: "11px", background: "#ffffff", border: "1px solid #e4dfd5", boxSizing: "border-box", fontSize: "8.5px", fontWeight: "600", color: "#121611" }}>
@@ -524,7 +499,7 @@ export const STAGE_CARDS = [
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                   </svg>
                 </span>
-                Форми
+                {t("Форми")}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", gap: "4px", height: "22px", padding: "0 7px 0 4px", borderRadius: "11px", background: "#ffffff", border: "1px solid #e4dfd5", boxSizing: "border-box", fontSize: "8.5px", fontWeight: "600", color: "#121611" }}>
                 <span style={{ width: "14px", height: "14px", borderRadius: "50%", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center" }}>
@@ -540,7 +515,7 @@ export const STAGE_CARDS = [
                     <path d="M5 12.5l4.5 4.5L19 7.5" />
                   </svg>
                 </span>
-                Пошта
+                {t("Пошта")}
               </span>
             </div>
           </div>
@@ -552,11 +527,7 @@ export const STAGE_CARDS = [
             </svg>
           </span>
           <span style={{ fontSize: "11px", fontWeight: "700", color: "#ffffff", lineHeight: "1.2" }}>
-            Працює
-            <br />
-            <span style={{ fontWeight: "500", color: "#c9ccc4" }}>
-              робоча версія онлайн
-            </span>
+            {t.rich("Працює<0/><1>робоча версія онлайн</1>", [<br />, <span style={{ fontWeight: "500", color: "#c9ccc4" }} />])}
           </span>
         </span>
       </div>
@@ -575,27 +546,24 @@ export const STAGE_CARDS = [
             </svg>
           </span>
           <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: ".16em", textTransform: "uppercase", color: "#a9ada2" }}>
-            Етап 05 · Перевірка
+            {t("Етап 05 · Перевірка")}
           </span>
         </div>
         <h3 style={{ margin: "18px 0 0", fontSize: "36px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff" }}>
-          Тестування
+          {t("Тестування")}
         </h3>
         <p style={{ margin: "12px 0 0", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#c9ccc4" }}>
-          <b style={{ color: "#ffffff" }}>
-            Перевіряємо кожен екран
-          </b>
-          {" "}на&nbsp;всіх пристроях і&nbsp;запускаємо продукт.
+          {t.rich("<0>Перевіряємо кожен екран</0> на\u00a0всіх пристроях і\u00a0запускаємо продукт.", [<b style={{ color: "#ffffff" }} />])}
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Усі пристрої
+            {t("Усі пристрої")}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Виправлення
+            {t("Виправлення")}
           </span>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>
-            Запуск
+            {t("Запуск")}
           </span>
         </div>
       </div>
@@ -606,20 +574,20 @@ export const STAGE_CARDS = [
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e8d7a4" }}></span>
             <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#c6dcae" }}></span>
             <span style={{ marginLeft: "8px", fontSize: "9px", color: "#8b8e85" }}>
-              тестування
+              {t("тестування")}
             </span>
           </div>
           <div style={{ position: "absolute", left: "16px", right: "16px", top: "38px", display: "flex", flexDirection: "column", gap: "6px" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
               <span style={{ fontSize: "10px", fontWeight: "700", color: "#121611" }}>
-                Сценарії перевірено
+                {t("Сценарії перевірено")}
               </span>
               <span style={{ display: "flex", gap: "4px" }}>
                 <span style={{ height: "16px", padding: "0 6px", borderRadius: "8px", background: "#ffffff", border: "1px solid #e4dfd5", fontSize: "8px", fontWeight: "600", lineHeight: "14px", color: "#55584f", boxSizing: "border-box" }}>
-                  Форми
+                  {t("Форми")}
                 </span>
                 <span style={{ height: "16px", padding: "0 6px", borderRadius: "8px", background: "#ffffff", border: "1px solid #e4dfd5", fontSize: "8px", fontWeight: "600", lineHeight: "14px", color: "#55584f", boxSizing: "border-box" }}>
-                  Швидкість
+                  {t("Швидкість")}
                 </span>
               </span>
             </div>
@@ -634,7 +602,7 @@ export const STAGE_CARDS = [
             </div>
             <span style={{ position: "absolute", left: "-9px", right: "-9px", bottom: "-8px", height: "5px", borderRadius: "0 0 4px 4px", background: "#121611" }}></span>
             <span style={{ position: "absolute", left: "50%", bottom: "-24px", transform: "translateX(-50%)", fontSize: "9px", fontWeight: "600", color: "#55584f", whiteSpace: "nowrap" }}>
-              Десктоп
+              {t("Десктоп")}
             </span>
             <span style={{ position: "absolute", right: "-8px", top: "-8px", width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }}>
@@ -650,7 +618,7 @@ export const STAGE_CARDS = [
               <span style={{ width: "20px", height: "8px", borderRadius: "4px", background: "#D2F53F" }}></span>
             </div>
             <span style={{ position: "absolute", left: "50%", bottom: "-19px", transform: "translateX(-50%)", fontSize: "9px", fontWeight: "600", color: "#55584f", whiteSpace: "nowrap" }}>
-              Планшет
+              {t("Планшет")}
             </span>
             <span style={{ position: "absolute", right: "-8px", top: "-8px", width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }}>
@@ -667,7 +635,7 @@ export const STAGE_CARDS = [
               <span className="ill-bar d3" style={{ width: "100%", height: "6px", borderRadius: "3px", background: "#D2F53F", marginTop: "2px" }}></span>
             </div>
             <span style={{ position: "absolute", left: "50%", bottom: "-19px", transform: "translateX(-50%)", fontSize: "9px", fontWeight: "600", color: "#55584f", whiteSpace: "nowrap" }}>
-              Телефон
+              {t("Телефон")}
             </span>
             <span style={{ position: "absolute", right: "-8px", top: "-8px", width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "flex", alignItems: "center", justifyContent: "center" }}>
               <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }}>
@@ -683,11 +651,7 @@ export const STAGE_CARDS = [
             </svg>
           </span>
           <span style={{ fontSize: "11px", fontWeight: "700", color: "#ffffff", lineHeight: "1.2" }}>
-            Готово до&nbsp;запуску
-            <br />
-            <span style={{ fontWeight: "500", color: "#c9ccc4" }}>
-              перевірено на&nbsp;всіх пристроях
-            </span>
+            {t.rich("Готово до\u00a0запуску<0/><1>перевірено на\u00a0всіх пристроях</1>", [<br />, <span style={{ fontWeight: "500", color: "#c9ccc4" }} />])}
           </span>
         </span>
       </div>

@@ -1,28 +1,20 @@
+import type { T } from "@/lib/i18n";
 import SvcFit from "../SvcFit";
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
-export default function Services() {
+export default function Services({ t }: { t: T }) {
   return (
     <section className="sec ax-sec" id="services" style={{ margin: "120px 12px 0", position: "relative", boxSizing: "border-box", width: "auto", padding: "0 84px 120px", backgroundColor: "#141a14", paddingTop: "120px", borderRadius: "64px", backgroundImage: "none", overflow: "hidden", isolation: "isolate", zIndex: "1" }}>
       <div aria-hidden="true" style={{ position: "absolute", zIndex: "-1", left: "-300px", bottom: "-200px", width: "720px", height: "720px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.18), rgba(210,245,63,0))", pointerEvents: "none" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(60% 65% at 100% 30%, #000 0%, transparent 75%)", maskImage: "radial-gradient(60% 65% at 100% 30%, #000 0%, transparent 75%)", pointerEvents: "none" }}></div>
       <h2 className="h2x" style={{ margin: "0 auto", maxWidth: "1000px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff", textAlign: "center" }}>
-        Наші послуги
+        {t("Наші послуги")}
       </h2>
       <p className="lead-lg" style={{ margin: "24px auto 0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "22px", lineHeight: "30px", fontWeight: "500", color: "#c9ccc4", textAlign: "center" }}>
-        Проєктуємо інтерфейси й&nbsp;
-        <b style={{ color: "#ffffff", fontWeight: "700" }}>
-          втілюємо їх&nbsp;у&nbsp;робочий код
-        </b>
-        {" "}—
-        <br />{" "}
-        <b style={{ color: "#ffffff", fontWeight: "700" }}>
-          без&nbsp;передачі <br className="only-phone" />між підрядниками
-        </b>
-        .
+        {t.rich("Проєктуємо інтерфейси й\u00a0<0>втілюємо їх\u00a0у\u00a0робочий код</0> —<1/> <2>без\u00a0передачі <3/>між підрядниками</2>.", [<b style={{ color: "#ffffff", fontWeight: "700" }} />, <br />, <b style={{ color: "#ffffff", fontWeight: "700" }} />, <br className="only-phone" />])}
       </p>
       <div className="svc-grid" style={{ display: "grid", gridTemplateColumns: "repeat(12, 1fr)", gap: "20px", marginTop: "64px" }}>
         <div className="svc-card svc-span7" style={{ gridColumn: "span 7", gridRow: "span 2", position: "relative", overflow: "hidden", borderRadius: "28px", background: "radial-gradient(120% 80% at 100% 0%, #26301f 0%, #141a14 55%)", border: "1px solid rgba(210,245,63,.28)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 0 60px rgba(210,245,63,.10), 0 24px 48px rgba(0,0,0,.35)", display: "flex", flexDirection: "column" }}>
-          <a href="#contact" className="svc-link" data-topic="landing" data-service={"Лендінг або\u00a0сайт"} aria-label="Лендінги — обговорити проєкт"></a>
+          <a href="#contact" className="svc-link" data-topic="landing" data-service={t("Лендінг або\u00a0сайт")} aria-label={t("Лендінги — обговорити проєкт")}></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -34,31 +26,27 @@ export default function Services() {
               </span>
             </div>
             <h3 className="svc-h3-lg" style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "38px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
-              Лендінги
+              {t("Лендінги")}
             </h3>
             <p style={{ margin: "0", maxWidth: "460px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "500", color: "#c9ccc4" }}>
-              Односторінкові сайти{" "}
-              <b style={{ fontWeight: "700", color: "#ffffff" }}>
-                під&nbsp;рекламу й&nbsp;запуск продукту
-              </b>
-              : від макета до&nbsp;публікації.
+              {t.rich("Односторінкові сайти <0>під\u00a0рекламу й\u00a0запуск продукту</0>: від макета до\u00a0публікації.", [<b style={{ fontWeight: "700", color: "#ffffff" }} />])}
             </p>
             <div className="svc-chips-wide" style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px", width: "493px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                Структура й&nbsp;тексти під&nbsp;заявки
+                {t("Структура й\u00a0тексти під\u00a0заявки")}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                Дизайн і&nbsp;адаптивна верстка
+                {t("Дизайн і\u00a0адаптивна верстка")}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                Форми, CRM та&nbsp;аналітика
+                {t("Форми, CRM та\u00a0аналітика")}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                A/B-тести офера
+                {t("A/B-тести офера")}
               </span>
             </div>
             <div className="svc-mq" aria-hidden="true">
-              {[["Структура й\u00a0тексти під\u00a0заявки", "Дизайн і\u00a0адаптивна верстка"], ["Форми, CRM та\u00a0аналітика", "A/B-тести офера"]].map((row, i) => (
+              {[[t("Структура й\u00a0тексти під\u00a0заявки"), t("Дизайн і\u00a0адаптивна верстка")], [t("Форми, CRM та\u00a0аналітика"), t("A/B-тести офера")]].map((row, i) => (
                 <div key={i}>{[...row, ...row, ...row, ...row].map((t, k) => <span key={k}>{t}</span>)}</div>
               ))}
             </div>
@@ -89,33 +77,32 @@ export default function Services() {
                     </span>
                     <span style={{ display: "flex", gap: "10px" }}>
                       <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8px", fontWeight: "600", color: "#55584f" }}>
-                        Продукт
+                        {t("Продукт")}
                       </span>
                       <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8px", fontWeight: "600", color: "#55584f" }}>
-                        Ціни
+                        {t("Ціни")}
                       </span>
                       <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8px", fontWeight: "600", color: "#55584f" }}>
-                        Відгуки
+                        {t("Відгуки")}
                       </span>
                     </span>
                     <span style={{ height: "18px", padding: "0 9px", borderRadius: "9px", background: "#121611", color: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8px", fontWeight: "700", lineHeight: "18px" }}>
-                      Спробувати
+                      {t("Спробувати")}
                     </span>
                   </div>
                   <div style={{ marginTop: "26px", maxWidth: "58%" }}>
                     <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", lineHeight: "1.15", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em", "--d": ".45s" }} className="ax-text">
-                      Запускаємо продукт,
+                      {t("Запускаємо продукт,")}
                     </span>
                     <span style={{ display: "inline-block", marginTop: "3px", padding: "1px 10px 3px 8px", background: "#D2F53F", clipPath: "polygon(3% 0,100% 0,97% 100%,0 100%)", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontStyle: "italic", fontWeight: "800", color: "#121611", "--d": ".6s" }} className="ax-plate">
-                      який продає
+                      {t("який продає")}
                     </span>
                     <div style={{ marginTop: "12px" }}>
                       <div style={{ width: "86%", height: "5px", borderRadius: "2.5px", background: "rgba(18,22,17,.10)", "--d": "0.75s" }} className="ax-line"></div>
                       <div style={{ width: "64%", height: "5px", borderRadius: "2.5px", background: "rgba(18,22,17,.10)", marginTop: "6px", "--d": "0.85s" }} className="ax-line"></div>
                     </div>
                     <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", marginTop: "14px", height: "26px", padding: "0 4px 0 12px", borderRadius: "13px", background: "#121611", color: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9px", fontWeight: "700", "--d": ".95s" }} className="ax-btn ax-cta">
-                      Залишити заявку
-                      <span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }}></span>
+                      {t.rich("Залишити заявку<0/>", [<span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }} />])}
                     </span>
                   </div>
                 </div>
@@ -127,19 +114,19 @@ export default function Services() {
                 <div style={{ position: "absolute", left: "50%", top: "6px", width: "40px", height: "10px", borderRadius: "6px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
                 <div style={{ padding: "26px 12px 12px" }}>
                   <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", lineHeight: "1.15", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em", "--d": ".7s" }} className="ax-text">
-                    Заявка
+                    {t("Заявка")}
                   </span>
                   <span style={{ display: "block", marginTop: "4px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8px", color: "#8b8e85", "--d": ".75s" }} className="ax-text">
-                    Відповімо за&nbsp;15 хв
+                    {t("Відповімо за\u00a015 хв")}
                   </span>
                   <div style={{ height: "22px", marginTop: "8px", borderRadius: "7px", background: "#f3f1ec", border: "1px solid #e7e3da", padding: "0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8px", lineHeight: "22px", color: "#9a9d94", "--d": ".85s" }} className="ax-field ax-field1">
-                    Імʼя
+                    {t("Імʼя")}
                   </div>
                   <div style={{ height: "22px", marginTop: "8px", borderRadius: "7px", background: "#f3f1ec", border: "1px solid #e7e3da", padding: "0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8px", lineHeight: "22px", color: "#9a9d94", "--d": ".95s" }} className="ax-field ax-field2">
-                    Телефон
+                    {t("Телефон")}
                   </div>
                   <div style={{ height: "24px", marginTop: "10px", borderRadius: "12px", background: "#D2F53F", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.5px", fontWeight: "800", lineHeight: "24px", textAlign: "center", color: "#121611", "--d": "1.05s" }} className="ax-btn ax-send">
-                    Надіслати
+                    {t("Надіслати")}
                   </div>
                 </div>
               </div>
@@ -152,17 +139,17 @@ export default function Services() {
               </span>
               <span>
                 <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12px", lineHeight: "1.15", fontWeight: "800", color: "#ffffff", letterSpacing: "-0.02em" }}>
-                  Нова заявка
+                  {t("Нова заявка")}
                 </span>
                 <span style={{ display: "block", fontSize: "10px", fontWeight: "500", color: "#c9ccc4" }}>
-                  щойно · з&nbsp;реклами
+                  {t("щойно · з\u00a0реклами")}
                 </span>
               </span>
             </div>
           </div>
         </div>
         <div className="svc-card svc-span5" style={{ gridColumn: "span 5", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
-          <a href="#contact" className="svc-link" data-topic="corporate" data-service={"Лендінг або\u00a0сайт"} aria-label="Корпоративні сайти — обговорити проєкт"></a>
+          <a href="#contact" className="svc-link" data-topic="corporate" data-service={t("Лендінг або\u00a0сайт")} aria-label={t("Корпоративні сайти — обговорити проєкт")}></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -174,14 +161,10 @@ export default function Services() {
               </span>
             </div>
             <h3 style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "28px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
-              Корпоративні сайти
+              {t("Корпоративні сайти")}
             </h3>
             <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
-              Сайти компаній із&nbsp;CMS, <br className="only-phone" />блогом і&nbsp;SEO-основою,{" "}
-              <b style={{ fontWeight: "700", color: "#ffffff" }}>
-                які легко вести самостійно
-              </b>
-              .
+              {t.rich("Сайти компаній із\u00a0CMS, <0/>блогом і\u00a0SEO-основою, <1>які легко вести самостійно</1>.", [<br className="only-phone" />, <b style={{ fontWeight: "700", color: "#ffffff" }} />])}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
@@ -214,22 +197,22 @@ export default function Services() {
                     </span>
                     <span style={{ display: "flex", gap: "9px" }}>
                       <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", fontWeight: "600", color: "#55584f" }}>
-                        Про нас
+                        {t("Про нас")}
                       </span>
                       <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", fontWeight: "600", color: "#55584f" }}>
-                        Послуги
+                        {t("Послуги")}
                       </span>
                       <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", fontWeight: "600", color: "#55584f" }}>
-                        Блог
+                        {t("Блог")}
                       </span>
                       <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", fontWeight: "600", color: "#55584f" }}>
-                        Контакти
+                        {t("Контакти")}
                       </span>
                     </span>
                   </div>
                   <div style={{ marginTop: "12px", height: "54px", borderRadius: "10px", background: "linear-gradient(120deg, #E6E8DF, #f3efe9)", padding: "10px 12px", boxSizing: "border-box", "--d": ".55s" }} className="ax-block">
                     <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "11px", lineHeight: "1.15", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em" }}>
-                      Надійний партнер для&nbsp;бізнесу
+                      {t("Надійний партнер для\u00a0бізнесу")}
                     </span>
                     <div style={{ width: "50%", height: "4px", borderRadius: "2.0px", background: "rgba(18,22,17,.10)", marginTop: "7px" }}></div>
                   </div>
@@ -258,13 +241,13 @@ export default function Services() {
                 </svg>
               </span>
               <span style={{ fontSize: "11px", fontWeight: "700", color: "#121611" }}>
-                Зміни збережено в&nbsp;CMS
+                {t("Зміни збережено в\u00a0CMS")}
               </span>
             </div>
           </div>
         </div>
         <div className="svc-card svc-span5" style={{ gridColumn: "span 5", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, #DDF85E 0%, #D2F53F 60%, #c4ea2c 100%)", border: "1px solid rgba(255,255,255,.55)", boxShadow: "0 1px 0 rgba(255,255,255,.6) inset, 0 0 60px rgba(210,245,63,.25), 0 24px 48px rgba(0,0,0,.30)", display: "flex", flexDirection: "column" }}>
-          <a href="#contact" className="svc-link" data-topic="webapp" data-service={"UI/UX"} aria-label="UI/UX для вебсервісів — обговорити проєкт"></a>
+          <a href="#contact" className="svc-link" data-topic="webapp" data-service={"UI/UX"} aria-label={t("UI/UX для вебсервісів — обговорити проєкт")}></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -276,14 +259,10 @@ export default function Services() {
               </span>
             </div>
             <h3 style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "28px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
-              UI/UX для&nbsp;вебсервісів
+              {t("UI/UX для\u00a0вебсервісів")}
             </h3>
             <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#2a2f22" }}>
-              Проєктуємо кабінети, <br className="only-phone" />дашборди й&nbsp;складні форми та&nbsp;
-              <b style={{ fontWeight: "700", color: "#121611" }}>
-                втілюємо їх&nbsp;у&nbsp;код
-              </b>
-              .
+              {t.rich("Проєктуємо кабінети, <0/>дашборди й\u00a0складні форми та\u00a0<1>втілюємо їх\u00a0у\u00a0код</1>.", [<br className="only-phone" />, <b style={{ fontWeight: "700", color: "#121611" }} />])}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(18,22,17,.08)", color: "#121611" }}>
@@ -293,7 +272,7 @@ export default function Services() {
                 CRM
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(18,22,17,.08)", color: "#121611" }}>
-                дашборди
+                {t("дашборди")}
               </span>
             </div>
           </div>
@@ -331,7 +310,7 @@ export default function Services() {
                     <div style={{ display: "flex", gap: "7px" }}>
                       <div style={{ flex: "1", borderRadius: "8px", background: "#f6f4ef", padding: "7px 9px", "--d": "0.70s" }} className="ax-tile">
                         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", color: "#8b8e85" }}>
-                          Клієнти
+                          {t("Клієнти")}
                         </span>
                         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em" }} className="ax-num">
                           1 248
@@ -339,7 +318,7 @@ export default function Services() {
                       </div>
                       <div style={{ flex: "1", borderRadius: "8px", background: "#f6f4ef", padding: "7px 9px", "--d": "0.80s" }} className="ax-tile">
                         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", color: "#8b8e85" }}>
-                          Угоди
+                          {t("Угоди")}
                         </span>
                         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em" }} className="ax-num">
                           86
@@ -347,7 +326,7 @@ export default function Services() {
                       </div>
                       <div style={{ flex: "1", borderRadius: "8px", background: "#f6f4ef", padding: "7px 9px", "--d": "0.90s" }} className="ax-tile">
                         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", color: "#8b8e85" }}>
-                          Задачі
+                          {t("Задачі")}
                         </span>
                         <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em" }} className="ax-num">
                           24
@@ -372,7 +351,7 @@ export default function Services() {
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
-          <a href="#contact" className="svc-link" data-topic="mobile" data-service={"Мобільний застосунок"} aria-label="Мобільні застосунки — обговорити проєкт"></a>
+          <a href="#contact" className="svc-link" data-topic="mobile" data-service={t("Мобільний застосунок")} aria-label={t("Мобільні застосунки — обговорити проєкт")}></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -384,15 +363,10 @@ export default function Services() {
               </span>
             </div>
             <h3 style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "28px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
-              Мобільні застосунки
+              {t("Мобільні застосунки")}
             </h3>
             <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
-              Застосунки для&nbsp;iOS та&nbsp;Android:{" "}
-              <br className="only-phone" />
-              <b style={{ fontWeight: "700", color: "#ffffff" }}>
-                від макетів до&nbsp;релізу в&nbsp;магазинах
-              </b>
-              .
+              {t.rich("Застосунки для\u00a0iOS та\u00a0Android: <0/><1>від макетів до\u00a0релізу в\u00a0магазинах</1>.", [<br className="only-phone" />, <b style={{ fontWeight: "700", color: "#ffffff" }} />])}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
@@ -410,7 +384,7 @@ export default function Services() {
                 <div style={{ position: "absolute", left: "50%", top: "6px", width: "40px", height: "10px", borderRadius: "6px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
                 <div style={{ padding: "24px 10px 10px" }} className="ax-scroll">
                   <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "11px", lineHeight: "1.15", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em", "--d": "0.65s" }} className="ax-text">
-                    Мій план
+                    {t("Мій план")}
                   </span>
                   <div style={{ height: "52px", marginTop: "8px", borderRadius: "12px", background: "linear-gradient(135deg, #D2F53F, #b8e02a)", "--d": "0.75s" }} className="ax-block"></div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "7px", "--d": "0.90s" }} className="ax-row">
@@ -429,7 +403,7 @@ export default function Services() {
                 <div style={{ position: "absolute", left: "50%", top: "6px", width: "40px", height: "10px", borderRadius: "6px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
                 <div style={{ padding: "24px 10px 10px" }} className="ax-scroll">
                   <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "11px", lineHeight: "1.15", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em", "--d": "0.80s" }} className="ax-text">
-                    Сьогодні
+                    {t("Сьогодні")}
                   </span>
                   <div style={{ height: "52px", marginTop: "8px", borderRadius: "12px", background: "linear-gradient(135deg, #141a14, #3b4436)", "--d": "0.90s" }} className="ax-block"></div>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "7px", "--d": "1.05s" }} className="ax-row">
@@ -447,7 +421,7 @@ export default function Services() {
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
-          <a href="#contact" className="svc-link" data-topic="redesign" data-service={"Редизайн"} aria-label="Редизайн — обговорити проєкт"></a>
+          <a href="#contact" className="svc-link" data-topic="redesign" data-service={t("Редизайн")} aria-label={t("Редизайн — обговорити проєкт")}></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -459,21 +433,17 @@ export default function Services() {
               </span>
             </div>
             <h3 style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "28px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
-              Редизайн
+              {t("Редизайн")}
             </h3>
             <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
-              Оновлюємо інтерфейс, який уже працює, але втрачає користувачів, і&nbsp;
-              <b style={{ fontWeight: "700", color: "#ffffff" }}>
-                самі впроваджуємо його в&nbsp;код
-              </b>
-              .
+              {t.rich("Оновлюємо інтерфейс, який уже працює, але втрачає користувачів, і\u00a0<0>самі впроваджуємо його в\u00a0код</0>.", [<b style={{ fontWeight: "700", color: "#ffffff" }} />])}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                UX-аналіз
+                {t("UX-аналіз")}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                без простою
+                {t("без простою")}
               </span>
             </div>
           </div>
@@ -494,7 +464,7 @@ export default function Services() {
                 </div>
                 <div style={{ position: "absolute", inset: "0 0 0 50%", padding: "12px 12px 12px 18px", background: "#ffffff", "--d": ".7s" }} className="ax-after">
                   <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10px", lineHeight: "1.15", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em", "--d": "1.00s" }} className="ax-text">
-                    Новий інтерфейс
+                    {t("Новий інтерфейс")}
                   </span>
                   <div style={{ height: "40px", marginTop: "7px", borderRadius: "10px", background: "linear-gradient(135deg, #D2F53F, #e9f7a6)", "--d": "1.10s" }} className="ax-block"></div>
                   <div style={{ display: "flex", gap: "5px", marginTop: "7px", "--d": "1.20s" }} className="ax-block">
@@ -507,17 +477,17 @@ export default function Services() {
                   ⇆
                 </div>
                 <span style={{ position: "absolute", zIndex: "5", top: "8px", left: "8px", padding: "3px 8px", borderRadius: "7px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9px", fontWeight: "800", background: "rgba(18,22,17,.55)", color: "#fff", "--d": ".5s" }} className="ax-label">
-                  До
+                  {t("До")}
                 </span>
                 <span style={{ position: "absolute", zIndex: "5", top: "8px", right: "8px", padding: "3px 8px", borderRadius: "7px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9px", fontWeight: "800", background: "#121611", color: "#D2F53F", "--d": "1.3s" }} className="ax-label">
-                  Після
+                  {t("Після")}
                 </span>
               </div>
             </div>
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
-          <a href="#contact" className="svc-link" data-topic="audit" data-service={"Аудит і\u00a0брендинг"} aria-label="Аудит і брендинг — обговорити проєкт"></a>
+          <a href="#contact" className="svc-link" data-topic="audit" data-service={t("Аудит і\u00a0брендинг")} aria-label={t("Аудит і брендинг — обговорити проєкт")}></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -529,20 +499,17 @@ export default function Services() {
               </span>
             </div>
             <h3 style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "28px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
-              Аудит і&nbsp;брендинг
+              {t("Аудит і\u00a0брендинг")}
             </h3>
             <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
-              <b style={{ fontWeight: "700", color: "#ffffff" }}>
-                Знаходимо слабкі місця продукту
-              </b>
-              {" "}й&nbsp;оформлюємо впізнаваний вигляд.
+              {t.rich("<0>Знаходимо слабкі місця продукту</0> й\u00a0оформлюємо впізнаваний вигляд.", [<b style={{ fontWeight: "700", color: "#ffffff" }} />])}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                UX-аудит
+                {t("UX-аудит")}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                айдентика
+                {t("айдентика")}
               </span>
             </div>
           </div>
@@ -604,26 +571,16 @@ export default function Services() {
             </span>
             <div>
               <b className="svc-cta-title" style={{ display: "block", marginBottom: "10px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30px", lineHeight: "1.15", fontWeight: "800", letterSpacing: "-0.03em", color: "#ffffff" }}>
-                Не&nbsp;знайшли свою задачу?
+                {t("Не\u00a0знайшли свою задачу?")}
               </b>
               <span style={{ fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "17px", lineHeight: "27px", fontWeight: "500", color: "#b9bdb3" }}>
-                Розкажіть ідею на&nbsp;
-                <b style={{ color: "#ffffff" }}>
-                  безкоштовній консультації
-                </b>
-                &nbsp;— підберемо формат,{" "}
-                <br />
-                а&nbsp;за&nbsp;24&nbsp;години покажемо{" "}
-                <b style={{ color: "#ffffff" }}>
-                  клікабельний прототип
-                </b>
-                .
+                {t.rich("Розкажіть ідею на\u00a0<0>безкоштовній консультації</0>\u00a0— підберемо формат, <1/>а\u00a0за\u00a024\u00a0години покажемо <2>клікабельний прототип</2>.", [<b style={{ color: "#ffffff" }} />, <br />, <b style={{ color: "#ffffff" }} />])}
               </span>
             </div>
           </div>
           <a className="btn-xl is-lime" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "68px", boxSizing: "border-box", padding: "0 9.0px 0 34px", borderRadius: "999px", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "21px", fontWeight: "600", whiteSpace: "nowrap", background: "#D2F53F", color: "#121611" }}>
             <span>
-              Обговорити проєкт
+              {t("Обговорити проєкт")}
             </span>
             <span aria-hidden="true" style={{ flex: "none", width: "50px", height: "50px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "#121611", color: "#ffffff" }}>
               <svg fill="none" height="21" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.4" style={{ display: "block" }} viewBox="0 0 24 24" width="21">

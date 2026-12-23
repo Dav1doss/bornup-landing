@@ -1,0 +1,81 @@
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
+
+/**
+ * Three languages. The Ukrainian text in the components is the source and the key:
+ * t("Наші послуги") returns it as is on the Ukrainian site and looks up i18n/<lang>.json on the others.
+ * A whole sentence is one key. Inline elements are numbered: t.rich("Ми <0>поруч</0>", [<b />]).
+ */
+export type Lang = "uk" | "ru" | "en";
+export type Dict = Record<string, string>;
+export const LANGS: { code: Lang; short: string; name: string; locale: string }[] = [
+  { code: "uk", short: "UA", name: "Українська", locale: "uk_UA" },
+  { code: "ru", short: "RU", name: "Русский", locale: "ru_UA" },
+  { code: "en", short: "EN", name: "English", locale: "en_US" },
+];
+
+export type T = {
+  (text: string, vars?: Record<string, string | number>): string;
+  rich: (text: string, slots: ReactNode[]) => ReactNode;
+  /** The same page in the current language: "/#faq" → "/en#faq". */
+  href: (path: string) => string;
+  lang: Lang;
+};
+
+/** Dictionary keys have plain spaces and hyphens, so typography in the source does not matter. */
+export const keyOf = (s: string) => s.replace(/\u00a0/g, " ").replace(/\u2011/g, "-");
+
+export function localePath(path: string, lang: Lang) {
+  if (lang === "uk" || !path.startsWith("/")) return path;
+  return `/${lang}${path === "/" || path.startsWith("/#") ? path.slice(1) : path}`;
+}
+
+/** Language of an address: "/en/privacy" → "en". */
+export const langOf = (path: string): Lang => (path.match(/^\/(ru|en)(?=\/|$)/)?.[1] as Lang) ?? "uk";
+
+/** Keeps short words with the next one and dashes with the previous one. */
+function typo(s: string, lang: Lang) {
+  const short = lang === "ru" ? /(^|[\s\u00a0(«>])([а-яё]{1,2}) (?=\S)/gi : /(^|[\s\u00a0(“>])(a|I) (?=\S)/g;
+  return s.replace(short, "$1$2\u00a0").replace(short, "$1$2\u00a0").replace(/ —/g, "\u00a0—").replace(/(\d) (?=[а-яёa-z])/gi, "$1\u00a0");
+}
+
+function render(s: string, slots: ReactNode[]): ReactNode {
+  const out: ReactNode[] = [];
+  let i = 0;
+  while (i < s.length) {
+    const m = /<(\d+)(\/?)>/.exec(s.slice(i));
+    if (!m) {
+      out.push(s.slice(i));
+      break;
+    }
+    if (m.index) out.push(s.slice(i, i + m.index));
+    i += m.index + m[0].length;
+    const slot = slots[Number(m[1])];
+    if (m[2]) {
+      out.push(isValidElement(slot) ? cloneElement(slot, { key: out.length }) : slot);
+      continue;
+    }
+    const close = `</${m[1]}>`;
+    const end = s.indexOf(close, i);
+    out.push(cloneElement(slot as ReactElement, { key: out.length }, render(s.slice(i, end), slots)));
+    i = end + close.length;
+  }
+  return out.length === 1 ? out[0] : out;
+}
+
+export function makeT(lang: Lang, dict: Dict): T {
+  const get = (text: string) => {
+    if (lang === "uk") return text;
+    const hit = dict[keyOf(text)];
+    if (hit !== undefined) return typo(hit, lang);
+    if (/[А-Яа-яіїєґ]/i.test(text)) console.error(`[i18n] ${lang}: no translation for "${text}"`);
+    return text;
+  };
+  const t = ((text, vars) => {
+    const s = get(text);
+    return vars ? s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k])) : s;
+  }) as T;
+  t.rich = (text, slots) => render(get(text), slots);
+  t.href = (path) => localePath(path, lang);
+  t.lang = lang;
+  return t;
+}

@@ -1,3 +1,4 @@
+import type { T } from "@/lib/i18n";
 import type { ReactNode } from "react";
 
 const Arrow = () => (
@@ -16,12 +17,14 @@ export const QUICK_LINKS: [string, string][] = [
 
 /** Dark plate with a big code made of type and 3D objects. Used by 404 and 500. */
 export default function StatusScreen({
+  t,
   code,
   title,
   text,
   actions,
   links = true,
 }: {
+  t: T;
   code: "404" | "500";
   title: ReactNode;
   text: ReactNode;
@@ -36,7 +39,7 @@ export default function StatusScreen({
       <img className="st__deco st__deco--cube hero-float is-late" src="/img/glass-cube.webp" alt="" aria-hidden="true" />
 
       <div className="st__body">
-        <p className="st__code" aria-label={`Помилка ${code}`}>
+        <p className="st__code" aria-label={t("Помилка {code}", { code })}>
           <span aria-hidden="true">{code[0]}</span>
           <img src={code === "404" ? "/img/sphere.webp" : "/img/ivory-cube.webp"} alt="" aria-hidden="true" className="st__zero" />
           <span aria-hidden="true">{code[2]}</span>
@@ -45,11 +48,11 @@ export default function StatusScreen({
         <p className="st__text">{text}</p>
         <div className="st__actions">{actions}</div>
         {links && (
-          <nav className="st__links" aria-label="Корисні розділи">
-            <span>Можливо, ви шукали:</span>
+          <nav className="st__links" aria-label={t("Корисні розділи")}>
+            <span>{t("Можливо, ви шукали:")}</span>
             {QUICK_LINKS.map(([href, label]) => (
-              <a key={href} href={href} className="st__chip">
-                {label}
+              <a key={href} href={t.href(href)} className="st__chip">
+                {t(label)}
               </a>
             ))}
           </nav>
@@ -72,7 +75,7 @@ export function PillLink({ href, children, tone = "lime" }: { href: string; chil
       <span>{children}</span>
       {tone === "lime" && (
         <span className="btn-dot" aria-hidden="true">
-          {href === "/" && <Home />}
+          {/^\/(ru|en)?$/.test(href) && <Home />}
           <Arrow />
         </span>
       )}

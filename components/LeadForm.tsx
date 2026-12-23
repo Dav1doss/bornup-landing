@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LangProvider";
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 
 export const SERVICES = [
@@ -99,6 +100,7 @@ type Status = "idle" | "sending" | "sent" | "error";
 type Errors = { services?: string; name?: string; phone?: string; consent?: string };
 
 export default function LeadForm({ align = "left", source }: { align?: "left" | "center"; source: string; note?: boolean }) {
+  const t = useT();
   const uid = useId();
   const [services, setServices] = useState<string[]>([]) // nothing is chosen until the visitor picks a chip;
   const [consent, setConsent] = useState(true);
@@ -113,7 +115,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
   const [query, setQuery] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
   const q = query.trim().toLowerCase().replace(/^\+/, "");
-  const list = q ? COUNTRIES.filter((c) => c.name.toLowerCase().includes(q) || c.dial.slice(1).startsWith(q)) : COUNTRIES;
+  const list = q ? COUNTRIES.filter((c) => t(c.name).toLowerCase().includes(q) || c.dial.slice(1).startsWith(q)) : COUNTRIES;
   const phoneRef = useRef<HTMLInputElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
   const ccRef = useRef<HTMLDivElement>(null);
@@ -177,11 +179,11 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const errs: Errors = {};
-    if (!services.length) errs.services = "Оберіть, що потрібно зробити";
-    if (!name.trim()) errs.name = "Як до вас звертатися?";
-    if (!phoneDigits) errs.phone = "Вкажіть номер телефону";
-    else if (!phoneOk) errs.phone = "Номер закороткий";
-    if (!consent) errs.consent = "Потрібна згода на обробку даних";
+    if (!services.length) errs.services = t("Оберіть, що потрібно зробити");
+    if (!name.trim()) errs.name = t("Як до вас звертатися?");
+    if (!phoneDigits) errs.phone = t("Вкажіть номер телефону");
+    else if (!phoneOk) errs.phone = t("Номер закороткий");
+    if (!consent) errs.consent = t("Потрібна згода на обробку даних");
     setErrors(errs);
     if (Object.keys(errs).length) {
       // The chips sit at the top of the form, so on phones they can be off screen.
@@ -204,6 +206,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
           email: String(fd.get("email") || "").trim(),
           services: services.map((s) => s.replace(/\u00a0/g, " ")),
           source,
+          lang: t.lang,
           trap: String(fd.get("lf_trap") || ""), // honeypot
         }),
       });
@@ -211,7 +214,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
       setStatus("sent");
     } catch {
       setStatus("error");
-      setSendError("Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram.");
+      setSendError(t("Не вдалося надіслати. Спробуйте ще раз або напишіть нам у Telegram."));
     }
   }
 
@@ -221,20 +224,20 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
         <span className="lf-done__icon">
           <Check size={28} />
         </span>
-        <p className="lf-done__title">Дякуємо, заявку отримали!</p>
-        <p className="lf-done__text">Звʼяжемося з&nbsp;вами протягом робочого дня.</p>
+        <p className="lf-done__title">{t("Дякуємо, заявку отримали!")}</p>
+        <p className="lf-done__text">{t("Звʼяжемося з\u00a0вами протягом робочого дня.")}</p>
       </div>
     );
   }
 
   return (
     <form onSubmit={submit} noValidate className={`lf${align === "center" ? " lf--center" : ""}`}>
-      <span className="lf-label lf-label--group">Що&nbsp;потрібно<i>*</i></span>
+      <span className="lf-label lf-label--group">{t.rich("Що\u00a0потрібно<0>*</0>", [<i />])}</span>
       <div
         ref={chipsRef}
         className={`lf-chips${errors.services ? " is-error" : ""}`}
         role="radiogroup"
-        aria-label="Що потрібно"
+        aria-label={t("Що потрібно")}
         aria-required="true"
         aria-invalid={!!errors.services}
         aria-describedby={errors.services ? `lf-services-${uid}` : undefined}
@@ -242,7 +245,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
         {SERVICES.map((s) => (
           <button type="button" key={s} data-chip={s} onClick={() => toggle(s)} role="radio" aria-checked={services.includes(s)} className={`lf-chip${services.includes(s) ? " is-on" : ""}`}>
             {/* phones have room for the short name only */}
-            {s === SERVICES[5] ? <><span className="not-phone">{s}</span><span className="only-phone">Брендинг</span></> : s}
+            {s === SERVICES[5] ? <><span className="not-phone">{t(s)}</span><span className="only-phone">{t("Брендинг")}</span></> : t(s)}
           </button>
         ))}
       </div>
@@ -255,14 +258,14 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
       <div className="lead-2col lf-row">
         <div className={`lf-field${errors.name ? " is-error" : ""}`}>
           <label className="lf-label" htmlFor={`lf-name-${uid}`}>
-            Імʼя<i>*</i>
+            {t.rich("Імʼя<0>*</0>", [<i />])}
           </label>
           <div className="lf-box">
             <input
               id={`lf-name-${uid}`}
               name="name"
               autoComplete="name"
-              placeholder="Як до вас звертатися"
+              placeholder={t("Як до вас звертатися")}
               value={name}
               onChange={(e) => {
                 setName(e.target.value);
@@ -280,7 +283,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
 
         <div className={`lf-field${errors.phone ? " is-error" : ""}${phoneOk ? " is-valid" : ""}`}>
           <label className="lf-label" htmlFor={`lf-phone-${uid}`}>
-            Телефон<i>*</i>
+            {t.rich("Телефон<0>*</0>", [<i />])}
           </label>
           <div className={`lf-box lf-box--phone${menuOpen ? " is-open" : ""}`} ref={ccRef}>
             <button
@@ -288,7 +291,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
               className="lf-cc"
               aria-haspopup="listbox"
               aria-expanded={menuOpen}
-              aria-label={`Код країни: ${country.name}, ${country.dial}`}
+              aria-label={t("Код країни: {name}, {dial}", { name: t(country.name), dial: country.dial })}
               onClick={() => {
                 setHl(COUNTRIES.indexOf(country));
                 setMenuOpen((v) => !v);
@@ -329,8 +332,8 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
                   }}
                   className="lf-menu__search"
                   type="text"
-                  placeholder="Пошук країни..."
-                  aria-label="Пошук країни"
+                  placeholder={t("Пошук країни...")}
+                  aria-label={t("Пошук країни")}
                   defaultValue=""
                   onChange={(e) => {
                     setQuery(e.target.value);
@@ -338,7 +341,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
                   }}
                   onKeyDown={onMenuKey}
                 />
-                <ul className="lf-menu__list" role="listbox" aria-label="Код країни">
+                <ul className="lf-menu__list" role="listbox" aria-label={t("Код країни")}>
                   {list.map((c, i) => (
                     <li
                       key={c.code}
@@ -352,12 +355,12 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
                       }}
                     >
                       <Flag c={c} />
-                      <span className="lf-menu__name">{c.name}</span>
+                      <span className="lf-menu__name">{t(c.name)}</span>
                       <span className="lf-menu__dial">{c.dial}</span>
                       <span className="lf-menu__radio" aria-hidden="true">{c.code === country.code && <Check size={10} />}</span>
                     </li>
                   ))}
-                  {!list.length && <li className="lf-menu__empty">Нічого не знайдено</li>}
+                  {!list.length && <li className="lf-menu__empty">{t("Нічого не знайдено")}</li>}
                 </ul>
               </div>
             )}
@@ -372,7 +375,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
 
       <div className="lf-field lf-field--email">
         <label className="lf-label" htmlFor={`lf-email-${uid}`}>
-          Email <em>(необовʼязково)</em>
+          {t.rich("Email <0>(необовʼязково)</0>", [<em />])}
         </label>
         <div className="lf-box">
           <input id={`lf-email-${uid}`} name="email" type="email" autoComplete="email" placeholder="name@company.com" />
@@ -394,7 +397,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
           <Check />
         </span>
         <span>
-          Даю згоду на&nbsp;<a href="/privacy">обробку персональних даних</a>
+          {t.rich("Даю згоду на\u00a0<0>обробку персональних даних</0>", [<a href={t.href("/privacy")} />])}
         </span>
       </label>
       {(errors.consent || sendError) && (
@@ -405,7 +408,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
 
       <div className="lf-submit">
         <button type="submit" disabled={status === "sending"} className={`btn-lime-pill${status === "sending" ? " is-loading" : ""}`}>
-          <span>{status === "sending" ? "Надсилаємо…" : "Обговорити проєкт"}</span>
+          <span>{status === "sending" ? t("Надсилаємо…") : t("Обговорити проєкт")}</span>
           <span className="btn-dot" aria-hidden="true">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7 17L17 7" />

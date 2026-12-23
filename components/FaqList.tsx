@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LangProvider";
 import { useState } from "react";
 
 const F = "'Montserrat', 'Onest', sans-serif";
@@ -42,6 +43,7 @@ const ITEMS: [string, string][] = [
 ];
 
 export default function FaqList() {
+  const t = useT();
   const [open, setOpen] = useState(0);
   return (
     <div style={{ marginTop: -12 }}>
@@ -62,7 +64,7 @@ export default function FaqList() {
             >
               <span role="heading" aria-level={3} style={{ margin: 0, fontFamily: F, fontSize: 19, fontWeight: 700, letterSpacing: "-0.015em", color: "#121611", display: "flex", gap: 16 }}>
                 <span style={{ flex: "none", width: 40, color: "#8b8e85", fontWeight: 700 }}>{String(i + 1).padStart(2, "0")}</span>
-                {q}
+                {t(q)}
               </span>
               <span className="faq-plus" style={{ flex: "none", width: 36, height: 36, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: isOpen ? "#D2F53F" : "#E6E8DF", color: "#121611", transition: "background .25s" }}>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
@@ -73,7 +75,7 @@ export default function FaqList() {
             </button>
             <div style={{ display: "grid", gridTemplateRows: isOpen ? "1fr" : "0fr", transition: "grid-template-rows .3s ease" }}>
               <div style={{ overflow: "hidden" }}>
-                <p className="faq-a" style={{ margin: "0 64px 0 84px", paddingBottom: 26, fontFamily: F, fontSize: 16, lineHeight: "26px", fontWeight: 500, color: "#55584f" }}>{bold(a)}</p>
+                <p className="faq-a" style={{ margin: "0 64px 0 84px", paddingBottom: 26, fontFamily: F, fontSize: 16, lineHeight: "26px", fontWeight: 500, color: "#55584f" }}>{bold(t(a))}</p>
               </div>
             </div>
           </div>

@@ -1,3 +1,4 @@
+import type { T } from "@/lib/i18n";
 import type { ReactNode } from "react";
 import LegalToc from "./LegalToc";
 import ServiceShell from "./ServiceShell";
@@ -5,20 +6,21 @@ import ServiceShell from "./ServiceShell";
 export type LegalSection = { id: string; title: string; body: ReactNode };
 
 /** Layout for legal pages (privacy, offer, requisites): title, lead, date, a sticky table of contents and numbered cards. */
-export default function LegalPage({ title, lead, updated, sections, toc = true, tocBar = false }: { title: string; lead: ReactNode; updated: string; sections: LegalSection[]; toc?: boolean; /** phones: contents as a sticky bar instead of the list */ tocBar?: boolean }) {
+export default function LegalPage({ t, title, lead, updated, sections, toc = true, tocBar = false, note = false }: { t: T; title: string; lead: ReactNode; updated: string; sections: LegalSection[]; toc?: boolean; /** phones: contents as a sticky bar instead of the list */ tocBar?: boolean; /** says that the translation is for convenience only */ note?: boolean }) {
   return (
-    <ServiceShell>
+    <ServiceShell t={t}>
       <article className="legal">
         <header className="legal__head">
           <h1 className="legal__title">{title}</h1>
           <p className="legal__lead">{lead}</p>
-          <p className="legal__date">Оновлено {updated}</p>
+          <p className="legal__date">{t.rich("Оновлено <0/>", [updated])}</p>
+          {note && t.lang !== "uk" && <p className="legal__date">{t("Це переклад для зручності. Юридичну силу має українська версія.")}</p>}
         </header>
         <div className={`legal__grid${toc ? "" : " legal__grid--single"}${tocBar ? " legal__grid--bar" : ""}`}>
           {tocBar && <LegalToc items={sections.map(({ id, title }) => ({ id, title }))} />}
           {toc && (
-            <nav className="legal__toc" aria-label="Зміст">
-              <p>Зміст</p>
+            <nav className="legal__toc" aria-label={t("Зміст")}>
+              <p>{t("Зміст")}</p>
               <ol>
                 {sections.map((s) => (
                   <li key={s.id}>

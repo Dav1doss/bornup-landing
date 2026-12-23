@@ -1,7 +1,8 @@
+import type { T } from "@/lib/i18n";
 import type { ReactNode } from "react";
 
 /** Case pictures (720×460, drawn with HTML). Used by the rows in «Кейси», the phone stories and the phone case page. */
-export const COVERS: Record<string, ReactNode> = {
+export const covers = (t: T): Record<string, ReactNode> => ({
   aroma: (
     <div style={{ position: "relative", height: "460px", borderRadius: "26px", overflow: "hidden", background: "linear-gradient(135deg, #3d2b22, #9a6a46)" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", background: "radial-gradient(60% 80% at 15% 0%, rgba(255,255,255,.24), rgba(255,255,255,0) 60%)" }}></div>
@@ -25,24 +26,23 @@ export const COVERS: Record<string, ReactNode> = {
               </span>
               <span style={{ display: "flex", gap: "13px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.1px", fontWeight: "600", color: "rgba(255,255,255,.75)" }}>
                 <span>
-                  Каталог
+                  {t("Каталог")}
                 </span>
                 <span>
-                  Про нас
+                  {t("Про нас")}
                 </span>
                 <span>
-                  Контакти
+                  {t("Контакти")}
                 </span>
               </span>
             </div>
             <div style={{ marginTop: "31px", maxWidth: "58%", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30.6px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em", color: "#fff" }}>
-              Кава, яку хочеться замовити
+              {t("Кава, яку хочеться замовити")}
             </div>
             <div style={{ marginTop: "11px", width: "46%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
             <div style={{ marginTop: "5px", width: "34%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.25)" }}></div>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", marginTop: "16px", height: "29px", padding: "0 4px 0 13px", borderRadius: "14px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9.5px", fontWeight: "800", color: "#3d2b22" }}>
-              Дізнатися більше
-              <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }}></span>
+              {t.rich("Дізнатися більше<0/>", [<span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }} />])}
             </span>
           </div>
           <div style={{ position: "absolute", right: "23px", top: "58px", bottom: "20px", width: "30%", borderRadius: "14px", background: "rgba(255,255,255,.16)", border: "1px solid rgba(255,255,255,.3)", backdropFilter: "blur(6px)", padding: "11px", boxSizing: "border-box" }}>
@@ -63,7 +63,7 @@ export const COVERS: Record<string, ReactNode> = {
           </div>
           <div style={{ padding: "11px 11px 0" }}>
             <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10.1px", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-              Ефіопія Ґуджі
+              {t("Ефіопія Ґуджі")}
             </span>
             <span style={{ display: "block", marginTop: "2px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "600", color: "#8b8e85" }}>
               420 ₴
@@ -71,7 +71,7 @@ export const COVERS: Record<string, ReactNode> = {
             <div style={{ marginTop: "8px", width: "80%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
             <div style={{ marginTop: "5px", width: "56%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
             <div style={{ marginTop: "12px", height: "27px", borderRadius: "13px", background: "#D2F53F", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", fontWeight: "800", lineHeight: "27px", textAlign: "center", color: "#121611" }}>
-              В кошик
+              {t("В кошик")}
             </div>
           </div>
         </div>
@@ -101,24 +101,23 @@ export const COVERS: Record<string, ReactNode> = {
               </span>
               <span style={{ display: "flex", gap: "13px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.1px", fontWeight: "600", color: "rgba(255,255,255,.75)" }}>
                 <span>
-                  Каталог
+                  {t("Каталог")}
                 </span>
                 <span>
-                  Про нас
+                  {t("Про нас")}
                 </span>
                 <span>
-                  Контакти
+                  {t("Контакти")}
                 </span>
               </span>
             </div>
             <div style={{ marginTop: "31px", maxWidth: "58%", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30.6px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em", color: "#fff" }}>
-              Запис до лікаря за 30 секунд
+              {t("Запис до лікаря за 30 секунд")}
             </div>
             <div style={{ marginTop: "11px", width: "46%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
             <div style={{ marginTop: "5px", width: "34%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.25)" }}></div>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", marginTop: "16px", height: "29px", padding: "0 4px 0 13px", borderRadius: "14px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9.5px", fontWeight: "800", color: "#1f4b5a" }}>
-              Дізнатися більше
-              <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }}></span>
+              {t.rich("Дізнатися більше<0/>", [<span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }} />])}
             </span>
           </div>
           <div style={{ position: "absolute", right: "23px", top: "58px", bottom: "20px", width: "30%", borderRadius: "14px", background: "rgba(255,255,255,.16)", border: "1px solid rgba(255,255,255,.3)", backdropFilter: "blur(6px)", padding: "11px", boxSizing: "border-box" }}>
@@ -139,15 +138,15 @@ export const COVERS: Record<string, ReactNode> = {
           </div>
           <div style={{ padding: "11px 11px 0" }}>
             <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10.1px", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-              Кардіолог
+              {t("Кардіолог")}
             </span>
             <span style={{ display: "block", marginTop: "2px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "600", color: "#8b8e85" }}>
-              Сьогодні · 14:30
+              {t("Сьогодні · 14:30")}
             </span>
             <div style={{ marginTop: "8px", width: "80%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
             <div style={{ marginTop: "5px", width: "56%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
             <div style={{ marginTop: "12px", height: "27px", borderRadius: "13px", background: "#D2F53F", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", fontWeight: "800", lineHeight: "27px", textAlign: "center", color: "#121611" }}>
-              Записатися
+              {t("Записатися")}
             </div>
           </div>
         </div>
@@ -177,24 +176,23 @@ export const COVERS: Record<string, ReactNode> = {
               </span>
               <span style={{ display: "flex", gap: "13px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.1px", fontWeight: "600", color: "rgba(255,255,255,.75)" }}>
                 <span>
-                  Каталог
+                  {t("Каталог")}
                 </span>
                 <span>
-                  Про нас
+                  {t("Про нас")}
                 </span>
                 <span>
-                  Контакти
+                  {t("Контакти")}
                 </span>
               </span>
             </div>
             <div style={{ marginTop: "31px", maxWidth: "58%", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30.6px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em", color: "#fff" }}>
-              Облік без хаосу
+              {t("Облік без хаосу")}
             </div>
             <div style={{ marginTop: "11px", width: "46%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
             <div style={{ marginTop: "5px", width: "34%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.25)" }}></div>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", marginTop: "16px", height: "29px", padding: "0 4px 0 13px", borderRadius: "14px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9.5px", fontWeight: "800", color: "#2b2a6b" }}>
-              Дізнатися більше
-              <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }}></span>
+              {t.rich("Дізнатися більше<0/>", [<span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }} />])}
             </span>
           </div>
           <div style={{ position: "absolute", right: "23px", top: "58px", bottom: "20px", width: "30%", borderRadius: "14px", background: "rgba(255,255,255,.16)", border: "1px solid rgba(255,255,255,.3)", backdropFilter: "blur(6px)", padding: "11px", boxSizing: "border-box" }}>
@@ -215,15 +213,15 @@ export const COVERS: Record<string, ReactNode> = {
           </div>
           <div style={{ padding: "11px 11px 0" }}>
             <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10.1px", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-              Угоди
+              {t("Угоди")}
             </span>
             <span style={{ display: "block", marginTop: "2px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "600", color: "#8b8e85" }}>
-              86 активних
+              {t("86 активних")}
             </span>
             <div style={{ marginTop: "8px", width: "80%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
             <div style={{ marginTop: "5px", width: "56%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
             <div style={{ marginTop: "12px", height: "27px", borderRadius: "13px", background: "#D2F53F", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", fontWeight: "800", lineHeight: "27px", textAlign: "center", color: "#121611" }}>
-              Відкрити
+              {t("Відкрити")}
             </div>
           </div>
         </div>
@@ -253,24 +251,23 @@ export const COVERS: Record<string, ReactNode> = {
               </span>
               <span style={{ display: "flex", gap: "13px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.1px", fontWeight: "600", color: "rgba(255,255,255,.75)" }}>
                 <span>
-                  Каталог
+                  {t("Каталог")}
                 </span>
                 <span>
-                  Про нас
+                  {t("Про нас")}
                 </span>
                 <span>
-                  Контакти
+                  {t("Контакти")}
                 </span>
               </span>
             </div>
             <div style={{ marginTop: "31px", maxWidth: "58%", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30.6px", lineHeight: "1.06", fontWeight: "800", letterSpacing: "-0.035em", color: "#fff" }}>
-              Англійська для карʼєри
+              {t("Англійська для карʼєри")}
             </div>
             <div style={{ marginTop: "11px", width: "46%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.35)" }}></div>
             <div style={{ marginTop: "5px", width: "34%", height: "4.5px", borderRadius: "3px", background: "rgba(255,255,255,.25)" }}></div>
             <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", marginTop: "16px", height: "29px", padding: "0 4px 0 13px", borderRadius: "14px", background: "#fff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9.5px", fontWeight: "800", color: "#7a2e3a" }}>
-              Дізнатися більше
-              <span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }}></span>
+              {t.rich("Дізнатися більше<0/>", [<span style={{ width: "20px", height: "20px", borderRadius: "50%", background: "#D2F53F", display: "inline-block" }} />])}
             </span>
           </div>
           <div style={{ position: "absolute", right: "23px", top: "58px", bottom: "20px", width: "30%", borderRadius: "14px", background: "rgba(255,255,255,.16)", border: "1px solid rgba(255,255,255,.3)", backdropFilter: "blur(6px)", padding: "11px", boxSizing: "border-box" }}>
@@ -291,19 +288,19 @@ export const COVERS: Record<string, ReactNode> = {
           </div>
           <div style={{ padding: "11px 11px 0" }}>
             <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10.1px", fontWeight: "800", letterSpacing: "-0.02em", color: "#121611" }}>
-              Пробний урок
+              {t("Пробний урок")}
             </span>
             <span style={{ display: "block", marginTop: "2px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.8px", fontWeight: "600", color: "#8b8e85" }}>
-              Безкоштовно
+              {t("Безкоштовно")}
             </span>
             <div style={{ marginTop: "8px", width: "80%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
             <div style={{ marginTop: "5px", width: "56%", height: "3.9px", borderRadius: "3px", background: "#ece9e2" }}></div>
             <div style={{ marginTop: "12px", height: "27px", borderRadius: "13px", background: "#D2F53F", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8.6px", fontWeight: "800", lineHeight: "27px", textAlign: "center", color: "#121611" }}>
-              Почати
+              {t("Почати")}
             </div>
           </div>
         </div>
       </div>
     </div>
   ),
-};
+});

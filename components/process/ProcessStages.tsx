@@ -1,9 +1,10 @@
 "use client";
 
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { STAGE_CARDS, STAGE_ROWS } from "./stages";
+import { useT } from "@/components/LangProvider";
+import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { stageCards, stageRows } from "./stages";
 
-const COUNT = STAGE_ROWS.length;
+const COUNT = 5;
 /** Where the pinned block sticks: just under the fixed header. */
 const PIN_TOP = 84;
 /** Scroll distance (px) spent on each stage while the section is pinned. */
@@ -121,12 +122,15 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
 
 export default function ProcessStages() {
   const { active, setActive, scrollMode } = useContext(StageCtx);
+  const t = useT();
+  const cards = useMemo(() => stageCards(t), [t]);
+  const rows = useMemo(() => stageRows(t), [t]);
   return (
     <div
       className="proc-plate"
       style={{ position: "relative", borderRadius: 30, background: "#f7f5f0", border: "1px solid #ece8df", padding: 8, overflow: "hidden" }}
     >
-      {STAGE_ROWS.map((row, i) => {
+      {rows.map((row, i) => {
         const open = i === active;
         return (
           <div key={i} className={`proc-stage${open ? " is-open" : ""}`}>
@@ -138,7 +142,7 @@ export default function ProcessStages() {
               </div>
             </div>
             <div className="proc-fold proc-fold--card" aria-hidden={!open}>
-              <div>{STAGE_CARDS[i]}</div>
+              <div>{cards[i]}</div>
             </div>
           </div>
         );

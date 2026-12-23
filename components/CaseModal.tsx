@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LangProvider";
 import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import { createPortal } from "react-dom";
 import CaseSheet from "./CaseSheet";
@@ -27,6 +28,7 @@ const ArrowUpRight = () => (
  * Phones get a page about the case instead (CaseSheet).
  */
 export default function CaseModal() {
+  const t = useT();
   const [item, setItem] = useState<CaseData | null>(null);
   const [index, setIndex] = useState(0);
   const [phone, setPhone] = useState(false);
@@ -138,7 +140,7 @@ export default function CaseModal() {
 
   if (phone)
     return createPortal(
-      <div ref={boxRef} className="cs" role="dialog" aria-modal="true" aria-label={`Кейс ${item.name}`} tabIndex={-1}>
+      <div ref={boxRef} className="cs" role="dialog" aria-modal="true" aria-label={t("Кейс {name}", { name: item.name })} tabIndex={-1}>
         <CaseSheet
           item={item}
           onClose={close}
@@ -159,26 +161,26 @@ export default function CaseModal() {
       className="cv"
       role="dialog"
       aria-modal="true"
-      aria-label={`Кейс ${item.name}: скріншоти`}
+      aria-label={t("Кейс {name}: скріншоти", { name: item.name })}
       tabIndex={-1}
       onClick={(e) => e.target === e.currentTarget && close()}
       onWheel={onWheel}
     >
       <div className="cv__tools">
-        <button type="button" className="cv__tool" aria-label="Закрити" onClick={close}>
+        <button type="button" className="cv__tool" aria-label={t("Закрити")} onClick={close}>
           <Close />
         </button>
       </div>
 
-      <button type="button" className="cv__nav cv__nav--prev" aria-label="Попередній скріншот" onClick={() => go(-1)}>
+      <button type="button" className="cv__nav cv__nav--prev" aria-label={t("Попередній скріншот")} onClick={() => go(-1)}>
         <ArrowL />
       </button>
-      <button type="button" className="cv__nav cv__nav--next" aria-label="Наступний скріншот" onClick={() => go(1)}>
+      <button type="button" className="cv__nav cv__nav--next" aria-label={t("Наступний скріншот")} onClick={() => go(1)}>
         <ArrowR />
       </button>
 
       <div className="cv__center" onClick={(e) => e.target === e.currentTarget && close()}>
-        <div className="cv__stage" aria-roledescription="карусель" onClick={(e) => e.target === e.currentTarget && close()} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        <div className="cv__stage" aria-roledescription={t("карусель")} onClick={(e) => e.target === e.currentTarget && close()} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
           {item.shots.map((s, i) => {
             let d = (i - index + count) % count;
             if (d > count / 2 || (d === count / 2 && dir < 0)) d -= count;
@@ -189,10 +191,10 @@ export default function CaseModal() {
                 key={s.src}
                 style={{ "--pos": pos } as React.CSSProperties}
                 aria-hidden={d !== 0}
-                aria-label={`${i + 1} з ${count}`}
+                aria-label={t("{n} з {total}", { n: i + 1, total: count })}
                 onClick={d === 0 ? undefined : () => go(d)}
               >
-                <img src={s.src} alt={s.alt} width={s.w} height={s.h} loading={Math.abs(d) <= 1 ? "eager" : "lazy"} decoding="async" draggable={false} />
+                <img src={s.src} alt={t(s.alt)} width={s.w} height={s.h} loading={Math.abs(d) <= 1 ? "eager" : "lazy"} decoding="async" draggable={false} />
               </div>
             );
           })}
@@ -200,16 +202,16 @@ export default function CaseModal() {
 
         <div className="cv__cta">
           <div className="cv__cta-copy">
-            <p className="cv__cta-title">Сподобався кейс?</p>
-            <p className="cv__cta-text">Обговоримо ваш проєкт на&nbsp;безкоштовній консультації</p>
+            <p className="cv__cta-title">{t("Сподобався кейс?")}</p>
+            <p className="cv__cta-text">{t("Обговоримо ваш проєкт на\u00a0безкоштовній консультації")}</p>
           </div>
           <button
             type="button"
             className="btn-lime-pill cv__cta-btn"
-            aria-label="Обговорити проєкт"
+            aria-label={t("Обговорити проєкт")}
             onClick={lead}
           >
-            <span className="cv__cta-label">Обговорити проєкт</span>
+            <span className="cv__cta-label">{t("Обговорити проєкт")}</span>
             <span className="btn-dot" aria-hidden="true"><ArrowUpRight /></span>
           </button>
         </div>

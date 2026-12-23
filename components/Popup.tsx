@@ -1,5 +1,6 @@
 "use client";
 
+import { useT } from "@/components/LangProvider";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import LeadForm from "./LeadForm";
 import { DEFAULT_COPY, POPUP_COPY } from "./popup-copy";
@@ -11,6 +12,7 @@ const Ctx = createContext<() => void>(() => {});
 export const useOpenPopup = () => useContext(Ctx);
 
 export function PopupProvider({ children }: { children: ReactNode }) {
+  const t = useT();
   const [open, setOpen] = useState(false);
   const [service, setService] = useState<string | undefined>();
   const [topic, setTopic] = useState<string | undefined>();
@@ -86,7 +88,7 @@ export function PopupProvider({ children }: { children: ReactNode }) {
           >
             <button
               type="button"
-              aria-label="Закрити"
+              aria-label={t("Закрити")}
               className="pop-close"
               onClick={() => setOpen(false)}
               style={{ position: "absolute", right: 20, top: 20, width: 40, height: 40, borderRadius: "50%", background: "rgba(255,255,255,.08)", border: "1px solid rgba(255,255,255,.16)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}
@@ -94,23 +96,23 @@ export function PopupProvider({ children }: { children: ReactNode }) {
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="2.2" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
             <h3 id="popup-title" style={{ margin: 0, fontFamily: F, fontSize: 30, lineHeight: 1.2, fontWeight: 800, letterSpacing: "-0.03em", color: "#ffffff", textAlign: "center" }}>
-              {copy.title[0]}
+              {t(copy.title[0])}
               {copy.title[1] && (
                 <>
                   {" "}
                   <br />
-                  {copy.title[1]}
+                  {t(copy.title[1])}
                 </>
               )}
             </h3>
             <p className="pop-sub" style={{ margin: "12px auto 28px", maxWidth: 512, textWrap: "balance", fontFamily: F, fontSize: 15, lineHeight: "23px", fontWeight: 500, color: "#b9bdb3", textAlign: "center" }}>
-              {copy.sub ?? (
+              {(copy.sub && t(copy.sub)) ?? (
                 <>
                   <span className="pop-sub__full">
-                    <b style={{ color: "#ffffff" }}>Безкоштовна консультація:</b> {copy.consult}. Клікабельний прототип&nbsp;— <b style={{ color: "#ffffff" }}>за&nbsp;24&nbsp;години</b>.
+                    {t.rich("<0>Безкоштовна консультація:</0> <1/>. Клікабельний прототип\u00a0— <2>за\u00a024\u00a0години</2>.", [<b style={{ color: "#ffffff" }} />, t(copy.consult), <b style={{ color: "#ffffff" }} />])}
                   </span>
                   <span className="pop-sub__short">
-                    <b style={{ color: "#ffffff" }}>Безкоштовна консультація</b> і&nbsp;прототип <b style={{ color: "#ffffff" }}>за&nbsp;24&nbsp;години</b>.
+                    {t.rich("<0>Безкоштовна консультація</0> і\u00a0прототип <1>за\u00a024\u00a0години</1>.", [<b style={{ color: "#ffffff" }} />, <b style={{ color: "#ffffff" }} />])}
                   </span>
                 </>
               )}

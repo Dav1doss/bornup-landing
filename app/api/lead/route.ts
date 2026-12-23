@@ -3,7 +3,10 @@ import nodemailer from "nodemailer";
 
 export const runtime = "nodejs";
 
-type Lead = { name?: string; phone?: string; email?: string; services?: string[]; source?: string; trap?: string };
+type Lead = { name?: string; phone?: string; email?: string; services?: string[]; source?: string; lang?: string; trap?: string };
+
+/** The lead itself always arrives in Ukrainian; this line tells which version of the site the client read. */
+const SITE_LANG: Record<string, string> = { uk: "українська", ru: "російська", en: "англійська" };
 
 const clean = (v: unknown, max = 300) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, max);
 
@@ -26,6 +29,7 @@ export async function POST(req: Request) {
     email: clean(body.email, 160),
     services: Array.isArray(body.services) ? body.services.map((s) => clean(s, 60)).slice(0, 10) : [],
     source: clean(body.source, 120),
+    lang: SITE_LANG[clean(body.lang, 5)] ?? "",
   };
   if (!lead.name || !lead.phone) {
     return NextResponse.json({ ok: false, error: "name_and_phone_required" }, { status: 422 });
@@ -41,6 +45,7 @@ export async function POST(req: Request) {
     lead.email && `Email: ${lead.email}`,
     lead.services.length ? `Що потрібно: ${lead.services.join(", ")}` : "",
     lead.source && `Звідки: ${lead.source}`,
+    lead.lang && `Мова сайту: ${lead.lang}`,
   ]
     .filter(Boolean)
     .join("\n");

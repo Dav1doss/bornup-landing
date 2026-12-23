@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/components/LangProvider";
+import LangSwitch from "@/components/LangSwitch";
 import { useEffect, useState } from "react";
 
 const LINKS: [string, string][] = [
@@ -28,6 +30,7 @@ const Arrow = ({ size = 13 }: { size?: number }) => (
 
 /** Top bar pinned to the top of the window; turns into frosted glass once the page scrolls. */
 export default function SiteHeader() {
+  const t = useT();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menuScrolled, setMenuScrolled] = useState(false); // the open menu itself is scrolled (short screens)
@@ -75,27 +78,30 @@ export default function SiteHeader() {
   return (
     <div className={`site-header${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}${open && menuScrolled ? " is-menu-scrolled" : ""}`}>
       <div className="site-header__bar">
-        <a href="/" className="site-header__logo" aria-label="BornUp — на головну" onClick={() => setOpen(false)}>
+        <a href={t.href("/")} className="site-header__logo" aria-label={t("BornUp — на головну")} onClick={() => setOpen(false)}>
           <img src={open ? "/img/logo-light.svg" : "/img/logo.svg"} alt="BornUp" />
         </a>
-        <nav className="site-header__nav" aria-label="Основне меню">
+        <nav className="site-header__nav" aria-label={t("Основне меню")}>
           {LINKS.map(([href, label]) => (
-            <a key={href} href={href} className={`nav-link${active === href ? " is-active" : ""}`} aria-current={active === href ? "true" : undefined}>
-              {label}
+            <a key={href} href={t.href(href)} className={`nav-link${active === href ? " is-active" : ""}`} aria-current={active === href ? "true" : undefined}>
+              {t(label)}
             </a>
           ))}
         </nav>
-        <a href="#contact" className="site-header__cta">
-          <span className="site-header__cta-full">Обговорити проєкт</span>
-          <span className="site-header__cta-short">Консультація</span>
-          <span className="site-header__cta-dot" aria-hidden="true">
-            <Arrow />
-          </span>
-        </a>
+        <div className="site-header__right">
+          <LangSwitch />
+          <a href="#contact" className="site-header__cta">
+            <span className="site-header__cta-full">{t("Обговорити проєкт")}</span>
+            <span className="site-header__cta-short">{t("Консультація")}</span>
+            <span className="site-header__cta-dot" aria-hidden="true">
+              <Arrow />
+            </span>
+          </a>
+        </div>
         <button
           type="button"
           className="site-header__burger"
-          aria-label={open ? "Закрити меню" : "Відкрити меню"}
+          aria-label={open ? t("Закрити меню") : t("Відкрити меню")}
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -105,17 +111,17 @@ export default function SiteHeader() {
         </button>
       </div>
       <div id="mobile-menu" className="site-header__menu" hidden={!open} onScroll={(e) => setMenuScrolled(e.currentTarget.scrollTop > 4)} onClick={(e) => e.target === e.currentTarget && setOpen(false)}>
-        <nav className="site-header__menu-card" aria-label="Мобільне меню">
+        <nav className="site-header__menu-card" aria-label={t("Мобільне меню")}>
           {[LINKS, PHONE_LINKS].map((links, k) =>
             links.map(([href, label], i) => (
-              <a key={`${k}${href}`} href={href} onClick={() => setOpen(false)} className={`${k ? "only-phone" : "not-phone"}${active === href ? " is-active" : ""}`} style={{ "--i": i } as React.CSSProperties}>
-                {label}
+              <a key={`${k}${href}`} href={t.href(href)} onClick={() => setOpen(false)} className={`${k ? "only-phone" : "not-phone"}${active === href ? " is-active" : ""}`} style={{ "--i": i } as React.CSSProperties}>
+                {t(label)}
               </a>
             )),
           )}
         </nav>
         <div className="site-header__menu-info">
-          <p className="site-header__menu-label">Пишіть нам:</p>
+          <p className="site-header__menu-label">{t("Пишіть нам:")}</p>
           <a className="site-header__menu-mail" href="mailto:hello@bornup.com">hello@bornup.com</a>
           <div className="site-header__menu-msg">
             <a href="https://t.me/bornup">
@@ -140,7 +146,7 @@ export default function SiteHeader() {
           <p className="site-header__menu-copy">© 2026 BornUp</p>
         </div>
         <a href="#contact" className="site-header__menu-cta" onClick={() => setOpen(false)}>
-          <span>Обговорити проєкт</span>
+          <span>{t("Обговорити проєкт")}</span>
           <span className="site-header__cta-dot" aria-hidden="true">
             <Arrow size={16} />
           </span>

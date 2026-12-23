@@ -1,33 +1,26 @@
+import type { T } from "@/lib/i18n";
 // Generated from the BornUp design canvas by tools/html2jsx.py, then edited by hand.
 import FaqList from "../FaqList";
 
-export default function Faq() {
+export default function Faq({ t }: { t: T }) {
   return (
     <section className="sec" id="faq" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "120px 96px", background: "transparent", overflow: "clip", isolation: "isolate" }}>
       <div className="faq-grid" style={{ display: "grid", gridTemplateColumns: "470px 1fr", gap: "72px", alignItems: "start" }}>
         <div className="faq-side" style={{ paddingTop: "16px", position: "sticky", top: "96px", alignSelf: "start" }}>
           <h2 className="h2x" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "68px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611" }}>
-            Часті запитання
+            {t("Часті запитання")}
           </h2>
           <div style={{ marginTop: "48px" }}>
             <div className="faq-aside" style={{ boxSizing: "border-box", padding: "36px", background: "rgba(255,255,255,.72)", border: "1px solid rgba(255,255,255,.95)", borderRadius: "24px", boxShadow: "0 18px 40px rgba(60,70,20,.07)", position: "sticky", top: "24px" }}>
               <h3 style={{ margin: "0 0 10px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "24px", lineHeight: "1.25", fontWeight: "800", letterSpacing: "-0.025em", color: "#121611" }}>
-                Не&nbsp;знайшли відповідь?
+                {t("Не\u00a0знайшли відповідь?")}
               </h3>
               <p style={{ margin: "0 0 28px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#55584f" }}>
-                Запишіться на&nbsp;
-                <b style={{ color: "#121611" }}>
-                  безкоштовну консультацію
-                </b>
-                ,
-                <br />
-                де ми обговоримо ваше питання
-                <br />
-                та&nbsp;підберемо найкраще рішення.
+                {t.rich("Запишіться на\u00a0<0>безкоштовну консультацію</0>,<1/>де ми обговоримо ваше питання<2/>та\u00a0підберемо найкраще рішення.", [<b style={{ color: "#121611" }} />, <br />, <br />])}
               </p>
               <a className="btn-pill btn-outline faq-cta" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "52px", boxSizing: "border-box", padding: "0 6px 0 24px", borderRadius: "999px", border: "1px solid rgba(18,22,17,.18)", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap", background: "transparent", color: "#121611" }}>
                 <span>
-                  Записатися
+                  {t("Записатися")}
                 </span>
                 <span aria-hidden="true" style={{ flex: "none", width: "36px", height: "36px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "#121611", color: "#ffffff" }}>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>

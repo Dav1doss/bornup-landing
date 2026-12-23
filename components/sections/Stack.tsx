@@ -1,3 +1,4 @@
+import type { T } from "@/lib/i18n";
 import { ICONS, TOOL_GROUPS } from "../tools-data";
 import StackStick from "../StackStick";
 
@@ -19,18 +20,16 @@ function Logo({ icon }: { icon: string | null }) {
 }
 
 /** «Стек»: the tools and technologies the studio works with, grouped. Sits between «Етапи» and «Відгуки». */
-export default function Stack() {
+export default function Stack({ t }: { t: T }) {
   return (
     <section className="sec stack" id="stack" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "120px 96px", fontFamily: F }}>
       <div className="stack__head">
         <h2 className="h2x" style={{ margin: 0, fontSize: "68px", lineHeight: 1.05, fontWeight: 800, letterSpacing: "-0.035em", color: "#121611" }}>
-          Інструменти, які&nbsp;ми
-          <br />
-          використовуємо
+          {t.rich("Інструменти, які\u00a0ми<0/>використовуємо", [<br />])}
         </h2>
         <div className="stack__side">
           <p className="stack__lead">
-            Сучасний стек і&nbsp;AI прискорюють роботу, а&nbsp;за&nbsp;якість відповідають люди.
+            {t("Сучасний стек і\u00a0AI прискорюють роботу, а\u00a0за\u00a0якість відповідають люди.")}
           </p>
         </div>
       </div>
@@ -38,14 +37,14 @@ export default function Stack() {
         {TOOL_GROUPS.map((g, i) => (
           <div key={g.id} className={`stack__card stack__card--${g.id}`} style={{ "--i": i } as React.CSSProperties}>
             <div className="stack__card-head">
-              <h3>{g.title}</h3>
-              <p>{g.text}</p>
+              <h3>{t(g.title)}</h3>
+              <p>{t(g.text)}</p>
             </div>
             <ul>
-              {g.tools.map((t) => (
-                <li key={t.name} style={{ "--brand": t.color } as React.CSSProperties}>
-                  <Logo icon={t.icon} />
-                  {t.name}
+              {g.tools.map((tool) => (
+                <li key={tool.name} style={{ "--brand": tool.color } as React.CSSProperties}>
+                  <Logo icon={tool.icon} />
+                  {tool.name}
                 </li>
               ))}
             </ul>
