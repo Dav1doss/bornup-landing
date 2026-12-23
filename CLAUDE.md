@@ -84,6 +84,6 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 ## Next steps
 
 Fill the legal details in `lib/legal.ts` and the [__] gaps in `/oferta`, real social links, final FAQ copy, set `NEXT_PUBLIC_SITE_URL` once the domain is bought.
-- Hero picture: a still picture (`public/img/cluster-*.avif|webp`); `components/HeroRing.tsx` adds only light in WebGL: the star flares, a spark flies out of it and runs along the ring. The client did not want the cubes themselves to move.
+- Hero picture: a still picture (`public/img/cluster-*.avif|webp`); `components/HeroRing.tsx` adds only light in WebGL: a spark circles the ring without a break; while it is behind the cubes the star flares, and it comes out from behind the green cube (never out of the star). The client did not want the cubes themselves to move.
 - Button arrows: the dot turns on hover (CSS); `components/ArrowFlow.tsx` then runs a gradient along any ↗ icon while the mouse stays on the button.
 - Speed: fonts are variable files in `public/fonts` (`app/fonts.css`, preloaded in `RootShell`); decorative pictures are the small `-s.webp` copies with `loading="lazy"`; browsers cache `public/img` and `public/cases` for a month, so give a changed picture a new name.

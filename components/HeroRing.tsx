@@ -3,8 +3,9 @@
 import { useEffect, useRef } from "react";
 
 /**
- * The hero picture with a spark that lives in it: the star on the lime cube flares, blinks and goes down, a spark
- * flies out of it, runs along the ring, goes behind the cubes, and the star flares again.
+ * The hero picture with a spark that circles the ring at an even speed: round the front, behind the white cube,
+ * unseen behind the others (meanwhile the star on the lime cube flares, blinks and goes down), and out again from
+ * behind the green cube, along the same line.
  * The picture is a plain, still <img>; a WebGL 2 canvas on top adds only the light, once the page has loaded.
  * No light with "reduce motion"; it stops while the hero is off screen or the tab is hidden.
  */
@@ -13,15 +14,17 @@ const srcSet = (type: string) => [640, 840, 1200].map((w) => `/img/cluster-${w}.
 const SIZES = "(max-width: 767px) 62vw, 610px";
 const W = 1200;
 const H = 1117;
-/** The way of the spark: out of the star, over the cubes to the ring, round the front, behind the white cube. */
 const STAR = [705, 487];
-const PATH = [STAR, [745, 400], [806, 316], [880, 255], [950, 224], [1030, 216], [1105, 240], [1150, 300], [1140, 370], [1085, 450], [1005, 522], [900, 603], [775, 688], [640, 757], [500, 815], [355, 865], [230, 892], [140, 885], [86, 840], [82, 775], [135, 706]];
+/** The whole ring, closed: the visible front from the green cube to the white one, then its hidden back. */
+const RING = [
+  [880, 254], [950, 226], [1030, 218], [1105, 240], [1150, 300], [1140, 370], [1085, 450], [1005, 522], [900, 603], [775, 688], [640, 757], [500, 815], [355, 865], [230, 892], [140, 885], [86, 840], [82, 775], [135, 706],
+  [215, 632], [320, 556], [440, 482], [560, 412], [680, 346], [785, 294],
+];
 const TAIL = 12;
-/** Seconds: the flight, then the star flares, then it all starts again. */
-const FLIGHT = 4.1;
-const CYCLE = 6;
-/** Brightness of the star by the second: it lights up, blinks twice, goes down as the spark leaves. */
-const FLARE = [[0, 0.45], [0.5, 0], [4.15, 0], [4.55, 1], [4.75, 0.3], [4.95, 1], [5.12, 0.4], [5.35, 0.95], [6, 0.45]];
+/** Seconds for one lap. The front takes about two thirds of it. */
+const LAP = 5.2;
+/** Brightness of the star by the share of the lap: all of it falls while the spark is behind the cubes. */
+const FLARE = [[0, 0], [0.7, 0], [0.76, 1], [0.795, 0.3], [0.83, 1], [0.86, 0.45], [0.89, 0.9], [0.985, 0], [1, 0]];
 
 const VERT = `#version 300 es
 in vec2 a; out vec2 v;
@@ -41,10 +44,16 @@ float rays(vec2 q, float len, float w) {
 void main(){
   vec2 p = v * vec2(${W}., ${H}.);
   float solid = texture(tex, v).a;
+  // the two edges the ring goes behind: the bottom of the white cube and the right side of the green one
+  float white = smoothstep(-1.5, 1.5, 690. + .64 * (p.x - 130.) - p.y) * step(560., p.y) * step(p.x, 300.) * step(112., p.x);
+  float green = smoothstep(-1.5, 1.5, p.y - 238. - .8 * max(p.x - 880., 0.)) * step(p.y, 440.) * step(p.x, 1004.);
+  float open = 1. - max(white, green);
   float l = 0.;
   for (int i = 0; i < ${TAIL}; i++) { vec2 q = p - light[i].xy; l += light[i].z * exp(-dot(q, q) / 420.); }
   vec2 h = p - head.xy;
   float spark = head.w * (rays(h, head.z, 4.5) + exp(-dot(h, h) / 160.));
+  l *= open;
+  spark *= open;
   vec2 s = p - vec2(${STAR[0]}., ${STAR[1]}.);
   float r2 = dot(s, s);
   float halo = flare * exp(-r2 / 9000.);
@@ -55,14 +64,33 @@ void main(){
   o = vec4(min(add, vec3(1.)), a) * solid;
 }`;
 
-/** Point of the way at 0…1 (Catmull–Rom through PATH). */
-function pointAt(k: number) {
-  const f = k * (PATH.length - 1);
-  const i = Math.min(Math.floor(f), PATH.length - 2);
-  const t = f - i;
-  const at = (n: number) => PATH[Math.max(0, Math.min(PATH.length - 1, n))];
-  const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
-  return [0, 1].map((n) => 0.5 * (2 * b[n] + (c[n] - a[n]) * t + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * t * t + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * t * t * t));
+/** The ring as a smooth curve (closed Catmull–Rom): x, y, distance from the start (for an even speed), light (0 behind the cubes). */
+const CURVE = (() => {
+  const out: number[][] = [];
+  let dist = 0;
+  RING.forEach((b, i) => {
+    const at = (n: number) => RING[(i + n + RING.length) % RING.length];
+    const [a, c, d] = [at(-1), at(1), at(2)];
+    for (let t = 0; t < 1; t += 1 / 12) {
+      const [x, y] = [0, 1].map((n) => 0.5 * (2 * b[n] + (c[n] - a[n]) * t + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * t * t + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * t * t * t));
+      const last = out[out.length - 1];
+      if (last) dist += Math.hypot(x - last[0], y - last[1]);
+      // goes out just after it slips under the white cube (18), comes on just before the edge of the green one (24)
+      const n = i + t;
+      out.push([x, y, dist, Math.min(1, Math.max(0, (18.6 - n) / 0.5, (n - 23.3) / 0.5))]);
+    }
+  });
+  out.push([...RING[0], dist + Math.hypot(RING[0][0] - out[out.length - 1][0], RING[0][1] - out[out.length - 1][1]), 1]);
+  return out;
+})();
+
+/** Point of the ring and its light at the given share of the lap; any number, the ring has no ends. */
+function pointAt(share: number) {
+  const dist = (share - Math.floor(share)) * CURVE[CURVE.length - 1][2];
+  const i = Math.max(1, CURVE.findIndex((p) => p[2] >= dist));
+  const [a, b] = [CURVE[i - 1], CURVE[i]];
+  const k = (dist - a[2]) / (b[2] - a[2] || 1);
+  return [0, 1, 3].map((n) => a[n] + (b[n] - a[n]) * k);
 }
 
 function flareAt(t: number) {
@@ -102,7 +130,7 @@ function start(canvas: HTMLCanvasElement, img: HTMLImageElement) {
   const uFlare = gl.getUniformLocation(prog, "flare");
 
   const light = new Float32Array(TAIL * 3);
-  let time = 4; // the show opens with the star
+  let time = LAP * 0.7; // the show opens with the star
   let last = 0;
   let raf = 0;
   let seen = true;
@@ -122,19 +150,15 @@ function start(canvas: HTMLCanvasElement, img: HTMLImageElement) {
     const dt = Math.min(0.05, (ms - (last || ms)) / 1000);
     last = ms;
     time += dt;
-    const t = time % CYCLE;
-    const at = (t: number) => {
-      const k = t / FLIGHT;
-      return k > 0 && k < 1 ? [...pointAt(k), Math.min(1, k * 16, (1 - k) * 14)] : [0, 0, 0];
-    };
+    const lap = (time / LAP) % 1;
     for (let i = 0; i < TAIL; i++) {
-      const [x, y, on] = at(t - i * 0.036);
+      const [x, y, on] = pointAt(lap - i * 0.0065);
       light.set([x, y, 0.55 * on * (1 - i / TAIL)], i * 3);
     }
-    const [x, y, on] = at(t);
+    const [x, y, on] = pointAt(lap);
     gl.uniform3fv(uLight, light);
     gl.uniform4f(uHead, x, y, 15 + 3 * Math.sin(time * 9), on * 0.9);
-    gl.uniform1f(uFlare, flareAt(t));
+    gl.uniform1f(uFlare, flareAt(lap));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
