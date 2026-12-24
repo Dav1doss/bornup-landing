@@ -1142,3 +1142,40 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* «Етапи»: the same air above and below the block (phones already have 48 / 48) */
 @media (min-width: 768px) { #process { padding-top: 88px !important; padding-bottom: 88px !important; } }
 .proc-plate .proc-card { min-height: var(--card-h, 0); box-sizing: border-box; align-items: center; }
+
+/* ---------- whole-page check: alignment ---------- */
+/* clip, not hidden: focusing an empty field must not scroll the content inside the plate */
+.start-plate, .cta-plate, #services, #reviews, .foot { overflow: clip !important; }
+@media (min-width: 1200px) {
+  .sec.foot { padding-left: max(64px, calc((100% - 1312px) / 2)) !important; padding-right: max(64px, calc((100% - 1312px) / 2)) !important; }
+  #reviews { padding-left: 52px !important; padding-right: 52px !important; }
+}
+/* small laptops: the form stays beside the text, headings keep two lines */
+@media (min-width: 1200px) and (max-width: 1280px) {
+  #start .start-plate { grid-template-columns: minmax(0, 1fr) 560px !important; gap: 40px !important; }
+  #start .start-form { padding: 40px 32px !important; }
+  #start .h2x { font-size: 56px !important; }
+  .svc-cta span br { display: none; }
+}
+@media (min-width: 1200px) and (max-width: 1360px) {
+  .stack__head .h2x { font-size: 58px !important; }
+  #cta-cases .h2x { font-size: 52px !important; }
+  .hero__lead br { display: none; }
+}
+/* tablets: the arrow of a case starts at the text edge (the label shows next to it) */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .cz-more .cz-more__text { max-width: 140px; opacity: 1; margin-right: 14px; }
+}
+@media (max-width: 767px) { #faq .faq-grid > div:first-child > h2 { font-size: 32px !important; } }
+@media (min-width: 1200px) and (max-width: 1360px) {
+  .stack__head > :first-child { flex: none; }
+  .stack__head .h2x { white-space: nowrap; font-size: 54px !important; }
+  .cta-row { flex-wrap: wrap; }
+  .cta-row > span { white-space: nowrap; }
+}
+/* wider than the 1440 column: «Кейси» is a white card of its own (like «Етапи»), otherwise its square
+   sides stick out from behind the dark «Послуги» plate; the pattern beside the SEO text would end in a cut */
+@media (min-width: 1441px) {
+  #cases { margin-top: 120px !important; padding-top: 96px !important; background-image: none !important; border-radius: 64px !important; }
+  #seo > div[aria-hidden] { display: none; }
+}
