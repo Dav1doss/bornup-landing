@@ -5,24 +5,35 @@ import { createContext, useContext, useEffect, useMemo, useRef, useState, type R
 import { stageCards, stageRows } from "./stages";
 
 const COUNT = 5;
-/** Where the pinned block sticks: just under the fixed header. */
-const PIN_TOP = 84;
-/** Scroll distance (px) spent on each stage while the section is pinned. */
-const STEP_PX = 200;
+/** Height of the fixed header with a little air. */
+const HEADER = 84;
+/** How far (px) from its resting place the block may be and still catch the wheel. */
+const REACH = 180;
 
-type Ctx = { active: number; setActive: (i: number) => void; scrollMode: boolean };
-const StageCtx = createContext<Ctx>({ active: 1, setActive: () => {}, scrollMode: false });
+type Ctx = { active: number; setActive: (i: number) => void };
+const StageCtx = createContext<Ctx>({ active: 1, setActive: () => {} });
 
 /**
- * Pins the "Етапи" grid while the page scrolls past it and maps scroll progress to the open stage.
- * With reduced motion (or a very low window) it falls back to a tap-to-open accordion. Phones show MobileStages instead.
+ * Opens the stages of the "Етапи" block one by one as the page scrolls. The section keeps its natural height: no
+ * tall track around it, so there is no empty space on big screens.
+ * - Mouse wheel / trackpad: when the block gets to the middle of the window the page rests, one gesture = one stage;
+ *   after the last (or the first, going up) the page scrolls on.
+ * - Touch, keyboard, scrollbar: the page is never held, the stage follows the place of the block in the window.
+ * With reduced motion (or a very low window) it is a tap-to-open accordion. Phones show MobileStages instead.
  */
 export function ProcessScroll({ children }: { children: ReactNode }) {
-  const outer = useRef<HTMLDivElement>(null);
-  const inner = useRef<HTMLDivElement>(null);
-  const [innerH, setInnerH] = useState(0);
+  const box = useRef<HTMLDivElement>(null);
+  const [minH, setMinH] = useState(0);
   const [active, setActive] = useState(1);
   const [scrollMode, setScrollMode] = useState(false);
+  const cur = useRef(1);
+  /** A stage opened by hand stays until the block has left the window. */
+  const byHand = useRef(false);
+
+  const open = (i: number) => {
+    cur.current = i;
+    setActive(i);
+  };
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px) and (min-height: 660px) and (max-width: 1199px) and (prefers-reduced-motion: no-preference), (min-width: 1200px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)");
@@ -32,96 +43,110 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", sync);
   }, []);
 
-  // The track is only as tall as the pinned content plus the scroll spent on the stages,
-  // so once the last stage is reached the next section is already coming into view.
+  // The open card is a little taller or lower from stage to stage: keep the tallest, so the page below doesn't jump.
   useEffect(() => {
-    if (!scrollMode || !inner.current) return;
-    // Only grows: the open card changes height between stages, and a shrinking track would make the page jump.
-    const ro = new ResizeObserver(([e]) => setInnerH((h) => Math.max(h, Math.ceil(e.contentRect.height))));
-    ro.observe(inner.current);
+    const el = box.current;
+    if (!scrollMode || !el) return;
+    let width = 0;
+    const ro = new ResizeObserver(() => {
+      const h = Math.ceil((el.firstElementChild as HTMLElement).offsetHeight);
+      const same = width === el.offsetWidth;
+      width = el.offsetWidth;
+      setMinH((was) => (same ? Math.max(was, h) : h));
+    });
+    ro.observe(el);
+    ro.observe(el.firstElementChild!);
     return () => ro.disconnect();
   }, [scrollMode]);
 
   useEffect(() => {
     if (!scrollMode) return;
     let raf = 0;
+    let lastWheel = -1e4;
+    let lastSwitch = 0;
+    let held = false;
+
+    const place = () => {
+      const r = box.current!.getBoundingClientRect();
+      // rests in the middle of the window under the header
+      return { top: r.top, h: r.height, rest: Math.max(HEADER, (innerHeight + HEADER - r.height) / 2) };
+    };
+
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      const now = performance.now();
+      const newGesture = now - lastWheel > 160;
+      lastWheel = now;
+      if (newGesture) held = false;
+      const { top, h, rest } = place();
+      if (h > innerHeight - HEADER + 24) return; // doesn't fit: never hold the page
+      const delta = e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1);
+      const dir = delta > 0 ? 1 : -1;
+      // px left to the resting place in the direction of the scroll; negative = already past it
+      const left = (top - rest) * dir;
+      const next = cur.current + dir;
+      const can = next >= 0 && next < COUNT;
+      // The rest of a gesture that has just opened a stage must not carry the page on.
+      if (held && Math.abs(left) < REACH) e.preventDefault();
+      else if (!can || left > Math.max(40, Math.abs(delta)) || left < -REACH) return;
+      else e.preventDefault();
+      byHand.current = false;
+      if (Math.abs(left) > 2 && !held) window.scrollBy({ top: top - rest, behavior: "smooth" });
+      const arrived = left > 40;
+      const steady = Math.abs(delta) >= 80 && now - lastSwitch > 650; // a wheel turned without a pause
+      if (can && !arrived && (held ? steady : now - lastSwitch > 350)) {
+        lastSwitch = now;
+        open(next);
+      }
+      held = true;
+    };
+
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const el = outer.current;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        const span = COUNT * STEP_PX;
-        const p = Math.min(1, Math.max(0, (PIN_TOP - r.top) / span));
-        setActive(Math.min(COUNT - 1, Math.floor(p * COUNT)));
+        if (!box.current) return;
+        const { top, h } = place();
+        const below = top >= innerHeight;
+        if (below || top + h <= HEADER) {
+          byHand.current = false;
+          return open(below ? 0 : COUNT - 1);
+        }
+        if (byHand.current || performance.now() - lastWheel < 1200) return;
+        const from = Math.min(innerHeight * 0.62, innerHeight - h * 0.65);
+        const to = HEADER - h * 0.2;
+        const p = Math.min(1, Math.max(0, (from - top) / Math.max(1, from - to)));
+        open(Math.min(COUNT - 1, Math.floor(p * COUNT)));
       });
     };
+
     onScroll();
+    window.addEventListener("wheel", onWheel, { passive: false });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     return () => {
       cancelAnimationFrame(raf);
+      window.removeEventListener("wheel", onWheel);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
   }, [scrollMode]);
 
-  // Mouse wheel / trackpad while pinned: one gesture = one stage. The page doesn't creep through the
-  // track; each new gesture jumps straight to the next (or previous) stage's slice. Past the first or
-  // last stage the wheel scrolls the page as usual.
-  useEffect(() => {
-    if (!scrollMode) return;
-    let lastEvt = 0;
-    let lastSwitch = 0;
-    let switched = false;
-    const onWheel = (e: WheelEvent) => {
-      const el = outer.current;
-      if (!el || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-      const now = performance.now();
-      const newGesture = now - lastEvt > 160;
-      lastEvt = now;
-      if (newGesture) switched = false;
-      // The rest of a gesture that already switched a stage is swallowed, so it can't carry the page on.
-      if (switched) return e.preventDefault();
-      const top = el.getBoundingClientRect().top;
-      const offset = PIN_TOP - top;
-      if (offset < -2 || offset > COUNT * STEP_PX) return;
-      const cur = Math.min(COUNT - 1, Math.max(0, Math.floor(offset / STEP_PX)));
-      const dir = e.deltaY > 0 ? 1 : -1;
-      const next = cur + dir;
-      if (next < 0 || next >= COUNT) return;
-      e.preventDefault();
-      if (!newGesture || now - lastSwitch < 350) return;
-      lastSwitch = now;
-      switched = true;
-      const base = top + window.scrollY - PIN_TOP;
-      window.scrollTo({ top: base + next * STEP_PX + 4, behavior: "instant" as ScrollBehavior });
-    };
-    window.addEventListener("wheel", onWheel, { passive: false });
-    return () => window.removeEventListener("wheel", onWheel);
-  }, [scrollMode]);
-
-  // Clicking a stage while pinned scrolls the page to that stage's slice.
-  const jump = (i: number) => {
-    const el = outer.current;
-    if (!scrollMode || !el) return setActive(i);
-    const top = el.getBoundingClientRect().top + window.scrollY - PIN_TOP;
-    window.scrollTo({ top: top + COUNT * STEP_PX * ((i + 0.5) / COUNT), behavior: "smooth" });
+  const pick = (i: number) => {
+    byHand.current = true;
+    open(i);
   };
 
   return (
-    <StageCtx.Provider value={{ active, setActive: jump, scrollMode }}>
-      <div ref={outer} className={`proc-scroll${scrollMode ? " is-pinned" : ""}`} style={scrollMode && innerH ? { height: innerH + COUNT * STEP_PX } : undefined}>
-        <div ref={inner} className="proc-sticky" style={scrollMode ? { position: "sticky", top: PIN_TOP } : undefined}>
-          {children}
-        </div>
+    <StageCtx.Provider value={{ active, setActive: pick }}>
+      <div ref={box} className={`proc-scroll${scrollMode ? " is-pinned" : ""}`} style={scrollMode && minH ? { minHeight: minH } : undefined}>
+        {children}
       </div>
     </StageCtx.Provider>
   );
 }
 
 export default function ProcessStages() {
-  const { active, setActive, scrollMode } = useContext(StageCtx);
+  const { active, setActive } = useContext(StageCtx);
   const t = useT();
   const cards = useMemo(() => stageCards(t), [t]);
   const rows = useMemo(() => stageRows(t), [t]);
