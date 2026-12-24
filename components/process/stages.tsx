@@ -237,7 +237,7 @@ export const stageCards = (t: T) => [
     </div>
   ),
   (
-    <div className="proc-card" style={{ position: "relative", overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 320px", gap: "32px", padding: "36px", borderRadius: "26px", background: "radial-gradient(120% 120% at 100% 0%, #26301f 0%, #141a14 60%)", margin: "8px 0", border: "1px solid rgba(210,245,63,.28)" }}>
+    <div className="proc-card" style={{ position: "relative", overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 320px", gap: "32px", padding: "36px", borderRadius: "26px", background: "radial-gradient(120% 120% at 100% 0%, #26301f 0%, #141a14 60%)", border: "1px solid rgba(210,245,63,.28)" }}>
       <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px" }}></div>
       <div aria-hidden="true" style={{ position: "absolute", right: "-140px", top: "-180px", width: "460px", height: "460px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.32), rgba(210,245,63,0))" }}></div>
       <div style={{ position: "relative", display: "flex", flexDirection: "column" }}>

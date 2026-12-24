@@ -23,7 +23,6 @@ const StageCtx = createContext<Ctx>({ active: 1, setActive: () => {} });
  */
 export function ProcessScroll({ children }: { children: ReactNode }) {
   const box = useRef<HTMLDivElement>(null);
-  const [minH, setMinH] = useState(0);
   const [active, setActive] = useState(1);
   const [scrollMode, setScrollMode] = useState(false);
   const cur = useRef(1);
@@ -42,22 +41,6 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
     mq.addEventListener("change", sync);
     return () => mq.removeEventListener("change", sync);
   }, []);
-
-  // The open card is a little taller or lower from stage to stage: keep the tallest, so the page below doesn't jump.
-  useEffect(() => {
-    const el = box.current;
-    if (!scrollMode || !el) return;
-    let width = 0;
-    const ro = new ResizeObserver(() => {
-      const h = Math.ceil((el.firstElementChild as HTMLElement).offsetHeight);
-      const same = width === el.offsetWidth;
-      width = el.offsetWidth;
-      setMinH((was) => (same ? Math.max(was, h) : h));
-    });
-    ro.observe(el);
-    ro.observe(el.firstElementChild!);
-    return () => ro.disconnect();
-  }, [scrollMode]);
 
   useEffect(() => {
     if (!scrollMode) return;
@@ -138,7 +121,7 @@ export function ProcessScroll({ children }: { children: ReactNode }) {
 
   return (
     <StageCtx.Provider value={{ active, setActive: pick }}>
-      <div ref={box} className={`proc-scroll${scrollMode ? " is-pinned" : ""}`} style={scrollMode && minH ? { minHeight: minH } : undefined}>
+      <div ref={box} className={`proc-scroll${scrollMode ? " is-pinned" : ""}`}>
         {children}
       </div>
     </StageCtx.Provider>
@@ -150,10 +133,39 @@ export default function ProcessStages() {
   const t = useT();
   const cards = useMemo(() => stageCards(t), [t]);
   const rows = useMemo(() => stageRows(t), [t]);
+  const plate = useRef<HTMLDivElement>(null);
+
+  // All cards are as tall as the tallest one, and the plate keeps its height while one card folds and another opens:
+  // the block (and the air below it) is the same on every stage and the page below doesn't move.
+  useEffect(() => {
+    const el = plate.current!;
+    const cardEls = [...el.querySelectorAll<HTMLElement>(".proc-card")];
+    const rowEls = [...el.querySelectorAll<HTMLElement>(".proc-row-btn")];
+    const measure = () => {
+      if (!el.offsetWidth) return;
+      el.style.removeProperty("--card-h");
+      const card = Math.max(...cardEls.map((c) => c.offsetHeight));
+      const heights = rowEls.map((r) => r.offsetHeight);
+      const around = el.offsetHeight - el.clientHeight + 16; // border and padding
+      el.style.setProperty("--card-h", `${card}px`);
+      el.style.minHeight = `${around + card + heights.reduce((a, b) => a + b, 0) - Math.max(...heights)}px`;
+    };
+    // the width of the plate, or the row paddings, which depend on the window height
+    const ro = new ResizeObserver(measure);
+    ro.observe(rowEls[0]);
+    window.addEventListener("resize", measure);
+    document.fonts.ready.then(measure);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
   return (
     <div
+      ref={plate}
       className="proc-plate"
-      style={{ position: "relative", borderRadius: 30, background: "#f7f5f0", border: "1px solid #ece8df", padding: 8, overflow: "hidden" }}
+      style={{ position: "relative", borderRadius: 30, background: "#f7f5f0", border: "1px solid #ece8df", padding: 8, boxSizing: "border-box", overflow: "hidden" }}
     >
       {rows.map((row, i) => {
         const open = i === active;
