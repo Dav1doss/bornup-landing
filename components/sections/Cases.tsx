@@ -17,11 +17,14 @@ export default function Cases({ t }: { t: T }) {
         <p style={{ margin: "20px auto 0", maxWidth: "720px", fontSize: "19px", lineHeight: "29px", fontWeight: "500", color: "#55584f" }}>
           {t.rich("Чотири проєкти, чотири ніші\u00a0— і\u00a0в\u00a0кожному <0/><1>вимірюваний результат</1> для\u00a0бізнесу.", [<br />, <b style={{ color: "#121611" }} />])}
         </p>
+        {/* TODO: remove once David sends the real cases */}
+        <div className="ph-pill-row"><span className="ph-pill">{t("Заглушки · реальні кейси надасть засновник")}</span></div>
       </div>
       {/* phones: stories instead of the rows below */}
       <CaseStories />
       <div className="cz-row" style={{ display: "flex", gap: "56px", alignItems: "center", marginTop: "64px" }}>
-        <div className="cz-vis" data-case="aroma" style={{ width: "720px", flex: "none" }}>
+        <div className="cz-vis" data-case="aroma" style={{ position: "relative", width: "720px", flex: "none" }}>
+          <span className="ph-pill ph-pill--tag">{t("Заглушка")}</span>
           {COVERS.aroma}
         </div>
         <div style={{ flex: "1", display: "flex", flexDirection: "column", justifyContent: "center", padding: "8px 8px", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
@@ -116,12 +119,14 @@ export default function Cases({ t }: { t: T }) {
             </button>
           </div>
         </div>
-        <div className="cz-vis" data-case="lumen" style={{ width: "720px", flex: "none" }}>
+        <div className="cz-vis" data-case="lumen" style={{ position: "relative", width: "720px", flex: "none" }}>
+          <span className="ph-pill ph-pill--tag">{t("Заглушка")}</span>
           {COVERS.lumen}
         </div>
       </div>
       <div className="cz-row" style={{ display: "flex", gap: "56px", alignItems: "center", marginTop: "72px" }}>
-        <div className="cz-vis" data-case="orbita" style={{ width: "720px", flex: "none" }}>
+        <div className="cz-vis" data-case="orbita" style={{ position: "relative", width: "720px", flex: "none" }}>
+          <span className="ph-pill ph-pill--tag">{t("Заглушка")}</span>
           {COVERS.orbita}
         </div>
         <div style={{ flex: "1", display: "flex", flexDirection: "column", justifyContent: "center", padding: "8px 8px", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
@@ -216,7 +221,8 @@ export default function Cases({ t }: { t: T }) {
             </button>
           </div>
         </div>
-        <div className="cz-vis" data-case="brightpath" style={{ width: "720px", flex: "none" }}>
+        <div className="cz-vis" data-case="brightpath" style={{ position: "relative", width: "720px", flex: "none" }}>
+          <span className="ph-pill ph-pill--tag">{t("Заглушка")}</span>
           {COVERS.brightpath}
         </div>
       </div>

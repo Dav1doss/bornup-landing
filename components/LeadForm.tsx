@@ -7,9 +7,7 @@ export const SERVICES = [
   "Лендінг або\u00a0сайт",
   "Редизайн",
   "Новий продукт",
-  "Мобільний застосунок",
   "UI/UX",
-  "Аудит і\u00a0брендинг",
 ];
 
 type Country = { code: string; name: string; dial: string; mask: string };
@@ -106,7 +104,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
   const t = useT();
   const uid = useId();
   const [services, setServices] = useState<string[]>([]) // nothing is chosen until the visitor picks a chip;
-  const [consent, setConsent] = useState(true);
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [sendError, setSendError] = useState("");
@@ -247,8 +245,7 @@ export default function LeadForm({ align = "left", source }: { align?: "left" | 
       >
         {SERVICES.map((s) => (
           <button type="button" key={s} data-chip={s} onClick={() => toggle(s)} role="radio" aria-checked={services.includes(s)} className={`lf-chip${services.includes(s) ? " is-on" : ""}`}>
-            {/* phones have room for the short name only */}
-            {s === SERVICES[5] ? <><span className="not-phone">{t(s)}</span><span className="only-phone">{t("Брендинг")}</span></> : t(s)}
+            {t(s)}
           </button>
         ))}
       </div>

@@ -39,6 +39,15 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - hreflang, canonical and metadata: `lib/meta.ts`; share pictures per language: `app/{ru,en,pl,de}/opengraph-image.png`. Polish addresses the reader as «Ty», German as «Sie»; both start the phone field with their own country code.
 - The translated legal pages say that the Ukrainian version is binding.
 
+## Founder positioning (canvas «Ітерація 2 · Desktop — студія засновника», approved 28 Dec 2026)
+
+- BornUp is a founder's studio: David runs every project himself, there is no team. Do not write «команда» about BornUp.
+- Hero: «Перетворюємо / ідеї на / цифрові продукти», stats 200+ виконаних проєктів, 6+ років, 24 год до прототипу, 100%.
+- «Про нас» (`About.tsx`, styles «Founder block» in `interactions.css`): photo slot «Фото Давида» (TODO: real photo), quote, signature, button, three facts, direction chips.
+- Services: landings, corporate sites, UI/UX for web services, redesign. No mobile apps, no branding/audit (also gone from the lead form).
+- Cases carry «Заглушка» marks (`.ph-pill`) until David sends real cases; reviews are placeholders in `components/reviews-data.ts`.
+- FAQ 07 «Ви працюєте самі?». The consent checkbox starts unchecked.
+
 ## Service pages
 
 - 404 and 500 (`components/pages/NotFoundPage.tsx`, `ErrorPage.tsx`, re-exported by each language folder) and `app/global-error.tsx` share `components/StatusScreen.tsx` inside `components/ServiceShell.tsx` (header + footer). Styles: `app/pages.css`.
@@ -62,7 +71,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - Cases: the lime arrow reveals «Детальніше» on hover; it (or the case picture) opens the case viewer `components/CaseModal.tsx` (after the redisaas.digital lightbox): blurred backdrop, no box, a looping slider of screenshots from `/public/cases/<slug>-N.webp` (16:10): one big shot in the middle (no neighbours visible), the next one slides in from the side. Big round glass arrows at the screen edges, glass close button top-right, glass pill CTA «Сподобався кейс?» with the lime button at the bottom. No zoom, no dots. Wheel/trackpad, arrows, ←/→ and swipe switch slides. Data in `components/cases-data.ts` (placeholder screenshots and content).
 - About direction chips and service cards open the lead popup with their own headline and subtitle (`data-topic` → `components/popup-copy.ts`).
 - Lead form: no service chosen by default, but choosing one is required (checked in the form and in `/api/lead`); one at a time (tap again to clear), no dot on chips; on phones the bottom form hides «Новий продукт» and «UI/UX» (the popup keeps all six); phone mask per country (`COUNTRIES` in `LeadForm.tsx`: the 12 countries of the redisaas.digital form, same order), country dropdown with search and a radio marker. Browser autofill keeps the field's own background (`:-webkit-autofill` rules in `interactions.css`).
-- Reviews are an endless slider (cards are cloned before/after the real set) with faded edges (`components/ReviewsNav.tsx`). On phones the current card is centred and the arrows with dots sit below the cards.
+- Reviews are a wall of cards (canvas «Ітерація 4 · Відгуки», variant A): CSS columns 3/2/1, 12/8/5 cards visible, «Показати всі відгуки» (`components/ReviewsWall.tsx`) opens the rest. Data: `components/reviews-data.ts`; while a review has no text the card shows a grey placeholder. Fill it only with real reviews. Styles: «Reviews wall» at the end of `interactions.css`.
 - «Стек» section (`components/sections/Stack.tsx`, data in `components/tools-data.ts`, icons from Simple Icons, always in brand colour) sits between «Етапи» and «Відгуки». Heading «Інструменти, які ми використовуємо» + a one-sentence lead (no button). Desktop/tablet: the original bento grid. Phones only: the cards stick under the header one by one and pile up (after the «Експертиза» block on redisaas.digital); `components/StackStick.tsx` shrinks and dims the covered ones.
 - «Етапи»: the section has its natural height (the client did not want the empty space a tall pinned track left on big screens). `ProcessStages.tsx`: wheel/trackpad rests the page with the block in the middle of the window, one gesture = one stage, then the page scrolls on; with touch/keyboard the stage follows the scroll without holding the page. Collapsed rows have no rounding; the open card tightens only on short screens (≤ 820px / ≤ 680px tall).
 

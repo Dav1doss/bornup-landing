@@ -7,9 +7,9 @@ const Star = ({ size = 14, fill = "#8DBF00" }: { size?: number; fill?: string })
 );
 
 const STATS: [string, string, string][] = [
-  ["5+", "років", "досвіду"],
-  ["50+", "реалізованих", "проєктів"],
-  ["3 міс.", "підтримки після", "запуску в\u00a0ціні"],
+  ["200+", "виконаних", "проєктів"],
+  ["6+", "років комерційного", "досвіду"],
+  ["24 год", "до", "прототипу"],
   ["100%", "коду й\u00a0дизайну", "належать вам"],
 ];
 
@@ -21,17 +21,17 @@ export default function Hero({ t }: { t: T }) {
       <div className="hero__inner">
         <div className="hero__text">
           <h1 className="hero__title">
-            <span className="hero__line">{t("Від ідеї")}</span>
-            <span className="hero__line">{t("до\u00a0продукту,")}</span>
+            <span className="hero__line">{t("Перетворюємо")}</span>
+            <span className="hero__line">{t("ідеї\u00a0на")}</span>
             <span className="hero__plate-wrap">
-              <span className="hero__plate">{t("готового до зростання")}</span>
+              <span className="hero__plate">{t("цифрові продукти")}</span>
               <span className="hero__spark">
                 <Star size={30} fill="#121611" />
               </span>
             </span>
           </h1>
           <p className="hero__lead">
-            {t.rich("Поєднуємо <0>продуктове мислення</0>, <1>UI/UX-дизайн і\u00a0розробку</1>,<2/> щоб ваша ідея стала <3>продуктом, готовим до\u00a0запуску</3>.", [<b />, <b />, <br className="hero__br" />, <b />])}
+            {t.rich("Створюємо <0>сайти під ключ</0>: від структури й\u00a0дизайну до\u00a0коду та\u00a0запуску. Клікабельний прототип\u00a0– <1>за\u00a024 години</1> після консультації.", [<b />, <b />])}
           </p>
           <a href="#contact" className="hero__btn">
             <span>{t("Обговорити проєкт")}</span>

@@ -312,7 +312,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .about__h2 { font-size: 44px !important; }
 
   .svc-grid > * { grid-column: span 6 !important; grid-row: auto !important; }
-  .svc-grid > .svc-span7, .svc-grid > .svc-cta, .svc-grid > :nth-child(6) { grid-column: span 12 !important; }
+  .svc-grid > .svc-span7, .svc-grid > .svc-cta, .svc-grid > .svc-redesign { grid-column: span 12 !important; }
   .svc-chips-wide { width: auto !important; }
   .svc-cta { flex-wrap: wrap; }
 
@@ -327,9 +327,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .proc-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
   .proc-art { display: none; }
 
-  .rev-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-left: -40px; margin-right: -40px; padding: 0 40px 8px; }
-  .rev-grid::-webkit-scrollbar { display: none; }
-  .rev-card { flex: 0 0 min(440px, 72%); scroll-snap-align: start; }
 
   .faq-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
   .faq-aside, .faq-side { position: static !important; }
@@ -436,8 +433,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .proc-h3, .proc-card h3 { font-size: 28px !important; }
   .proc-mock { max-width: none; }
 
-  .rev-grid { margin-top: 40px !important; margin-left: -20px; margin-right: -20px; padding: 0 20px 8px; gap: 14px !important; }
-  .rev-card { flex-basis: 86%; }
 
   .start-plate { padding: 36px 20px !important; border-radius: 28px !important; }
   .start-form { padding: 28px 18px !important; }
@@ -501,21 +496,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 }
 @media (min-width: 1200px) and (max-width: 1360px) { #process .h2x { font-size: 56px !important; } }
 
-/* Reviews: a slider on every screen (3 cards per view on desktop). */
-.rev-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.rev-grid::-webkit-scrollbar { display: none; }
-@media (min-width: 1200px) {
-  .rev-grid { margin-left: -84px; margin-right: -84px; padding: 0 84px 8px; scroll-padding: 0 84px; }
-  .rev-card { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; }
-}
-/* Cards slide out of and into a soft fade at both edges instead of being cut. */
-.rev-grid {
-  --fade: 84px;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
-}
-@media (max-width: 1199px) { .rev-grid { --fade: 40px; scroll-padding: 0 40px; } }
-@media (max-width: 767px) { .rev-grid { --fade: 20px; scroll-padding: 0 20px; } }
+
 
 /* Footer background runs edge to edge; its content stays in the 1440 column. */
 @media (min-width: 1200px) { .foot { padding-left: max(64px, calc((100% - 1312px) / 2)) !important; padding-right: max(64px, calc((100% - 1312px) / 2)) !important; } }
@@ -612,7 +593,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
   #services .svc-card p, .proc-card p, .stack__card p, .faq-a, .faq-aside p, #start h3 + p { font-size: 15px !important; line-height: 23px !important; }
   .cz-about { font-size: 15px !important; line-height: 22px !important; margin-top: 6px !important; }
   #cases .cz-row p:not(.cz-about) { font-size: 15px !important; line-height: 23px !important; }
-  #reviews blockquote { font-size: 16px !important; line-height: 25px !important; }
   footer p { font-size: 15px !important; line-height: 23px !important; }
 }
 @media (max-width: 767px) { #cases .h2x + p br { display: none; } }
@@ -723,13 +703,10 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* ---------- Phones: reviews heading centred, slider arrows below the cards ---------- */
 @media (max-width: 767px) {
   #reviews { display: flex; flex-direction: column; }
-  .rev-head { display: contents !important; text-align: center; }
-  .rev-nav { order: 1; justify-content: center; margin-top: 24px; }
 }
 
 /* ---------- Phones: fewer services in the bottom form (the popup keeps all six) ---------- */
 @media (max-width: 767px) {
-  #start .lf-chip:is([data-chip="Новий продукт"], [data-chip="UI/UX"]) { display: none; }
 }
 
 /* ---------- Phones: copyright goes last in the footer, below the legal links ---------- */
@@ -925,13 +902,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 
   /* reviews: edge to edge, the current card in the middle, dots between the arrows */
   #reviews { margin-left: 0 !important; margin-right: 0 !important; }
-  #reviews .rev-card { flex-basis: min(280px, 80%); scroll-snap-align: center; }
   .stack__card:nth-child(n+3) p { text-wrap: balance; }
-  .rev-nav { gap: 10px !important; align-items: center; }
-  .rev-nav .rb { width: 48px !important; height: 48px !important; background: rgba(255,255,255,.06) !important; }
-  .rev-dots { margin: 0 8px; }
-  .rev-dots span { background: rgba(255,255,255,.28); }
-  .rev-dots .is-on { width: 22px; background: #D2F53F; }
 
   /* FAQ */
   #faq { padding-top: 60px !important; padding-bottom: 100px !important; }
