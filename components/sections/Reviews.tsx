@@ -55,7 +55,7 @@ export default function Reviews({ t }: { t: T }) {
           <figure key={i} className="rw-card">
             <span className="rw-card__top">
               <span aria-hidden="true" className="rw-card__q">“</span>
-              {r.freelance && <span className="rw-tag">{t("До BornUp")}</span>}
+              {r.freelance && <span className="rw-tag">{t("До BornUp Studio")}</span>}
             </span>
             <blockquote className="rw-card__text">{r.text ? <Text r={r} /> : <Placeholder lines={r.lines} seed={i} t={t} />}</blockquote>
             <figcaption className="rw-who">
@@ -71,7 +71,7 @@ export default function Reviews({ t }: { t: T }) {
         ))}
       </ReviewsWall>
       <div className="rw-foot">
-        <p>{t("Відгуки про роботу засновника на фрілансі до створення BornUp. Перекладено з мови оригіналу.")}</p>
+        <p>{t("Відгуки про роботу засновника на фрілансі до створення BornUp Studio. Перекладено з мови оригіналу.")}</p>
         <a className="btn-lime rw-cta" href="#contact">
           <span>{t("Обговорити проєкт")}</span>
           <span className="rw-cta__dot">

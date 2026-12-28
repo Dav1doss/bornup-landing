@@ -312,7 +312,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .about__h2 { font-size: 44px !important; }
 
   .svc-grid > * { grid-column: span 6 !important; grid-row: auto !important; }
-  .svc-grid > .svc-span7, .svc-grid > .svc-cta, .svc-grid > .svc-redesign { grid-column: span 12 !important; }
+  .svc-grid > .svc-span7, .svc-grid > .svc-cta, .svc-grid > :nth-child(6) { grid-column: span 12 !important; }
   .svc-chips-wide { width: auto !important; }
   .svc-cta { flex-wrap: wrap; }
 

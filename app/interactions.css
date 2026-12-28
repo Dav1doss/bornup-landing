@@ -488,3 +488,19 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   .rw-foot { margin-top: 40px; padding-top: 28px; flex-direction: column; text-align: center; gap: 22px; }
   .rw-foot p { font-size: 12.5px; line-height: 19px; }
 }
+/* Founder block, round 2: no quote mark or signature; the directions sit on their own plate «З чим я працюю». */
+.fd__sign { justify-content: flex-start; margin-top: 24px; }
+.fd-dirs { position: relative; box-sizing: border-box; margin: 24px 96px 0; padding: 56px 72px; border-radius: 64px; background: #fff; font-family: 'Montserrat', 'Onest', sans-serif; overflow: hidden; }
+.fd-dirs__h2 { margin: 0; font-size: 40px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em; color: #121611; }
+.fd-dirs .about__dirs { margin-top: 28px !important; }
+.fd-dirs .dir-chip { gap: 12px; height: 56px !important; padding: 0 22px 0 8px !important; font-size: 16px !important; }
+.dir-chip__ico { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #f3efe9; }
+@media (min-width: 1200px) { .fd-dirs { margin-left: 64px; margin-right: 64px; } }
+@media (max-width: 1199px) { .fd-dirs { margin: 16px 40px 0; padding: 40px; } }
+@media (max-width: 767px) {
+  .fd-dirs { margin: 12px 0 0; padding: 36px 0 32px; border-radius: 32px; }
+  .fd-dirs__h2 { padding: 0 20px; font-size: 28px; text-align: center; }
+  .fd-dirs .about__dirs { margin: 24px 0 0 !important; }
+  .fd-dirs .about__set .dir-chip { height: 46px !important; padding: 0 14px 0 6px !important; font-size: 14px !important; gap: 8px; }
+  .fd-dirs .about__set .dir-chip__ico { width: 34px; height: 34px; }
+}

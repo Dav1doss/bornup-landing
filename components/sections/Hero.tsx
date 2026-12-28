@@ -6,7 +6,8 @@ const Star = ({ size = 14, fill = "#8DBF00" }: { size?: number; fill?: string })
   </svg>
 );
 
-const STATS: [string, string, string][] = [
+// Stats row hidden at the client's request (canvas «Ітерація 2», 28 Dec 2026); kept for a quick return.
+export const STATS: [string, string, string][] = [
   ["200+", "виконаних", "проєктів"],
   ["6+", "років комерційного", "досвіду"],
   ["24 год", "до", "прототипу"],
@@ -30,9 +31,6 @@ export default function Hero({ t }: { t: T }) {
               </span>
             </span>
           </h1>
-          <p className="hero__lead">
-            {t.rich("Створюємо <0>сайти під ключ</0>: від структури й\u00a0дизайну до\u00a0коду та\u00a0запуску. Клікабельний прототип\u00a0– <1>за\u00a024 години</1> після консультації.", [<b />, <b />])}
-          </p>
           <a href="#contact" className="hero__btn">
             <span>{t("Обговорити проєкт")}</span>
             <span className="hero__btn-dot" aria-hidden="true">
@@ -76,23 +74,6 @@ export default function Hero({ t }: { t: T }) {
         </div>
       </div>
 
-      <ul className="hero__stats">
-        {STATS.map(([num, a, b], i) => [
-          i > 0 && (
-            <li key={`s${i}`} className="hero__stat-star" aria-hidden="true">
-              <Star />
-            </li>
-          ),
-          <li key={num} className="hero__stat">
-            <span className="hero__stat-num">{t(num)}</span>
-            <span className="hero__stat-label">
-              {t(a)}
-              <br />
-              {t(b)}
-            </span>
-          </li>,
-        ])}
-      </ul>
       <div className="hero__fade" aria-hidden="true" />
     </header>
   );
