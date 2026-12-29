@@ -1,17 +1,19 @@
 /**
  * Case studies. Card text (type, what the company does, key request) and the screenshots shown in the case viewer.
- * All but the first case are placeholder content: replace the images in /public/cases/ with real screenshots (any number per case, 16:10 works best).
+ * Cases with `placeholder` are placeholder content: replace the images in /public/cases/ with real screenshots (any number per case, 16:10 works best).
  */
 export type CaseShot = { src: string; alt: string; w: number; h: number };
 export type CaseData = {
   slug: string; grad: string; initials: string; ava: string; type: string; name: string; about: string; req: string; chips: string[];
+  /** invented case, gets the «Заглушка» tag; drop it when the real one comes */
+  placeholder?: boolean;
   /** label over `req` when it is not a client's request */
   reqLabel?: string;
   big?: string; bigLabel?: string; label?: string; before?: string; after?: string; shots: CaseShot[];
 };
 
 export const CASES: CaseData[] = [
-  // the first real case, David's own concept (not a client's order); no request or figures were given, so the text only says what the screens show
+  // real, David's own concept (not a client's order); no request or figures were given, so the text only says what the screens show
   {
     "slug": "fashion-app",
     "initials": "F",
@@ -36,7 +38,30 @@ export const CASES: CaseData[] = [
     ]
   },
   {
+    "slug": "coresync",
+    "initials": "C",
+    "ava": "linear-gradient(140deg, #15143f, #5256ff)",
+    "grad": "linear-gradient(135deg, #15143f, #3a37b8)",
+    "type": "Фінансовий дашборд",
+    "name": "CoreSync",
+    "reqLabel": "Завдання",
+    "req": "Зібрати баланс, витрати, заощадження й операції на одному екрані.",
+    "chips": [
+      "Дашборд",
+      "Гаманці",
+      "Графіки",
+      "UI/UX"
+    ],
+    "about": "Сервіс обліку особистих фінансів",
+    "shots": [
+      { "src": "/cases/coresync-1.webp", "alt": "CoreSync: дашборд", "w": 2880, "h": 1800 },
+      { "src": "/cases/coresync-2.webp", "alt": "CoreSync: баланс, витрати й заощадження", "w": 2880, "h": 1800 },
+      { "src": "/cases/coresync-3.webp", "alt": "CoreSync: графік доходів", "w": 2880, "h": 1800 }
+    ]
+  },
+  {
     "slug": "lumen",
+    "placeholder": true,
     "initials": "LC",
     "ava": "linear-gradient(140deg, #1f4b5a, #5fa3a3)",
     "grad": "linear-gradient(135deg, #1f4b5a, #5fa3a8)",
@@ -83,54 +108,8 @@ export const CASES: CaseData[] = [
     ]
   },
   {
-    "slug": "orbita",
-    "initials": "O",
-    "ava": "linear-gradient(140deg, #2b2a6a, #6b5fd0)",
-    "grad": "linear-gradient(135deg, #2b2a6b, #6a63d6)",
-    "type": "SaaS",
-    "name": "Orbita CRM",
-    "req": "Користувачі кидали тріал на онбордингу, підтримка тонула в питаннях.",
-    "chips": [
-      "UX-аудит",
-      "Онбординг",
-      "Кабінет",
-      "Дизайн-система"
-    ],
-    "big": "+58%",
-    "bigLabel": "реєстрацій",
-    "label": "тріал → оплата",
-    "before": "9%",
-    "after": "14%",
-    "about": "CRM для малого бізнесу",
-    "shots": [
-      {
-        "src": "/cases/orbita-1.webp",
-        "alt": "Orbita CRM: головний екран",
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "src": "/cases/orbita-2.webp",
-        "alt": "Orbita CRM: ключовий розділ",
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "src": "/cases/orbita-3.webp",
-        "alt": "Orbita CRM: фінальний блок",
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "src": "/cases/orbita-4.webp",
-        "alt": "Orbita CRM: екрани на телефоні",
-        "w": 1440,
-        "h": 900
-      }
-    ]
-  },
-  {
     "slug": "brightpath",
+    "placeholder": true,
     "initials": "B",
     "ava": "linear-gradient(140deg, #7a2e2a, #e0785a)",
     "grad": "linear-gradient(135deg, #7a2e3a, #e07a5f)",
