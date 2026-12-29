@@ -524,7 +524,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   .to-top:hover, .to-top.is-dark:hover { background: #D2F53F; color: #121611; box-shadow: inset 0 0 0 1px rgba(18,22,17,.06); }
   .to-top:hover .to-top__track { stroke: rgba(18,22,17,.12); }
   .to-top:hover .to-top__bar { stroke: #121611; filter: none; }
-  .to-top:hover .to-top__arrow { animation: none; translate: 0 -3px; }
+  .to-top:hover .to-top__arrow { animation: none; translate: 0 0; }
 }
 .to-top:focus-visible { outline: 2px solid #8DBF00; outline-offset: 3px; }
 @media (max-width: 767px) { .to-top { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 48px; height: 48px; } }
