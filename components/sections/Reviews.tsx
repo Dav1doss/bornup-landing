@@ -81,15 +81,6 @@ export default function Reviews({ t }: { t: T }) {
           </div>
         ))}
       </div>
-      <div className="rw-foot">
-        <p>{t("Відгуки про роботу засновника на фрілансі до створення BornUp Studio. Перекладено з мови оригіналу.")}</p>
-        <a className="btn-lime rw-cta" href="#contact">
-          <span>{t("Обговорити проєкт")}</span>
-          <span className="rw-cta__dot">
-            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17L17 7" /><path d="M8 7h9v9" /></svg>
-          </span>
-        </a>
-      </div>
     </section>
   );
 }

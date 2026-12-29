@@ -539,3 +539,5 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   .rw-col__track { animation: none; }
   .rw-marquee { height: auto; max-height: 780px; }
 }
+/* the reviews section ends with the marquee: no note, no button (29 Dec 2026) */
+.rw .rw-marquee { margin-bottom: 0; }
