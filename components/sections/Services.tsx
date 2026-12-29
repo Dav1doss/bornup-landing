@@ -351,7 +351,7 @@ export default function Services({ t }: { t: T }) {
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
-          <a href="#contact" className="svc-link" data-topic="mobile" data-service={t("Мобільний застосунок")} aria-label={t("Дизайн мобільних застосунків — обговорити проєкт")}></a>
+          <a href="#contact" className="svc-link" data-topic="mobile" data-service={t("Дизайн застосунку")} aria-label={t("Дизайн мобільних застосунків — обговорити проєкт")}></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -365,8 +365,8 @@ export default function Services({ t }: { t: T }) {
             <h3 style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "28px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
               {t("Дизайн мобільних застосунків")}
             </h3>
-            <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
-              {t.rich("Застосунки для\u00a0iOS та\u00a0Android: <0/><1>від макетів до\u00a0релізу в\u00a0магазинах</1>.", [<br className="only-phone" />, <b style={{ fontWeight: "700", color: "#ffffff" }} />])}
+            <p style={{ margin: "0", maxWidth: "362px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
+              {t.rich("Проєктуємо екрани для\u00a0iOS та\u00a0Android <0>і\u00a0передаємо макети вашим розробникам</0>.", [<b style={{ fontWeight: "700", color: "#ffffff" }} />])}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
@@ -374,6 +374,9 @@ export default function Services({ t }: { t: T }) {
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
                 Android
+              </span>
+              <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
+                Figma
               </span>
             </div>
           </div>
@@ -487,7 +490,7 @@ export default function Services({ t }: { t: T }) {
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
-          <a href="#contact" className="svc-link" data-topic="audit" data-service={t("Аудит і\u00a0брендинг")} aria-label={t("Аудит і брендинг — обговорити проєкт")}></a>
+          <a href="#contact" className="svc-link" data-topic="audit" data-service={t("Аудит")} aria-label={t("Аудит — обговорити проєкт")}></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -499,67 +502,53 @@ export default function Services({ t }: { t: T }) {
               </span>
             </div>
             <h3 style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "28px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
-              {t("Аудит і\u00a0брендинг")}
+              {t("Аудит")}
             </h3>
             <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
-              {t.rich("<0>Знаходимо слабкі місця продукту</0> й\u00a0оформлюємо впізнаваний вигляд.", [<b style={{ fontWeight: "700", color: "#ffffff" }} />])}
+              {t.rich("Проходимо шлях користувача, <0>знаходимо слабкі місця й\u00a0показуємо, що\u00a0виправити</0>.", [<b style={{ fontWeight: "700", color: "#ffffff" }} />])}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                {t("UX-аудит")}
+                {t("юзабіліті")}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                {t("айдентика")}
+                {t("план правок")}
               </span>
             </div>
           </div>
           <div className="svc-ill" style={{ position: "relative", flex: "1", minHeight: "170px", margin: "22px 16px 16px", borderRadius: "20px", background: "linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02))", border: "1px solid rgba(255,255,255,.06)", overflow: "hidden" }}>
             <div style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "28px 28px" }}></div>
-            <div style={{ position: "absolute", left: "22px", top: "16px", right: "96px", bottom: "-12px", borderRadius: "14px", background: "#ffffff", border: "1px solid rgba(18,22,17,.06)", boxShadow: "0 22px 44px rgba(20,26,20,.14)", padding: "14px 16px", "--d": ".2s" }} className="ax-win">
-              <div style={{ display: "flex", alignItems: "center", gap: "12px", "--d": ".55s" }} className="ax-block ax-aa">
-                <div style={{ width: "46px", height: "46px", borderRadius: "14px", background: "#121611", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg fill="#D2F53F" height="22" viewBox="0 0 24 24" width="22">
-                    <path d="M12 0C12.9 7.6 16.4 11.1 24 12C16.4 12.9 12.9 16.4 12 24C11.1 16.4 7.6 12.9 0 12C7.6 11.1 11.1 7.6 12 0Z" />
-                  </svg>
-                </div>
-                <div>
-                  <span className="svc-cta-title" style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "30px", lineHeight: "1", fontWeight: "800", letterSpacing: "-0.04em", color: "#121611" }}>
-                    Aa
-                  </span>
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "8px", fontWeight: "600", color: "#8b8e85" }}>
-                    Montserrat · 800
-                  </span>
-                </div>
+            {/* the page under review: three weak spots are found one by one and land in the report */}
+            <div className="ax-win au-win" style={{ "--d": ".2s" }}>
+              <div className="au-bar"><i /><i /><i /></div>
+              <div className="au-page">
+                <div className="au-spot au-spot--1"><i style={{ width: "88%" }} /><i style={{ width: "58%" }} /></div>
+                <div className="au-lines"><i style={{ width: "76%" }} /><i style={{ width: "62%" }} /></div>
+                <div className="au-spot au-spot--2"><i /></div>
+                <div className="au-spot au-spot--3"><i /><i /></div>
+                <span className="au-scan" aria-hidden="true" />
               </div>
-              <div style={{ display: "flex", gap: "8px", marginTop: "12px" }}>
-                <div style={{ textAlign: "center", "--d": "0.75s", "--i": "0" }} className="ax-swatch">
-                  <div style={{ width: "34px", height: "34px", borderRadius: "10px", background: "#121611", border: "1px solid #e4dfd5" }}></div>
-                  <span style={{ display: "block", marginTop: "4px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", fontWeight: "600", color: "#8b8e85" }}>
-                    #121611
-                  </span>
-                </div>
-                <div style={{ textAlign: "center", "--d": "0.87s", "--i": "1" }} className="ax-swatch">
-                  <div style={{ width: "34px", height: "34px", borderRadius: "10px", background: "#D2F53F", border: "1px solid #e4dfd5" }}></div>
-                  <span style={{ display: "block", marginTop: "4px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", fontWeight: "600", color: "#8b8e85" }}>
-                    #D2F53F
-                  </span>
-                </div>
-                <div style={{ textAlign: "center", "--d": "0.99s", "--i": "2" }} className="ax-swatch">
-                  <div style={{ width: "34px", height: "34px", borderRadius: "10px", background: "#E6E8DF", border: "1px solid #e4dfd5" }}></div>
-                  <span style={{ display: "block", marginTop: "4px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", fontWeight: "600", color: "#8b8e85" }}>
-                    #E6E8DF
-                  </span>
-                </div>
-                <div style={{ textAlign: "center", "--d": "1.11s", "--i": "3" }} className="ax-swatch">
-                  <div style={{ width: "34px", height: "34px", borderRadius: "10px", background: "#ffffff", border: "1px solid #e4dfd5" }}></div>
-                  <span style={{ display: "block", marginTop: "4px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", fontWeight: "600", color: "#8b8e85" }}>
-                    #FFFFFF
-                  </span>
-                </div>
-              </div>
+              <b className="ax-btn au-pin au-pin--1" style={{ "--d": ".9s" }}>1</b>
+              <b className="ax-btn au-pin au-pin--2" style={{ "--d": "1.3s" }}>2</b>
+              <b className="ax-btn au-pin au-pin--3" style={{ "--d": "1.7s" }}>3</b>
             </div>
-            <img loading="lazy" decoding="async" alt="" aria-hidden="true" src="/img/ivory-cube-s.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "14px", top: "12px", width: "70px", transform: "rotate(-8deg)", filter: "drop-shadow(0 14px 18px rgba(60,70,20,.22))", "--d": "1.25s" }} className="ax-3d" />
-            <img loading="lazy" decoding="async" alt="" aria-hidden="true" src="/img/star-s.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "30px", bottom: "6px", width: "44px", transform: "rotate(16deg)", filter: "drop-shadow(0 8px 12px rgba(120,160,10,.35))", "--d": "1.4s" }} className="ax-3d" />
+            <div className="ax-badge au-report" style={{ "--d": ".6s" }}>
+              <b className="au-report__t">{t("Звіт")}</b>
+              {["Заголовок", "Кнопка", "Форма"].map((x, i) => (
+                <span key={x} className="ax-row au-report__r" style={{ "--d": `${1.1 + i * 0.4}s` }}>
+                  <svg aria-hidden="true" fill="none" height="8" stroke="#121611" strokeLinecap="round" strokeLinejoin="round" strokeWidth="4" viewBox="0 0 24 24" width="8"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                  {t(x)}
+                </span>
+              ))}
+            </div>
+            <span className="au-lens" aria-hidden="true">
+              <svg fill="none" height="58" viewBox="0 0 58 58" width="58">
+                <path d="M38 38l14 14" stroke="#121611" strokeLinecap="round" strokeWidth="8" />
+                <circle cx="24" cy="24" fill="rgba(210,245,63,.2)" r="19" stroke="#121611" strokeWidth="5" />
+                <circle cx="24" cy="24" r="19" stroke="#D2F53F" strokeWidth="2" />
+                <path d="M14 22a11 11 0 0 1 8-8" stroke="#fff" strokeLinecap="round" strokeWidth="2.6" />
+              </svg>
+            </span>
           </div>
         </div>
         <div className="svc-cta" style={{ gridColumn: "span 12", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "32px", padding: "36px 40px", borderRadius: "28px", background: "rgba(255,255,255,.04)", border: "1px solid rgba(255,255,255,.12)" }}>

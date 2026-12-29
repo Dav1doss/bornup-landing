@@ -46,8 +46,8 @@ export const POPUP_COPY: Record<string, PopupCopy> = {
     name: "UI/UX для вебсервісів",
   },
   mobile: {
-    title: ["Мобільний застосунок", "для iOS та Android"],
-    consult: "визначимо функції першої версії",
+    title: ["Дизайн застосунку", "для iOS та Android"],
+    consult: "визначимо екрани першої версії",
     proto: "застосунку",
     name: "Дизайн мобільних застосунків",
   },
@@ -58,10 +58,10 @@ export const POPUP_COPY: Record<string, PopupCopy> = {
     name: "Редизайн",
   },
   audit: {
-    title: ["UX-аудит і впізнаваний", "вигляд продукту"],
+    title: ["UX-аудит: що заважає", "вашим користувачам"],
     consult: "розберемо слабкі місця інтерфейсу",
     proto: "з рішеннями",
-    name: "Аудит і брендинг",
+    name: "Аудит",
   },
   // «Про нас» directions
   strategy: {

@@ -567,3 +567,40 @@ html::-webkit-scrollbar-thumb:hover { background: #8DBF00; }
 .rw-src { font-size: 13.5px; line-height: 19px; font-weight: 600; color: #b9bdb3; }
 .rw-note { margin: 32px auto 0; max-width: 760px; text-align: center; text-wrap: balance; font-size: 14px; line-height: 22px; font-weight: 500; color: #a9ada2; }
 @media (max-width: 767px) { .rw-note { margin-top: 24px; font-size: 13px; line-height: 20px; } }
+
+/* «Аудит» card: a page under review, the lens goes from one weak spot to the next, the report fills up */
+.au-win { position: absolute; left: 18px; right: 112px; top: 16px; bottom: -14px; border-radius: 12px; background: #fff; border: 1px solid rgba(18,22,17,.08); box-shadow: 0 22px 44px rgba(20,26,20,.18); }
+.au-bar { display: flex; align-items: center; gap: 5px; height: 22px; padding: 0 10px; border-radius: 12px 12px 0 0; background: #f6f4ef; border-bottom: 1px solid rgba(18,22,17,.06); }
+.au-bar i { width: 6px; height: 6px; border-radius: 50%; background: #e5c1b8; }
+.au-bar i:nth-child(2) { background: #e8d7a4; }
+.au-bar i:nth-child(3) { background: #c6dcae; }
+.au-page { position: relative; height: 185px; padding: 12px; box-sizing: border-box; overflow: hidden; }
+.au-page i { display: block; border-radius: 4px; }
+.au-spot { box-sizing: border-box; padding: 6px; border: 1.5px dashed #e2694f; border-radius: 8px; background: rgba(226,105,79,.07); }
+.au-spot--1 i { height: 9px; background: #121611; }
+.au-spot--1 i + i { margin-top: 5px; }
+.au-lines { padding: 8px 7px; }
+.au-lines i { height: 4px; background: #dedfd6; }
+.au-lines i + i { margin-top: 5px; }
+.au-spot--2 { width: 96px; padding: 5px; }
+.au-spot--2 i { height: 18px; border-radius: 9px; background: #e6e8df; }
+.au-spot--3 { display: flex; gap: 6px; margin-top: 9px; }
+.au-spot--3 i { flex: 1; height: 20px; border-radius: 6px; background: #f3f1ea; border: 1px solid #e4dfd5; }
+.au-pin { position: absolute; width: 19px; height: 19px; border-radius: 50%; background: #121611; color: #D2F53F; font: 800 10px/19px 'Montserrat', 'Onest', sans-serif; text-align: center; box-shadow: 0 0 0 2px #fff; }
+.au-pin--1 { left: 3px; top: 25px; }
+.au-pin--2 { left: 3px; top: 92px; }
+.au-pin--3 { right: 4px; top: 126px; }
+.au-report { position: absolute; right: 12px; top: 28px; width: 116px; box-sizing: border-box; padding: 10px 11px 11px; border-radius: 14px; background: #121611; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 16px 30px rgba(0,0,0,.34); font-family: 'Montserrat', 'Onest', sans-serif; color: #fff; }
+.au-report__t { display: block; margin-bottom: 7px; font-size: 11.5px; line-height: 14px; font-weight: 700; }
+.au-report__r { display: flex; align-items: center; gap: 6px; font-size: 9.5px; line-height: 14px; font-weight: 600; color: #e6e8df; white-space: nowrap; }
+.au-report__r + .au-report__r { margin-top: 5px; }
+.au-report__r svg { flex: none; box-sizing: content-box; padding: 2.5px; border-radius: 50%; background: #D2F53F; }
+.au-lens { position: absolute; left: 100px; top: 86px; width: 58px; height: 58px; filter: drop-shadow(0 8px 12px rgba(18,22,17,.28)); }
+.au-lens svg { display: block; }
+.au-scan { position: absolute; left: 0; right: 0; top: 0; height: 46px; opacity: 0; background: linear-gradient(180deg, rgba(210,245,63,0), rgba(210,245,63,.38)); border-bottom: 2px solid #b6db1f; }
+@keyframes auLens { 0%, 12%, 100% { translate: 0 0; } 28%, 42% { translate: -40px -52px; } 60%, 78% { translate: 22px 34px; } }
+@keyframes auScan { 0% { opacity: 0; translate: 0 -48px; } 12%, 85% { opacity: 1; } 100% { opacity: 0; translate: 0 140px; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .svc-card:hover .au-scan { animation: auScan 1.5s ease-in-out .5s 1 both; }
+  .svc-card:hover .au-lens { animation: auLens 5.2s ease-in-out .7s infinite; }
+}
