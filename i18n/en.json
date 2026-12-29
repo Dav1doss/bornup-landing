@@ -405,7 +405,6 @@
   "Запуск і дані": "Launch and data",
   "Деплой за хвилини, аналітика з першого дня.": "Deployed in minutes, with analytics from day one.",
   "Прозорий процес: ви бачите статус проєкту будь-коли.": "A transparent process: check your project's status at any time.",
-  "Що кажуть замовники, з якими Давид працював особисто.": "What clients who worked with David directly say.",
   "Показати всі відгуки": "Show all reviews",
   "Показати ще": "Show more",
   "Згорнути": "Show less",
@@ -463,5 +462,6 @@
   "Вгору": "Back to top",
   "людина <0>від брифу</0><1/><2>до запуску</2>": "person <0>from brief</0><1/><2>to launch</2>",
   "Ваш проєкт<0/>у надійних руках": "Your project<0/>is in safe hands",
-  "Я — <0>експерт з UI/UX і продуктового дизайну</0>. Шість років перетворюю складні ідеї на зрозумілі продукти: від лендінгів та e-commerce до SaaS, CRM і ERP. Тепер особисто веду ваш проєкт від дизайну до розробки та запуску.": "I'm an <0>expert in UI/UX and product design</0>. For six years I've been turning complex ideas into clear products: from landing pages and e-commerce to SaaS, CRM and ERP. Now I personally lead your project from design to development and launch."
+  "Я — <0>експерт з UI/UX і продуктового дизайну</0>. Шість років перетворюю складні ідеї на зрозумілі продукти: від лендінгів та e-commerce до SaaS, CRM і ERP. Тепер особисто веду ваш проєкт від дизайну до розробки та запуску.": "I'm an <0>expert in UI/UX and product design</0>. For six years I've been turning complex ideas into clear products: from landing pages and e-commerce to SaaS, CRM and ERP. Now I personally lead your project from design to development and launch.",
+  "Що кажуть замовники, з якими працював Давид.": "What clients who have worked with David say."
 }

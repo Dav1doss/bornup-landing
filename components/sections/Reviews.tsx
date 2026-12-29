@@ -49,7 +49,7 @@ export default function Reviews({ t }: { t: T }) {
       <div aria-hidden="true" className="rw__glow" />
       <div className="rw-head">
         <h2 className="h2x">{t.rich("Добра робота.<0/><1>Міцні партнерства.</1>", [<br />, <span />])}</h2>
-        <p className="rw-lead">{t("Що кажуть замовники, з якими Давид працював особисто.")}</p>
+        <p className="rw-lead">{t("Що кажуть замовники, з якими працював Давид.")}</p>
       </div>
       {/* three columns that scroll on their own: the outer ones up, the middle one down, each at its own speed;
           every column is rendered twice for a seamless loop (the copy is hidden from screen readers) */}
