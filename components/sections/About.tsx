@@ -25,11 +25,7 @@ const chips = (t: T) => (
         <span className="dir-chip__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z" /><path d="M3 12l9 4.5 9-4.5" /><path d="M3 16.5l9 4.5 9-4.5" /></svg></span>
         {t("Дизайн-системи")}
       </a>
-      <a href="#contact" className="dir-chip" data-topic="seo" data-service={"Лендінг або\u00a0сайт"} style={{ "--i": "5", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-        <span className="dir-chip__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 20V10" /><path d="M10 20V4" /><path d="M16 20v-7" /><path d="M22 20H2" /></svg></span>
-        {t("SEO й\u00a0аналітика")}
-      </a>
-      <a href="#contact" className="dir-chip" data-topic="support" style={{ "--i": "6", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+      <a href="#contact" className="dir-chip" data-topic="support" style={{ "--i": "5", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
         <span className="dir-chip__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" /><path d="M5.6 5.6l4 4" /><path d="M14.4 14.4l4 4" /><path d="M18.4 5.6l-4 4" /><path d="M9.6 14.4l-4 4" /></svg></span>
         {t("Підтримка після запуску")}
       </a>
@@ -85,8 +81,8 @@ export default function About({ t }: { t: T }) {
             <div className="about__all">{ALL}</div>
             {/* phones: two lines moving in opposite directions */}
             <div className="about__lines">
-              <Line chips={ALL.slice(0, 4)} />
-              <Line chips={ALL.slice(4)} back />
+              <Line chips={ALL.slice(0, 3)} />
+              <Line chips={ALL.slice(3)} back />
             </div>
           </div>
         </div>
