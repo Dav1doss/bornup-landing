@@ -1166,7 +1166,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 .fd__stats span { display: block; margin-top: 10px; font-size: 14.5px; line-height: 20px; font-weight: 600; color: #55584f; letter-spacing: -0.02em; }
 .fd__stats span b { color: #121611; font-weight: 700; }
 .fd__chips { margin-top: 48px !important; }
-.fd__chips .about__all { display: flex; flex-wrap: wrap; gap: 5px; }
+.fd__chips .about__all { display: flex; flex-wrap: wrap; gap: 12px; }
 .fd-sheet .dir-chip { gap: 7px; height: 38px !important; padding: 0 11px 0 4px !important; border: 1px solid #e4dfd5 !important; font-size: 13px !important; letter-spacing: -0.01em; }
 .fd-sheet .dir-chip__ico { width: 30px; height: 30px; transition: background-color .3s var(--t-out, ease), transform .3s var(--t-out, ease); }
 .fd-sheet .dir-chip__ico svg { width: 14px; height: 14px; transition: transform .3s var(--t-out, ease); }
