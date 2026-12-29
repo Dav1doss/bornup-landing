@@ -83,7 +83,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - «Етапи»: `components/process/MobileStages.tsx`, a swipe slider of light cards with a small animated picture, arrows and dots; the desktop scene (`.proc-plate`) and the CTA button are hidden.
 - Cases: stories (`components/CaseStories.tsx`): avatars, 6 s progress bar, tap left/right or swipe; it pauses off screen, while pressed and while a case is open (`case-modal` event). «Детальніше» opens `components/CaseSheet.tsx`, a white full-screen page about the case (rendered by `CaseModal`). Case pictures shared with desktop live in `components/case-covers.tsx`.
 - Privacy page: the contents are a sticky bar that opens into a list (`components/LegalToc.tsx`, `tocBar`); the offer page keeps the plain list.
-- Case page gallery: the cover and drawn screens (`components/case-screens.tsx`; Aroma and Lumen so far), otherwise real screenshots.
+- Case page gallery: the cover and drawn screens (`components/case-screens.tsx`; Lumen so far), otherwise real screenshots.
 - Tablet (768–1199px): overrides sit at the end of `app/responsive.css` («Tablet only»). Menu as on phones; cases two by two; the pinned stages block must fit in the window (checked down to 690px tall); from 960px the hero, the form and the footer go in columns.
 - `.only-phone` / `.not-phone` switch copy and elements between phones and wider screens.
 - Service illustrations keep their desktop layout and are zoomed to the card (`components/SvcFit.tsx`, below 1200px).

@@ -1,59 +1,38 @@
 /**
  * Case studies. Card text (type, what the company does, key request) and the screenshots shown in the case viewer.
- * Placeholder content: replace the images in /public/cases/ with real screenshots (any number per case, 16:10 works best).
+ * All but the first case are placeholder content: replace the images in /public/cases/ with real screenshots (any number per case, 16:10 works best).
  */
 export type CaseShot = { src: string; alt: string; w: number; h: number };
 export type CaseData = {
   slug: string; grad: string; initials: string; ava: string; type: string; name: string; about: string; req: string; chips: string[];
-  big: string; bigLabel: string; label: string; before: string; after: string; shots: CaseShot[];
+  /** label over `req` when it is not a client's request */
+  reqLabel?: string;
+  big?: string; bigLabel?: string; label?: string; before?: string; after?: string; shots: CaseShot[];
 };
 
 export const CASES: CaseData[] = [
+  // the first real case; no client request or figures were given, so the text only says what the screens show
   {
-    "slug": "aroma",
-    "initials": "A",
-    "ava": "linear-gradient(140deg, #3d2b22, #a8714a)",
-    "grad": "linear-gradient(135deg, #3d2b22, #9a6a46)",
-    "type": "Інтернет-магазин",
-    "name": "Aroma",
-    "req": "Продавали лише через Instagram — потрібен був магазин із підпискою на зерно.",
+    "slug": "fashion-app",
+    "initials": "F",
+    "ava": "linear-gradient(140deg, #2c4a12, #58b400)",
+    "grad": "linear-gradient(135deg, #141a14, #2c4a12)",
+    "type": "Дизайн застосунку",
+    "name": "Fashion E-commerce",
+    "reqLabel": "Завдання",
+    "req": "Зробити шлях від каталогу до оформлення замовлення коротким і зрозумілим.",
     "chips": [
       "Каталог",
-      "Кошик в 1 крок",
-      "Підписка",
-      "Аналітика"
+      "Картка товару",
+      "Кошик",
+      "UI/UX"
     ],
-    "big": "+212%",
-    "bigLabel": "продажів за 3 міс.",
-    "label": "конверсія кошика",
-    "before": "1.8%",
-    "after": "4.6%",
-    "about": "Обсмажування й доставка спешелті‑кави",
+    "about": "Мобільний магазин одягу та взуття",
     "shots": [
-      {
-        "src": "/cases/aroma-1.webp",
-        "alt": "Aroma: головний екран",
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "src": "/cases/aroma-2.webp",
-        "alt": "Aroma: ключовий розділ",
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "src": "/cases/aroma-3.webp",
-        "alt": "Aroma: фінальний блок",
-        "w": 1440,
-        "h": 900
-      },
-      {
-        "src": "/cases/aroma-4.webp",
-        "alt": "Aroma: екрани на телефоні",
-        "w": 1440,
-        "h": 900
-      }
+      { "src": "/cases/fashion-app-1.webp", "alt": "Fashion E-commerce: головна, товар і кошик", "w": 1440, "h": 900 },
+      { "src": "/cases/fashion-app-2.webp", "alt": "Fashion E-commerce: каталог", "w": 1440, "h": 900 },
+      { "src": "/cases/fashion-app-3.webp", "alt": "Fashion E-commerce: сторінка товару", "w": 1440, "h": 900 },
+      { "src": "/cases/fashion-app-4.webp", "alt": "Fashion E-commerce: товар і кошик", "w": 1440, "h": 900 }
     ]
   },
   {

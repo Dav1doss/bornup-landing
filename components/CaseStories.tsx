@@ -117,7 +117,7 @@ export default function CaseStories() {
               </div>
               <div className="stz-cover" aria-hidden="true">{COVERS[c.slug]}</div>
               <div className="stz-text">
-                <p className="stz-label is-lime">{t("Запит клієнта")}</p>
+                <p className="stz-label is-lime">{t(c.reqLabel ?? "Запит клієнта")}</p>
                 <p className="stz-req">{t(c.req)}</p>
                 <p className="stz-label">{t("Що зробили")}</p>
                 <ul>

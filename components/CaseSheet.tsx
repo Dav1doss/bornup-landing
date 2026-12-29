@@ -32,7 +32,7 @@ export default function CaseSheet({ item, onClose, onNext, onLead }: { item: Cas
       <header className="cs-head">
         <span className="cs-ava" style={{ background: item.ava }} aria-hidden="true">{item.initials}</span>
         <div>
-          <h2>{item.name}</h2>
+          <h2>{item.name.replace("-", "-\u2060") /* no break inside «E-commerce» */}</h2>
           <p>{t(item.about)}</p>
         </div>
         <button type="button" className="cs-x" aria-label={t("Закрити")} onClick={onClose}>
@@ -52,7 +52,7 @@ export default function CaseSheet({ item, onClose, onNext, onLead }: { item: Cas
       </div>
       <span className="cs-type">{t(item.type)}</span>
       <div className="cs-req">
-        <p className="cs-label">{t("Запит клієнта")}</p>
+        <p className="cs-label">{t(item.reqLabel ?? "Запит клієнта")}</p>
         <p>{t(item.req)}</p>
       </div>
       <p className="cs-label cs-label--list">{t("Що зробили")}</p>

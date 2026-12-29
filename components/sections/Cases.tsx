@@ -18,31 +18,30 @@ export default function Cases({ t }: { t: T }) {
           {t.rich("Чотири проєкти, чотири ніші\u00a0— і\u00a0в\u00a0кожному <0/><1>вимірюваний результат</1> для\u00a0бізнесу.", [<br />, <b style={{ color: "#121611" }} />])}
         </p>
         {/* TODO: remove once David sends the real cases */}
-        <div className="ph-pill-row"><span className="ph-pill">{t("Заглушки · реальні кейси надасть засновник")}</span></div>
+        <div className="ph-pill-row"><span className="ph-pill">{t("Кейси 2–4 — заглушки, реальні надасть засновник")}</span></div>
       </div>
       {/* phones: stories instead of the rows below */}
       <CaseStories />
       <div className="cz-row" style={{ display: "flex", gap: "56px", alignItems: "center", marginTop: "64px" }}>
-        <div className="cz-vis" data-case="aroma" style={{ position: "relative", width: "720px", flex: "none" }}>
-          <span className="ph-pill ph-pill--tag">{t("Заглушка")}</span>
-          {COVERS.aroma}
+        <div className="cz-vis" data-case="fashion-app" style={{ position: "relative", width: "720px", flex: "none" }}>
+          {COVERS["fashion-app"]}
         </div>
         <div style={{ flex: "1", display: "flex", flexDirection: "column", justifyContent: "center", padding: "8px 8px", fontFamily: "'Montserrat', 'Onest', sans-serif" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <span style={{ display: "block" }}>
               <span style={{ display: "block", fontSize: "16px", fontWeight: "700", color: "#33362f" }}>
-                {t("Інтернет-магазин")}
+                {t("Дизайн застосунку")}
               </span>
             </span>
           </div>
           <h3 className="cz-h3" style={{ margin: "22px 0 0", fontSize: "44px", lineHeight: "1.02", fontWeight: "800", letterSpacing: "-0.04em", color: "#121611" }}>
-            Aroma
+            Fashion E-commerce
           </h3>
           <p className="cz-about" style={{ margin: "8px 0 0", fontSize: "17px", lineHeight: "26px", fontWeight: "600", color: "#55584f" }}>
-            {t("Обсмажування й доставка спешелті\u2011кави")}
+            {t("Мобільний магазин одягу та\u00a0взуття")}
           </p>
           <p style={{ margin: "14px 0 0", fontSize: "16.5px", lineHeight: "26px", fontWeight: "500", color: "#33362f" }}>
-            {t.rich("<0>Запит:</0> Продавали лише через Instagram — потрібен був магазин із підпискою на зерно.", [<b style={{ color: "#121611" }} />])}
+            {t.rich("<0>Завдання:</0> Зробити шлях від каталогу до\u00a0оформлення замовлення коротким і\u00a0зрозумілим.", [<b style={{ color: "#121611" }} />])}
           </p>
           <div style={{ marginTop: "18px" }}>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
@@ -50,18 +49,18 @@ export default function Cases({ t }: { t: T }) {
                 {t("Каталог")}
               </span>
               <span style={{ display: "inline-flex", height: "30px", alignItems: "center", padding: "0 12px", borderRadius: "999px", background: "#fff", border: "1px solid #e6e2d8", color: "#33362f", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600" }}>
-                {t("Кошик в 1 крок")}
+                {t("Картка товару")}
               </span>
               <span style={{ display: "inline-flex", height: "30px", alignItems: "center", padding: "0 12px", borderRadius: "999px", background: "#fff", border: "1px solid #e6e2d8", color: "#33362f", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600" }}>
-                {t("Підписка")}
+                {t("Кошик")}
               </span>
               <span style={{ display: "inline-flex", height: "30px", alignItems: "center", padding: "0 12px", borderRadius: "999px", background: "#fff", border: "1px solid #e6e2d8", color: "#33362f", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600" }}>
-                {t("Аналітика")}
+                UI/UX
               </span>
             </div>
           </div>
           <div style={{ marginTop: "28px" }}>
-            <button type="button" className="cz-more" data-case="aroma" aria-label={t("Детальніше про кейс Aroma")}>
+            <button type="button" className="cz-more" data-case="fashion-app" aria-label={t("Детальніше про кейс Fashion E-commerce")}>
               <span className="cz-more__text">{t("Детальніше")}</span>
               <span className="cz-more__dot" aria-hidden="true">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>
