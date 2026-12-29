@@ -562,3 +562,8 @@ html::-webkit-scrollbar { width: 10px; }
 html::-webkit-scrollbar-track { background: #efebe3; }
 html::-webkit-scrollbar-thumb { background: #121611; border: 2px solid #efebe3; border-radius: 999px; }
 html::-webkit-scrollbar-thumb:hover { background: #8DBF00; }
+
+/* where the reviews come from */
+.rw-src { font-size: 13.5px; line-height: 19px; font-weight: 600; color: #b9bdb3; }
+.rw-note { margin: 32px auto 0; max-width: 760px; text-align: center; text-wrap: balance; font-size: 14px; line-height: 22px; font-weight: 500; color: #a9ada2; }
+@media (max-width: 767px) { .rw-note { margin-top: 24px; font-size: 13px; line-height: 20px; } }

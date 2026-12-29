@@ -5,12 +5,14 @@ export type Review = {
   text: string;
   /** ordered from the founder before the studio: shows «До BornUp Studio» */
   freelance?: boolean;
+  /** where the review was left, key for t(); shown under the text, no link (client's decision) */
+  source?: string;
 };
 
 // Real words of clients about the founder's own design orders. Only Golden Shave is signed: no invented names,
 // jobs, photos or years, and no link to the marketplace. Column = index % 3; phones show only column 0, tablets 0 and 1.
 export const REVIEWS: Review[] = [
-  { freelance: true, text: "Дякую за хорошу роботу! Давид досить оперативно намалював у Figma особистий кабінет на кшталт соцмережі для стартапу. Якісно, оперативно, також швидко вносив потрібні правки за проєктом." },
+  { freelance: true, source: "Відгук із Freelancehunt", text: "Дякую за хорошу роботу! Давид досить оперативно намалював у Figma особистий кабінет на кшталт соцмережі для стартапу. Якісно, оперативно, також швидко вносив потрібні правки за проєктом." },
   { freelance: true, text: "Переваги: швидкість роботи, адекватні ціни, повне розуміння завдання, індивідуальний підхід. Недоліки: на 100% відсутні. Наполегливо рекомендую цю людину. Завжди приємно спілкуватися, не доводиться витягувати жодної інформації. Одним словом, майстер своєї справи!" },
   { freelance: true, text: "Дуже ввічлива й приємна людина! Якість роботи на висоті, перевершила мої очікування! Вніс правки вже після здачі замовлення! Дякую, Давиде, успіхів, звертатимуся ще!" },
   { freelance: true, text: "Чудова робота! Дуже точне влучання в настрій. Рекомендую як відповідального та креативного виконавця. Приємно мати з вами справу!" },

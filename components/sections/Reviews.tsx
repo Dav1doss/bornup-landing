@@ -27,6 +27,7 @@ export default function Reviews({ t }: { t: T }) {
                   {r.freelance && <span className="rw-tag">{t("До BornUp Studio")}</span>}
                 </span>
                 <blockquote className="rw-card__text">{t(r.text)}</blockquote>
+                {r.source && <figcaption className="rw-src">{t(r.source)}</figcaption>}
                 {r.client && (
                   <figcaption className="rw-who">
                     <span className="rw-who__ava" aria-hidden="true">
@@ -44,6 +45,7 @@ export default function Reviews({ t }: { t: T }) {
           </div>
         ))}
       </div>
+      <p className="rw-note">{t("Відгуки залишили клієнти після виконаних замовлень на фриланс-біржах. Оригінали покажемо на запит.")}</p>
     </section>
   );
 }
