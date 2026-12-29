@@ -1164,12 +1164,17 @@ section[id], header[id] { scroll-margin-top: 80px; }
 .fd__stats > div:last-child { padding-right: 0; }
 .fd__num { display: block; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: #121611; }
 .fd__stats span { display: block; margin-top: 10px; font-size: 14.5px; line-height: 20px; font-weight: 600; color: #55584f; letter-spacing: -0.02em; }
-.fd__stats span b { color: #121611; font-weight: 800; }
+.fd__stats span b { color: #121611; font-weight: 700; }
 .fd__chips { margin-top: 48px !important; }
 .fd__chips .about__all { display: flex; flex-wrap: wrap; gap: 5px; }
-.fd-sheet .dir-chip { gap: 5px; height: 34px !important; padding: 0 8px 0 4px !important; border: 1px solid #e4dfd5 !important; font-size: 11.5px !important; letter-spacing: -0.01em; }
-.fd-sheet .dir-chip__ico { width: 26px; height: 26px; }
-.fd-sheet .dir-chip__ico svg { width: 12px; height: 12px; }
+.fd-sheet .dir-chip { gap: 7px; height: 38px !important; padding: 0 11px 0 4px !important; border: 1px solid #e4dfd5 !important; font-size: 13px !important; letter-spacing: -0.01em; }
+.fd-sheet .dir-chip__ico { width: 30px; height: 30px; transition: background-color .3s var(--t-out, ease), transform .3s var(--t-out, ease); }
+.fd-sheet .dir-chip__ico svg { width: 14px; height: 14px; transition: transform .3s var(--t-out, ease); }
+@media (hover: hover) {
+  .fd-sheet .dir-chip:hover .dir-chip__ico { background-color: #D2F53F; }
+  .fd-sheet .dir-chip:hover .dir-chip__ico svg { transform: rotate(-8deg) scale(1.08); }
+}
+.fd-sheet .dir-chip:focus-visible .dir-chip__ico { background-color: #D2F53F; }
 @media (min-width: 1200px) and (max-width: 1360px) { .fd-sheet { padding-left: 64px !important; padding-right: 64px !important; } }
 @media (max-width: 1199px) {
   .fd-sheet { margin: 24px 0 -200px !important; padding: 72px 40px 272px !important; }
@@ -1191,3 +1196,15 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* Hero → founder sheet: the gap under the button equals the gap from the header to the heading (29 Dec 2026). */
 @media (min-width: 1200px) { .hero { min-height: 0; padding-bottom: max(50px, calc(50px + (1440px - 100vw) * 0.2)); } }
 @media (min-width: 768px) and (max-width: 1199px) { .hero { padding-bottom: 20px; } }
+
+/* Inner padding equals the side padding (29 Dec 2026): «Наші послуги» at the bottom, «Етапи» at the top and bottom */
+#services { padding-bottom: 52px !important; }
+#process { padding-top: 64px !important; padding-bottom: 64px !important; }
+@media (max-width: 1199px) {
+  #services { padding-bottom: 40px !important; }
+  #process { padding-top: 40px !important; padding-bottom: 40px !important; }
+}
+@media (max-width: 767px) {
+  #services { padding-bottom: 16px !important; }
+  #process { padding-top: 20px !important; padding-bottom: 20px !important; }
+}

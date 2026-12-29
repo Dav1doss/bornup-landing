@@ -378,8 +378,8 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 .fd__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .fd__q { font-size: 120px; line-height: 70px; height: 56px; font-weight: 800; color: #D2F53F; }
 .fd__h2 { margin: 0; font-size: 60px; line-height: 1.06; font-weight: 800; letter-spacing: -0.035em; color: #121611; }
-.fd__p { margin: 24px 0 0; max-width: 620px; font-size: 19px; line-height: 31px; font-weight: 500; color: #33362f; }
-.fd__p b { color: #121611; font-weight: 700; }
+.fd__p { margin: 24px 0 0; max-width: 620px; font-size: 17px; line-height: 28px; font-weight: 500; color: #33362f; }
+.fd__p b { color: #121611; font-weight: 600; }
 .fd__p--2 { margin-top: 14px; }
 .fd__sign { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: 18px; }
 .fd__sig { font-size: 30px; font-style: italic; font-weight: 800; letter-spacing: -0.02em; color: #121611; }
@@ -505,20 +505,30 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   .fd-dirs .about__set .dir-chip__ico { width: 34px; height: 34px; }
 }
 
-/* ===== To top: a dark glass circle with a lime progress ring and a white arrow; on hover it turns lime with a dark arrow ===== */
-.to-top { position: fixed; right: 32px; bottom: 32px; z-index: 40; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: rgba(18,22,17,.78); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: inset 0 1px 0 rgba(255,255,255,.12); color: #fff; cursor: pointer; opacity: 0; visibility: hidden; translate: 0 16px; scale: .9; transition: opacity .35s, visibility .35s, translate .35s cubic-bezier(.2,.8,.2,1), scale .35s cubic-bezier(.2,.8,.2,1), background-color .25s, color .25s; }
+/* ===== To top: a glass circle with a progress ring. White glass, dark arrow and deep-lime ring over light sections;
+   dark glass, white arrow and lime ring over dark ones (the footer) — ToTop.tsx checks what lies under it and sets .is-dark.
+   At the end of the page the ring closes and glows (.is-done). Hover: lime with a dark arrow that lifts. ===== */
+.to-top { position: fixed; right: 32px; bottom: 32px; z-index: 40; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,.72); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4); box-shadow: inset 0 0 0 1px rgba(18,22,17,.08); color: #121611; cursor: pointer; opacity: 0; visibility: hidden; translate: 0 16px; scale: .9; transition: opacity .35s, visibility .35s, translate .35s cubic-bezier(.2,.8,.2,1), scale .35s cubic-bezier(.2,.8,.2,1), background-color .45s ease, color .45s ease, box-shadow .45s ease; }
 .to-top.is-on { opacity: 1; visibility: visible; translate: 0 0; scale: 1; }
-.to-top__ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; stroke-width: 2; }
-.to-top__track { stroke: rgba(255,255,255,.14); }
-.to-top__bar { stroke: #D2F53F; stroke-linecap: round; transition: stroke .25s; }
+.to-top__ring { position: absolute; inset: 0; width: 100%; height: 100%; rotate: -90deg; fill: none; stroke-width: 2.5; overflow: visible; }
+.to-top__track { stroke: rgba(18,22,17,.1); transition: stroke .45s ease; }
+.to-top__bar { stroke: #8DBF00; stroke-linecap: round; transition: stroke .45s ease, filter .45s ease; }
 .to-top__arrow { position: relative; transition: translate .3s cubic-bezier(.2,.8,.2,1); }
-.to-top:hover { background: #D2F53F; color: #121611; }
-.to-top:hover .to-top__track { stroke: rgba(18,22,17,.12); }
-.to-top:hover .to-top__bar { stroke: #121611; }
-.to-top:hover .to-top__arrow { translate: 0 -3px; }
-.to-top:focus-visible { outline: 2px solid #D2F53F; outline-offset: 3px; }
+.to-top.is-dark { background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); color: #fff; }
+.to-top.is-dark .to-top__track { stroke: rgba(255,255,255,.14); }
+.to-top.is-dark .to-top__bar { stroke: #D2F53F; }
+.to-top.is-done .to-top__bar { filter: drop-shadow(0 0 4px rgba(210,245,63,.75)); }
+.to-top.is-done .to-top__arrow { animation: toTopNudge 1.6s cubic-bezier(.4,0,.2,1) infinite; }
+@keyframes toTopNudge { 0%, 60%, 100% { translate: 0 0; } 30% { translate: 0 -4px; } }
+@media (hover: hover) {
+  .to-top:hover, .to-top.is-dark:hover { background: #D2F53F; color: #121611; box-shadow: inset 0 0 0 1px rgba(18,22,17,.06); }
+  .to-top:hover .to-top__track { stroke: rgba(18,22,17,.12); }
+  .to-top:hover .to-top__bar { stroke: #121611; filter: none; }
+  .to-top:hover .to-top__arrow { animation: none; translate: 0 -3px; }
+}
+.to-top:focus-visible { outline: 2px solid #8DBF00; outline-offset: 3px; }
 @media (max-width: 767px) { .to-top { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); width: 48px; height: 48px; } }
-@media (prefers-reduced-motion: reduce) { .to-top, .to-top__arrow, .to-top__bar { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .to-top, .to-top__arrow, .to-top__bar, .to-top__track { transition: none; animation: none !important; } }
 
 /* ===== Reviews marquee (29 Dec 2026): three columns scroll on their own — the outer ones up, the middle one down,
    each at its own speed; hover pauses a column. Each track holds the column twice, so -50% is one seamless loop. ===== */

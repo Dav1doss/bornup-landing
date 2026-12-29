@@ -87,7 +87,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - Tablet (768–1199px): overrides sit at the end of `app/responsive.css` («Tablet only»). Menu as on phones; cases two by two; the pinned stages block must fit in the window (checked down to 690px tall); from 960px the hero, the form and the footer go in columns.
 - `.only-phone` / `.not-phone` switch copy and elements between phones and wider screens.
 - Service illustrations keep their desktop layout and are zoomed to the card (`components/SvcFit.tsx`, below 1200px).
-- No CTA pinned to the bottom of the screen (removed at the client's request). The only fixed element is the round «Вгору» button (`components/ToTop.tsx`, styles «To top» in `interactions.css`): bottom-right, dark glass with a lime ring that fills with the scroll progress, lime on hover; shows after one screen of scrolling.
+- No CTA pinned to the bottom of the screen (removed at the client's request). The only fixed element is the round «Вгору» button (`components/ToTop.tsx`, styles «To top» in `interactions.css`): bottom-right, white glass with a deep-lime ring over light sections and dark glass with a lime ring over dark ones (it checks the background under itself), the ring fills with the scroll progress and glows at the end, lime on hover; shows after one screen of scrolling.
 - Scrolling: `components/SmoothScroll.tsx` eases a real mouse wheel (not trackpads/touch, not inside popups/menus, not with reduced motion) and leaves the wheel alone near «Етапи», so that block still rests the page. The page scrollbar is thin, dark on sand, deep lime on hover (end of `interactions.css`).
 - Hero: everything is centred. «Не просто підрядник»: edge to edge, small BornUp logo in the top right corner, direction chips as two lines moving in opposite directions (`.about__lines`; each is rendered twice for a seamless loop).
 - FAQ: heading centred (40px), then the questions; no «Не знайшли відповідь?» plate on phones. Footer link lists sit side by side; everything in the footer is centred (no dots before links).
@@ -99,3 +99,6 @@ Fill the legal details in `lib/legal.ts` and the [__] gaps in `/oferta`, real so
 - Button arrows: the dot turns on hover (CSS); `components/ArrowFlow.tsx` then runs a gradient over the round plate (`.dot-flow`), not over the arrow, while the mouse stays on the button.
 - Speed: fonts are variable files in `public/fonts` (`app/fonts.css`, preloaded in `RootShell`); decorative pictures are the small `-s.webp` copies with `loading="lazy"`; browsers cache `public/img` and `public/cases` for a month, so give a changed picture a new name.
 - Whole-page alignment rules are at the end of `app/responsive.css`: «Кейси» comes out from under «Послуги» at every width; at 1200–1280 the form stays beside the text; plates use `overflow: clip` so focusing an empty field does not scroll their content.
+
+- Inner padding: «Наші послуги» bottom and «Етапи» top/bottom equal the side padding (end of `responsive.css`).
+- Founder chips: 13px with 30px icons (3 rows on desktop); on hover the icon circle fills lime.

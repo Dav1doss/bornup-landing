@@ -79,7 +79,7 @@ export default function About({ t }: { t: T }) {
           <div className="fd__stats">
             <div><b className="fd__num">200+</b><span>{t.rich("<0>успішно завершених</0><1/>проєктів", [<b />, <br />])}</span></div>
             <div><b className="fd__num">6+</b><span>{t.rich("<0>років комерційного</0><1/>досвіду", [<b />, <br />])}</span></div>
-            <div><b className="fd__num">1</b><span>{t.rich("людина<0/><1>від брифу до запуску</1>", [<br />, <b />])}</span></div>
+            <div><b className="fd__num">1</b><span>{t.rich("людина <0>від брифу</0><1/><2>до запуску</2>", [<b />, <br />, <b />])}</span></div>
           </div>
           <div className="about__dirs fd__chips">
             <div className="about__all">{ALL}</div>
