@@ -277,7 +277,7 @@
   "Підтримка після запуску": "Wsparcie po wdrożeniu",
   "Ми <0>занурюємося у ваш бізнес</0>, проєктуємо інтерфейси, <1/>пишемо <2/>код і <3>залишаємося поруч після релізу</3>, щоб продукт ріс разом із вами.": "<0>Poznajemy Twój biznes</0>, projektujemy interfejsy, <1/>piszemy <2/>kod i <3>zostajemy z Tobą po wdrożeniu</3>, żeby produkt rósł razem z Tobą.",
   "Ідеї, втілені в життя": "Pomysły, które ożyły",
-  "Чотири проєкти, чотири ніші — і в кожному <0/><1>вимірюваний результат</1> для бізнесу.": "Cztery projekty, cztery branże — i w każdym <0/><1>mierzalny efekt</1> dla biznesu.",
+  "Чотири проєкти, чотири ніші: <0/><1>від мобільного застосунку до лендінгу</1>.": "Cztery projekty, cztery branże: <0/><1>od aplikacji mobilnej po landing page</1>.",
   "<0>Запит:</0> Пацієнти записувались лише телефоном — адміністратори не встигали.": "<0>Potrzeba:</0> Pacjenci zapisywali się tylko telefonicznie — rejestracja nie nadążała.",
   "Детальніше про кейс Lumen Clinic": "Więcej o realizacji Lumen Clinic",
   "<0>Запит:</0> Користувачі кидали тріал на онбордингу, підтримка тонула в питаннях.": "<0>Potrzeba:</0> Użytkownicy porzucali okres próbny na etapie onboardingu, a dział wsparcia tonął w pytaniach.",
@@ -479,5 +479,6 @@
   "Мобільний магазин одягу та взуття": "Mobilny sklep z odzieżą i obuwiem",
   "Детальніше про кейс Fashion E-commerce": "Więcej o projekcie Fashion E-commerce",
   "<0>Завдання:</0> Зробити шлях від каталогу до оформлення замовлення коротким і зрозумілим.": "<0>Zadanie:</0> Skrócić i uprościć drogę od katalogu do złożenia zamówienia.",
-  "Кейси 2–4 — заглушки, реальні надасть засновник": "Projekty 2–4 to makiety, prawdziwe doda założyciel"
+  "Кейси 2–4 — заглушки, реальні надасть засновник": "Projekty 2–4 to makiety, prawdziwe doda założyciel",
+  "Концепт застосунку": "Koncept aplikacji"
 }

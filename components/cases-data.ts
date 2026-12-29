@@ -11,13 +11,13 @@ export type CaseData = {
 };
 
 export const CASES: CaseData[] = [
-  // the first real case; no client request or figures were given, so the text only says what the screens show
+  // the first real case, David's own concept (not a client's order); no request or figures were given, so the text only says what the screens show
   {
     "slug": "fashion-app",
     "initials": "F",
     "ava": "linear-gradient(140deg, #2c4a12, #58b400)",
     "grad": "linear-gradient(135deg, #141a14, #2c4a12)",
-    "type": "Дизайн застосунку",
+    "type": "Концепт застосунку",
     "name": "Fashion E-commerce",
     "reqLabel": "Завдання",
     "req": "Зробити шлях від каталогу до оформлення замовлення коротким і зрозумілим.",

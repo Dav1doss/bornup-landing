@@ -15,7 +15,7 @@ export default function Cases({ t }: { t: T }) {
           {t("Ідеї, втілені в\u00a0життя")}
         </h2>
         <p style={{ margin: "20px auto 0", maxWidth: "720px", fontSize: "19px", lineHeight: "29px", fontWeight: "500", color: "#55584f" }}>
-          {t.rich("Чотири проєкти, чотири ніші\u00a0— і\u00a0в\u00a0кожному <0/><1>вимірюваний результат</1> для\u00a0бізнесу.", [<br />, <b style={{ color: "#121611" }} />])}
+          {t.rich("Чотири проєкти, чотири ніші: <0/><1>від мобільного застосунку до\u00a0лендінгу</1>.", [<br />, <b style={{ color: "#121611" }} />])}
         </p>
         {/* TODO: remove once David sends the real cases */}
         <div className="ph-pill-row"><span className="ph-pill">{t("Кейси 2–4 — заглушки, реальні надасть засновник")}</span></div>
@@ -30,7 +30,7 @@ export default function Cases({ t }: { t: T }) {
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
             <span style={{ display: "block" }}>
               <span style={{ display: "block", fontSize: "16px", fontWeight: "700", color: "#33362f" }}>
-                {t("Дизайн застосунку")}
+                {t("Концепт застосунку")}
               </span>
             </span>
           </div>
