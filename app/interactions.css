@@ -439,7 +439,6 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 .rw-card__q { font-size: 54px; line-height: .6; height: 22px; font-weight: 800; color: #D2F53F; }
 .rw-tag { flex-shrink: 0; height: 26px; padding: 0 11px; display: inline-flex; align-items: center; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); font-size: 12px; font-weight: 700; color: #b9bdb3; }
 .rw-card__text { margin: 0; font-size: 17px; line-height: 27px; font-weight: 600; letter-spacing: -0.01em; color: #fff; }
-.rw-mark { padding: 1px 6px; border-radius: 6px; background: #D2F53F; color: #121611; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .rw-ph, .rw-ph__label { display: block; }
 .rw-ph__label { font-size: 15px; line-height: 27px; color: rgba(255,255,255,.55); }
 .rw-ph__line { display: flex; align-items: center; gap: 8px; height: 27px; }
