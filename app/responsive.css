@@ -1214,3 +1214,11 @@ section[id], header[id] { scroll-margin-top: 80px; }
 .fd-sheet .fd__stats > div { flex: none; padding: 0 !important; border: 0 !important; }
 .fd-sheet .fd__sep { flex: 1; display: flex; justify-content: center; min-width: 24px; }
 .fd-sheet .fd__sep::before { content: ""; width: 1px; background: #e4dfd5; }
+/* phones: the founder numbers go in rows, number on the left (in columns the last one was cut by the screen edge) */
+@media (max-width: 767px) {
+  .fd-sheet .fd__stats { flex-direction: column; gap: 14px; }
+  .fd-sheet .fd__stats > div { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: center; }
+  .fd-sheet .fd__stats span { margin-top: 0; font-size: 14px; line-height: 19px; }
+  .fd-sheet .fd__sep { flex: none; width: 100%; height: 1px; background: #e4dfd5; }
+  .fd-sheet .fd__sep::before { display: none; }
+}
