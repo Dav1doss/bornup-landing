@@ -60,7 +60,6 @@ export default function About({ t }: { t: T }) {
           <div className="fd__photo" role="img" aria-label={t("Фото Давида")}>{t("Фото Давида")}</div>
           <img loading="lazy" className="fd__star" src="/img/star-s.webp" alt="" aria-hidden="true" />
           <div className="fd__name">
-            <span className="fd__ava" aria-hidden="true">{t("Д")}</span>
             <span>
               <b>{t("Давид")}</b>
               <span>{t("засновник BornUp Studio")}</span>
@@ -74,7 +73,9 @@ export default function About({ t }: { t: T }) {
           </p>
           <div className="fd__stats">
             <div><b className="fd__num">200+</b><span>{t.rich("<0>успішно завершених</0><1/>проєктів", [<b />, <br />])}</span></div>
+            <i className="fd__sep" aria-hidden="true" />
             <div><b className="fd__num">6+</b><span>{t.rich("<0>років комерційного</0><1/>досвіду", [<b />, <br />])}</span></div>
+            <i className="fd__sep" aria-hidden="true" />
             <div><b className="fd__num">1</b><span>{t.rich("людина <0>від брифу</0><1/><2>до запуску</2>", [<b />, <br />, <b />])}</span></div>
           </div>
           <div className="about__dirs fd__chips">
