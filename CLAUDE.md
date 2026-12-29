@@ -43,8 +43,8 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 
 - BornUp is a founder's studio: David runs every project himself, there is no team. Do not write «команда» about BornUp.
 - Name: «BornUp Studio» in visible copy (logo stays the picture).
-- Hero: «Перетворюємо / ідеї на / цифрові продукти» and the button only: no lead paragraph, the stats row is hidden (`STATS` kept in `Hero.tsx`).
-- «Про нас» (`About.tsx`, styles «Founder block» in `interactions.css`): photo slot «Фото Давида» (TODO: real photo), heading, two paragraphs, button, three facts. The direction chips (with icons) sit on their own plate «З чим я працюю» (`.fd-dirs`).
+- Hero: «Від ідеї / до продукту, / готового до зростання», a two-line lead «Створюємо сайти під ключ: …» and the button; the stats row is hidden (`STATS` kept in `Hero.tsx`).
+- «Про нас» (`About.tsx`, styles «Founder block» in `interactions.css`): a full-width white sheet (`.fd-sheet`, styles «Founder sheet» at the end of `responsive.css`) that «Наші послуги» overlaps from below, like «Кейси». Photo slot «Фото Давида» (TODO: real photo), heading, one paragraph (Senior UI/UX & Product Designer), three stats with dividers, small direction chips with icons.
 - Services: all six cards as before (incl. mobile apps and audit/branding). The lead form offers four services (no mobile app, no audit/branding).
 - Cases carry «Заглушка» marks (`.ph-pill`) until David sends real cases; reviews are placeholders in `components/reviews-data.ts`.
 - FAQ 07 «Ви працюєте самі?». The consent checkbox starts unchecked.

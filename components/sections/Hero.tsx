@@ -22,15 +22,16 @@ export default function Hero({ t }: { t: T }) {
       <div className="hero__inner">
         <div className="hero__text">
           <h1 className="hero__title">
-            <span className="hero__line">{t("Перетворюємо")}</span>
-            <span className="hero__line">{t("ідеї\u00a0на")}</span>
+            <span className="hero__line">{t("Від ідеї")}</span>
+            <span className="hero__line">{t("до\u00a0продукту,")}</span>
             <span className="hero__plate-wrap">
-              <span className="hero__plate">{t("цифрові продукти")}</span>
+              <span className="hero__plate">{t("готового до зростання")}</span>
               <span className="hero__spark">
                 <Star size={30} fill="#121611" />
               </span>
             </span>
           </h1>
+          <p className="hero__lead hero__lead--short">{t.rich("Створюємо сайти під ключ:<0/>від структури й дизайну до коду та запуску.", [<br className="hero__br" />])}</p>
           <a href="#contact" className="hero__btn">
             <span>{t("Обговорити проєкт")}</span>
             <span className="hero__btn-dot" aria-hidden="true">

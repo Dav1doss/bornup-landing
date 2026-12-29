@@ -51,59 +51,46 @@ const ARROW = (
   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }}><path d="M7 17L17 7" /><path d="M8 7h9v9" /></svg>
 );
 
-/** «Ваш проєкт веду я особисто»: the founder block (canvas «Ітерація 3 · Блок засновника», variant A). Styles: «Founder block» in app/interactions.css. */
+/** «Ваш проєкт веду я особисто»: the founder block (canvas «Ітерація 2 · Desktop — студія засновника»). A full-width white sheet that
+ * «Наші послуги» overlaps from below, like «Кейси» comes out from under it. Styles: «Founder sheet» at the end of app/responsive.css. */
 export default function About({ t }: { t: T }) {
   const ALL = Children.toArray((chips(t) as ReactElement<{ children: ReactElement[] }>).props.children);
   return (
-    <div data-dc-group="" style={{ boxSizing: "border-box" }}>
-      <section className="about fd" id="about">
-        <div aria-hidden="true" className="fd__grid" />
-        <div className="about__plate fd__plate">
-          <div className="fd__row">
-            <div className="fd__media">
-              {/* TODO: David's photo goes here (replace the slot with <img src="/img/david.webp" …>). */}
-              <div className="fd__photo" role="img" aria-label={t("Фото Давида")}>{t("Фото Давида")}</div>
-              <img loading="lazy" className="fd__star" src="/img/star-s.webp" alt="" aria-hidden="true" />
-              <div className="fd__name">
-                <span className="fd__ava" aria-hidden="true">{t("Д")}</span>
-                <span>
-                  <b>{t("Давид")}</b>
-                  <span>{t("засновник BornUp Studio")}</span>
-                </span>
-              </div>
-            </div>
-            <div className="fd__body">
-              <h2 className="fd__h2">{t.rich("Ваш проєкт веду<0/>я особисто.", [<br />])}</h2>
-              <p className="fd__p">
-                {t.rich("Перш ніж відкрити студію, я виконав <0>понад 200 замовлень</0> на фрілансі й працював над проєктами в компаніях. Тепер увесь цей досвід працює на ваш проєкт.", [<b />])}
-              </p>
-              <p className="fd__p fd__p--2">{t("Без менеджерів-посередників: ви говорите з тим, хто проєктує й пише код.")}</p>
-              <div className="fd__sign">
-                <a href="#contact" className="btn-dark fd__btn">
-                  <span>{t("Обговорити проєкт")}</span>
-                  <span className="btn-dot">{ARROW}</span>
-                </a>
-              </div>
-              <div className="fd__facts">
-                <div className="fd__fact"><b>200+</b><span>{t("замовлень на фрілансі до BornUp Studio")}</span></div>
-                <div className="fd__fact"><b>6+</b><span>{t("років комерційного досвіду")}</span></div>
-                <div className="fd__fact fd__fact--dark"><b>1</b><span>{t("людина від брифу до запуску")}</span></div>
-              </div>
+    <section className="fd-sheet" id="about">
+      <div aria-hidden="true" className="fd__grid" />
+      <div className="fd__row">
+        <div className="fd__media">
+          {/* TODO: David's photo goes here (replace the slot with <img src="/img/david.webp" …>). */}
+          <div className="fd__photo" role="img" aria-label={t("Фото Давида")}>{t("Фото Давида")}</div>
+          <img loading="lazy" className="fd__star" src="/img/star-s.webp" alt="" aria-hidden="true" />
+          <div className="fd__name">
+            <span className="fd__ava" aria-hidden="true">{t("Д")}</span>
+            <span>
+              <b>{t("Давид")}</b>
+              <span>{t("засновник BornUp Studio")}</span>
+            </span>
+          </div>
+        </div>
+        <div className="fd__body">
+          <h2 className="fd__h2">{t.rich("Ваш проєкт веду<0/>я особисто.", [<br />])}</h2>
+          <p className="fd__p">
+            {t.rich("Я <0>Senior UI/UX & Product Designer</0> з великим досвідом у різних нішах: від лендінгів та e-commerce до SaaS, CRM і ERP. Тепер особисто веду ваш проєкт від дизайну до розробки і запуску.", [<b />])}
+          </p>
+          <div className="fd__stats">
+            <div><b className="fd__num">200+</b><span>{t.rich("<0>успішно завершених</0><1/>проєктів", [<b />, <br />])}</span></div>
+            <div><b className="fd__num">6+</b><span>{t.rich("<0>років комерційного</0><1/>досвіду", [<b />, <br />])}</span></div>
+            <div><b className="fd__num">1</b><span>{t.rich("людина<0/><1>від брифу до запуску</1>", [<br />, <b />])}</span></div>
+          </div>
+          <div className="about__dirs fd__chips">
+            <div className="about__all">{ALL}</div>
+            {/* phones: two lines moving in opposite directions */}
+            <div className="about__lines">
+              <Line chips={ALL.slice(0, 4)} />
+              <Line chips={ALL.slice(4)} back />
             </div>
           </div>
         </div>
-      </section>
-      <section className="fd-dirs" aria-labelledby="dirs-title">
-        <h2 id="dirs-title" className="fd-dirs__h2">{t("З чим я працюю")}</h2>
-        <div className="about__dirs">
-          <div className="about__all" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>{ALL}</div>
-          {/* phones: two lines moving in opposite directions */}
-          <div className="about__lines">
-            <Line chips={ALL.slice(0, 4)} />
-            <Line chips={ALL.slice(4)} back />
-          </div>
-        </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }
