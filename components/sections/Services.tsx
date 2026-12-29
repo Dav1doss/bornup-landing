@@ -466,7 +466,7 @@ export default function Services({ t }: { t: T }) {
                   <div style={{ width: "50%", height: "4px", borderRadius: "2.0px", background: "#cfcdc7", marginTop: "5px" }}></div>
                 </div>
                 <div style={{ position: "absolute", inset: "0 0 0 50%", padding: "12px 12px 12px 18px", background: "#ffffff", "--d": ".7s" }} className="ax-after">
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10px", lineHeight: "1.15", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em", "--d": "1.00s" }} className="ax-text">
+                  <span style={{ display: "block", maxWidth: "calc(100% - 42px)", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "10px", lineHeight: "1.15", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em", "--d": "1.00s" }} className="ax-text">
                     {t("Новий інтерфейс")}
                   </span>
                   <div style={{ height: "40px", marginTop: "7px", borderRadius: "10px", background: "linear-gradient(135deg, #D2F53F, #e9f7a6)", "--d": "1.10s" }} className="ax-block"></div>

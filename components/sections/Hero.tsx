@@ -31,7 +31,7 @@ export default function Hero({ t }: { t: T }) {
               </span>
             </span>
           </h1>
-          <p className="hero__lead hero__lead--short">{t.rich("Створюємо сайти під ключ:<0/>від структури й дизайну до коду та запуску.", [<br className="hero__br" />])}</p>
+          <p className="hero__lead hero__lead--short">{t.rich("Створюємо сайти під ключ:<0/>від структури й дизайну до коду та запуску.", [<>{" "}<br className="hero__br" /></>])}</p>
           <a href="#contact" className="hero__btn">
             <span>{t("Обговорити проєкт")}</span>
             <span className="hero__btn-dot" aria-hidden="true">

@@ -1224,3 +1224,13 @@ section[id], header[id] { scroll-margin-top: 80px; }
 }
 /* «Корпоративні сайти»: the text takes two even lines */
 @media (min-width: 768px) { .svc-corp-p { text-wrap: balance; } }
+/* narrow phones: nothing in the «same result» plate and the FAQ may be wider than the screen */
+@media (max-width: 767px) { .cta-plate, .faq-grid { grid-template-columns: minmax(0, 1fr) !important; } }
+@media (max-width: 359px) {
+  .cta-plate { padding-left: 16px !important; padding-right: 16px !important; }
+  .cta-plate .h2x { font-size: 28px !important; line-height: 32px !important; }
+  .cta-plate .btn-xl { max-width: 100%; padding-left: 20px !important; gap: 10px !important; font-size: 15px !important; }
+  #process .h2x + p { text-wrap: balance; }
+  #process .h2x + p br { display: none; }
+  .faq-q > span:first-child { min-width: 0; font-size: 15px !important; }
+}
