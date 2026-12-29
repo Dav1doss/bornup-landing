@@ -1222,3 +1222,5 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .fd-sheet .fd__sep { flex: none; width: 100%; height: 1px; background: #e4dfd5; }
   .fd-sheet .fd__sep::before { display: none; }
 }
+/* «Корпоративні сайти»: the text takes two even lines */
+@media (min-width: 768px) { .svc-corp-p { text-wrap: balance; } }

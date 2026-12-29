@@ -163,12 +163,12 @@ export default function Services({ t }: { t: T }) {
             <h3 style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "28px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
               {t("Корпоративні сайти")}
             </h3>
-            <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
+            <p className="svc-corp-p" style={{ margin: "0", maxWidth: "460px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
               {t.rich("Сайти компаній із\u00a0CMS, <0/>блогом і\u00a0SEO-основою, <1>які легко вести самостійно</1>.", [<br className="only-phone" />, <b style={{ fontWeight: "700", color: "#ffffff" }} />])}
             </p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "16px" }}>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
-                CMS
+                {t("Адмінпанель")}
               </span>
               <span style={{ display: "inline-flex", alignItems: "center", height: "28px", padding: "0 12px", borderRadius: "999px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.08)", color: "#e6e8df", border: "1px solid rgba(255,255,255,.14)" }}>
                 SEO
