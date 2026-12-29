@@ -519,10 +519,10 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
    each at its own speed; hover pauses a column. Each track holds the column twice, so -50% is one seamless loop. ===== */
 .rw-marquee { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; height: 780px; margin-top: 64px; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent); }
 .rw-col { min-width: 0; overflow: hidden; }
-.rw-col__track { display: flex; flex-direction: column; gap: 20px; padding-bottom: 20px; animation: rwUp 64s linear infinite; will-change: transform; }
+.rw-col__track { display: flex; flex-direction: column; gap: 20px; padding-bottom: 20px; animation: rwUp 90s linear infinite; will-change: transform; }
 .rw-col__track .rw-card { margin: 0; }
-.rw-col--1 .rw-col__track { animation-name: rwDown; animation-duration: 52s; }
-.rw-col--2 .rw-col__track { animation-duration: 78s; }
+.rw-col--1 .rw-col__track { animation-name: rwDown; animation-duration: 74s; }
+.rw-col--2 .rw-col__track { animation-duration: 110s; }
 .rw-col:hover .rw-col__track { animation-play-state: paused; }
 @keyframes rwUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
 @keyframes rwDown { from { transform: translateY(-50%); } to { transform: translateY(0); } }
@@ -533,7 +533,7 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
 @media (max-width: 767px) {
   .rw-marquee { grid-template-columns: minmax(0, 1fr); gap: 14px; height: 600px; margin-top: 32px; }
   .rw-col--1 { display: none; }
-  .rw-col__track { gap: 14px; padding-bottom: 14px; animation-duration: 70s; }
+  .rw-col__track { gap: 14px; padding-bottom: 14px; animation-duration: 100s; }
 }
 @media (prefers-reduced-motion: reduce) {
   .rw-col__track { animation: none; }
