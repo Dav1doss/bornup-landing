@@ -382,42 +382,17 @@ export default function Services({ t }: { t: T }) {
           </div>
           <div className="svc-ill" style={{ position: "relative", flex: "1", minHeight: "170px", margin: "22px 16px 16px", borderRadius: "20px", background: "linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02))", border: "1px solid rgba(255,255,255,.06)", overflow: "hidden" }}>
             <div style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px)", backgroundSize: "28px 28px" }}></div>
-            <div style={{ position: "absolute", borderRadius: "26px", padding: "6px", background: "#141a14", boxShadow: "0 26px 50px rgba(0,0,0,.35)", left: "24%", top: "18px", width: "116px", height: "220px", transform: "rotate(-7deg)", "--d": ".2s", "--tx": "-60px", "--rot": "-10deg" }} className="ax-phone ax-phoneL">
+            {/* the real screens of the «Fashion E-commerce» case */}
+            <div style={{ position: "absolute", borderRadius: "26px", padding: "6px", background: "#141a14", boxShadow: "0 26px 50px rgba(0,0,0,.35)", left: "21%", top: "18px", width: "130px", height: "254px", transform: "rotate(-7deg)", "--d": ".2s", "--tx": "-60px", "--rot": "-10deg" }} className="ax-phone ax-phoneL">
               <div style={{ position: "relative", height: "100%", borderRadius: "20px", overflow: "hidden", background: "#ffffff" }}>
-                <div style={{ position: "absolute", left: "50%", top: "6px", width: "40px", height: "10px", borderRadius: "6px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
-                <div style={{ padding: "24px 10px 10px" }} className="ax-scroll">
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "11px", lineHeight: "1.15", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em", "--d": "0.65s" }} className="ax-text">
-                    {t("Мій план")}
-                  </span>
-                  <div style={{ height: "52px", marginTop: "8px", borderRadius: "12px", background: "linear-gradient(135deg, #D2F53F, #b8e02a)", "--d": "0.75s" }} className="ax-block"></div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "7px", "--d": "0.90s" }} className="ax-row">
-                    <span style={{ width: "18px", height: "18px", borderRadius: "6px", background: "#efece5" }}></span>
-                    <div style={{ width: "60%", height: "4px", borderRadius: "2.0px", background: "rgba(18,22,17,.10)" }}></div>
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "7px", "--d": "0.98s" }} className="ax-row">
-                    <span style={{ width: "18px", height: "18px", borderRadius: "6px", background: "#efece5" }}></span>
-                    <div style={{ width: "60%", height: "4px", borderRadius: "2.0px", background: "rgba(18,22,17,.10)" }}></div>
-                  </div>
-                </div>
+                <div style={{ position: "absolute", left: "50%", top: "5px", width: "34px", height: "9px", borderRadius: "6px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
+                <img loading="lazy" decoding="async" alt="" aria-hidden="true" width={400} height={820} src="/img/app-catalog.webp" className="ax-scroll" style={{ display: "block", width: "100%", height: "auto" }} />
               </div>
             </div>
-            <div style={{ position: "absolute", borderRadius: "26px", padding: "6px", background: "#141a14", boxShadow: "0 26px 50px rgba(0,0,0,.35)", left: "52%", top: "8px", width: "116px", height: "220px", transform: "rotate(6deg)", "--d": ".35s", "--tx": "60px", "--rot": "10deg" }} className="ax-phone ax-phoneR">
+            <div style={{ position: "absolute", borderRadius: "26px", padding: "6px", background: "#141a14", boxShadow: "0 26px 50px rgba(0,0,0,.35)", left: "52%", top: "8px", width: "130px", height: "254px", transform: "rotate(6deg)", "--d": ".35s", "--tx": "60px", "--rot": "10deg" }} className="ax-phone ax-phoneR">
               <div style={{ position: "relative", height: "100%", borderRadius: "20px", overflow: "hidden", background: "#ffffff" }}>
-                <div style={{ position: "absolute", left: "50%", top: "6px", width: "40px", height: "10px", borderRadius: "6px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
-                <div style={{ padding: "24px 10px 10px" }} className="ax-scroll">
-                  <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "11px", lineHeight: "1.15", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em", "--d": "0.80s" }} className="ax-text">
-                    {t("Сьогодні")}
-                  </span>
-                  <div style={{ height: "52px", marginTop: "8px", borderRadius: "12px", background: "linear-gradient(135deg, #141a14, #3b4436)", "--d": "0.90s" }} className="ax-block"></div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "7px", "--d": "1.05s" }} className="ax-row">
-                    <span style={{ width: "18px", height: "18px", borderRadius: "6px", background: "#efece5" }}></span>
-                    <div style={{ width: "60%", height: "4px", borderRadius: "2.0px", background: "rgba(18,22,17,.10)" }}></div>
-                  </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "6px", marginTop: "7px", "--d": "1.13s" }} className="ax-row">
-                    <span style={{ width: "18px", height: "18px", borderRadius: "6px", background: "#efece5" }}></span>
-                    <div style={{ width: "60%", height: "4px", borderRadius: "2.0px", background: "rgba(18,22,17,.10)" }}></div>
-                  </div>
-                </div>
+                <div style={{ position: "absolute", left: "50%", top: "5px", width: "34px", height: "9px", borderRadius: "6px", background: "#141a14", transform: "translateX(-50%)", zIndex: "2" }}></div>
+                <img loading="lazy" decoding="async" alt="" aria-hidden="true" width={400} height={820} src="/img/app-product.webp" className="ax-scroll" style={{ display: "block", width: "100%", height: "auto" }} />
               </div>
             </div>
             <img loading="lazy" decoding="async" alt="" aria-hidden="true" src="/img/sphere-s.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", left: "8%", bottom: "6px", width: "64px", filter: "drop-shadow(0 12px 16px rgba(60,70,20,.25))", zIndex: "4", "--d": "1.15s" }} className="ax-3d" />
