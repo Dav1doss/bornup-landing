@@ -5,6 +5,7 @@ import ArrowFlow from "./ArrowFlow";
 import LangProvider from "./LangProvider";
 import { PopupProvider } from "./Popup";
 import ToTop from "./ToTop";
+import SmoothScroll from "./SmoothScroll";
 import "@/app/styles";
 
 /** The font files of the first screen, by language. */
@@ -19,6 +20,7 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
         <LangProvider lang={lang} dict={CLIENT_DICT[lang]}>
           <PopupProvider>{children}</PopupProvider>
           <ToTop />
+          <SmoothScroll />
         </LangProvider>
         <ArrowFlow />
       </body>
