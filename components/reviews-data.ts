@@ -10,6 +10,7 @@ export type Review = {
 // Real words of clients about the founder's own design orders. Cards show the text and the nickname: no invented names,
 // jobs, photos or years, and no link to the marketplace. Column = index % 3; phones show only column 0, tablets 0 and 1.
 export const REVIEWS: Review[] = [
+  { client: "N T.", freelance: true, text: "Дякую за хорошу роботу! Давид досить оперативно намалював у Figma особистий кабінет на кшталт соцмережі для стартапу. Якісно, оперативно, також швидко вносив потрібні правки за проєктом." },
   { client: "bert111", freelance: true, text: "Переваги: швидкість роботи, адекватні ціни, повне розуміння завдання, індивідуальний підхід. Недоліки: на 100% відсутні. Наполегливо рекомендую цю людину. Завжди приємно спілкуватися, не доводиться витягувати жодної інформації. Одним словом, майстер своєї справи!" },
   { client: "yuri-com", freelance: true, text: "Дуже ввічлива й приємна людина! Якість роботи на висоті, перевершила мої очікування! Вніс правки вже після здачі замовлення! Дякую, Давиде, успіхів, звертатимуся ще!" },
   { client: "Prostoorg", freelance: true, text: "Чудова робота! Дуже точне влучання в настрій. Рекомендую як відповідального та креативного виконавця. Приємно мати з вами справу!" },
