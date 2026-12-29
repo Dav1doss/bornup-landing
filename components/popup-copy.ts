@@ -49,7 +49,7 @@ export const POPUP_COPY: Record<string, PopupCopy> = {
     title: ["Мобільний застосунок", "для iOS та Android"],
     consult: "визначимо функції першої версії",
     proto: "застосунку",
-    name: "Мобільні застосунки",
+    name: "Дизайн мобільних застосунків",
   },
   redesign: {
     title: ["Редизайн без втрати", "користувачів"],

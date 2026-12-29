@@ -351,7 +351,7 @@ export default function Services({ t }: { t: T }) {
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
-          <a href="#contact" className="svc-link" data-topic="mobile" data-service={t("Мобільний застосунок")} aria-label={t("Мобільні застосунки — обговорити проєкт")}></a>
+          <a href="#contact" className="svc-link" data-topic="mobile" data-service={t("Мобільний застосунок")} aria-label={t("Дизайн мобільних застосунків — обговорити проєкт")}></a>
           <div style={{ padding: "28px 30px 0" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span aria-hidden="true"></span>
@@ -363,7 +363,7 @@ export default function Services({ t }: { t: T }) {
               </span>
             </div>
             <h3 style={{ margin: "16px 0 8px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "28px", lineHeight: "1.08", fontWeight: "800", letterSpacing: "-0.035em", color: "#ffffff" }}>
-              {t("Мобільні застосунки")}
+              {t("Дизайн мобільних застосунків")}
             </h3>
             <p style={{ margin: "0", maxWidth: "340px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15.5px", lineHeight: "24px", fontWeight: "500", color: "#b9bdb3" }}>
               {t.rich("Застосунки для\u00a0iOS та\u00a0Android: <0/><1>від макетів до\u00a0релізу в\u00a0магазинах</1>.", [<br className="only-phone" />, <b style={{ fontWeight: "700", color: "#ffffff" }} />])}
