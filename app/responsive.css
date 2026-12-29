@@ -1234,3 +1234,11 @@ section[id], header[id] { scroll-margin-top: 80px; }
   #process .h2x + p br { display: none; }
   .faq-q > span:first-child { min-width: 0; font-size: 15px !important; }
 }
+/* phones: the founder heading stands above the photo, the text stays under it */
+@media (max-width: 767px) {
+  .fd-sheet .fd__row { gap: 0; }
+  .fd-sheet .fd__body { display: contents; }
+  .fd-sheet .fd__h2 { order: -1; }
+  .fd-sheet .fd__media { margin-top: 32px; }
+  .fd-sheet .fd__p { margin-top: 28px; }
+}
