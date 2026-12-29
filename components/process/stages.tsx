@@ -417,7 +417,7 @@ export const stageCards = (t: T) => [
           {t("Розробка та\u00a0інтеграція")}
         </h3>
         <p style={{ margin: "12px 0 0", fontSize: "16px", lineHeight: "26px", fontWeight: "500", color: "#c9ccc4" }}>
-          {t.rich("<0>Код без\u00a0втрат дизайну</0>\u00a0— одна команда. Підключаємо форми й\u00a0сервіси.", [<b style={{ color: "#ffffff" }} />])}
+          {t.rich("<0>Код без\u00a0втрат дизайну</0>\u00a0— дизайн і\u00a0код в\u00a0одних руках. Підключаємо форми й\u00a0сервіси.", [<b style={{ color: "#ffffff" }} />])}
         </p>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "18px" }}>
           <span style={{ display: "inline-flex", alignItems: "center", height: "30px", padding: "0 12px", borderRadius: "999px", fontSize: "12.5px", fontWeight: "600", background: "rgba(255,255,255,.07)", border: "1px solid rgba(255,255,255,.14)", color: "#e6e8df" }}>

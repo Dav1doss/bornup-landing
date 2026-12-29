@@ -6,10 +6,11 @@ const Star = ({ size = 14, fill = "#8DBF00" }: { size?: number; fill?: string })
   </svg>
 );
 
-const STATS: [string, string, string][] = [
-  ["5+", "років", "досвіду"],
-  ["50+", "реалізованих", "проєктів"],
-  ["3 міс.", "підтримки після", "запуску в\u00a0ціні"],
+// Stats row hidden at the client's request (canvas «Ітерація 2», 28 Dec 2026); kept for a quick return.
+export const STATS: [string, string, string][] = [
+  ["200+", "виконаних", "проєктів"],
+  ["6+", "років комерційного", "досвіду"],
+  ["24 год", "до", "прототипу"],
   ["100%", "коду й\u00a0дизайну", "належать вам"],
 ];
 
@@ -30,9 +31,7 @@ export default function Hero({ t }: { t: T }) {
               </span>
             </span>
           </h1>
-          <p className="hero__lead">
-            {t.rich("Поєднуємо <0>продуктове мислення</0>, <1>UI/UX-дизайн і\u00a0розробку</1>,<2/> щоб ваша ідея стала <3>продуктом, готовим до\u00a0запуску</3>.", [<b />, <b />, <br className="hero__br" />, <b />])}
-          </p>
+          <p className="hero__lead hero__lead--short">{t.rich("Створюємо сайти під ключ:<0/>від структури й дизайну до коду та запуску.", [<br className="hero__br" />])}</p>
           <a href="#contact" className="hero__btn">
             <span>{t("Обговорити проєкт")}</span>
             <span className="hero__btn-dot" aria-hidden="true">
@@ -76,23 +75,6 @@ export default function Hero({ t }: { t: T }) {
         </div>
       </div>
 
-      <ul className="hero__stats">
-        {STATS.map(([num, a, b], i) => [
-          i > 0 && (
-            <li key={`s${i}`} className="hero__stat-star" aria-hidden="true">
-              <Star />
-            </li>
-          ),
-          <li key={num} className="hero__stat">
-            <span className="hero__stat-num">{t(num)}</span>
-            <span className="hero__stat-label">
-              {t(a)}
-              <br />
-              {t(b)}
-            </span>
-          </li>,
-        ])}
-      </ul>
       <div className="hero__fade" aria-hidden="true" />
     </header>
   );

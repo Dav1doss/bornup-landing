@@ -327,9 +327,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .proc-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
   .proc-art { display: none; }
 
-  .rev-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-left: -40px; margin-right: -40px; padding: 0 40px 8px; }
-  .rev-grid::-webkit-scrollbar { display: none; }
-  .rev-card { flex: 0 0 min(440px, 72%); scroll-snap-align: start; }
 
   .faq-grid { grid-template-columns: 1fr !important; gap: 40px !important; }
   .faq-aside, .faq-side { position: static !important; }
@@ -436,8 +433,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .proc-h3, .proc-card h3 { font-size: 28px !important; }
   .proc-mock { max-width: none; }
 
-  .rev-grid { margin-top: 40px !important; margin-left: -20px; margin-right: -20px; padding: 0 20px 8px; gap: 14px !important; }
-  .rev-card { flex-basis: 86%; }
 
   .start-plate { padding: 36px 20px !important; border-radius: 28px !important; }
   .start-form { padding: 28px 18px !important; }
@@ -501,21 +496,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 }
 @media (min-width: 1200px) and (max-width: 1360px) { #process .h2x { font-size: 56px !important; } }
 
-/* Reviews: a slider on every screen (3 cards per view on desktop). */
-.rev-grid { display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.rev-grid::-webkit-scrollbar { display: none; }
-@media (min-width: 1200px) {
-  .rev-grid { margin-left: -84px; margin-right: -84px; padding: 0 84px 8px; scroll-padding: 0 84px; }
-  .rev-card { flex: 0 0 calc((100% - 48px) / 3); scroll-snap-align: start; }
-}
-/* Cards slide out of and into a soft fade at both edges instead of being cut. */
-.rev-grid {
-  --fade: 84px;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 var(--fade), #000 calc(100% - var(--fade)), transparent 100%);
-}
-@media (max-width: 1199px) { .rev-grid { --fade: 40px; scroll-padding: 0 40px; } }
-@media (max-width: 767px) { .rev-grid { --fade: 20px; scroll-padding: 0 20px; } }
+
 
 /* Footer background runs edge to edge; its content stays in the 1440 column. */
 @media (min-width: 1200px) { .foot { padding-left: max(64px, calc((100% - 1312px) / 2)) !important; padding-right: max(64px, calc((100% - 1312px) / 2)) !important; } }
@@ -612,7 +593,6 @@ section[id], header[id] { scroll-margin-top: 80px; }
   #services .svc-card p, .proc-card p, .stack__card p, .faq-a, .faq-aside p, #start h3 + p { font-size: 15px !important; line-height: 23px !important; }
   .cz-about { font-size: 15px !important; line-height: 22px !important; margin-top: 6px !important; }
   #cases .cz-row p:not(.cz-about) { font-size: 15px !important; line-height: 23px !important; }
-  #reviews blockquote { font-size: 16px !important; line-height: 25px !important; }
   footer p { font-size: 15px !important; line-height: 23px !important; }
 }
 @media (max-width: 767px) { #cases .h2x + p br { display: none; } }
@@ -723,13 +703,10 @@ section[id], header[id] { scroll-margin-top: 80px; }
 /* ---------- Phones: reviews heading centred, slider arrows below the cards ---------- */
 @media (max-width: 767px) {
   #reviews { display: flex; flex-direction: column; }
-  .rev-head { display: contents !important; text-align: center; }
-  .rev-nav { order: 1; justify-content: center; margin-top: 24px; }
 }
 
 /* ---------- Phones: fewer services in the bottom form (the popup keeps all six) ---------- */
 @media (max-width: 767px) {
-  #start .lf-chip:is([data-chip="Новий продукт"], [data-chip="UI/UX"]) { display: none; }
 }
 
 /* ---------- Phones: copyright goes last in the footer, below the legal links ---------- */
@@ -925,13 +902,7 @@ section[id], header[id] { scroll-margin-top: 80px; }
 
   /* reviews: edge to edge, the current card in the middle, dots between the arrows */
   #reviews { margin-left: 0 !important; margin-right: 0 !important; }
-  #reviews .rev-card { flex-basis: min(280px, 80%); scroll-snap-align: center; }
   .stack__card:nth-child(n+3) p { text-wrap: balance; }
-  .rev-nav { gap: 10px !important; align-items: center; }
-  .rev-nav .rb { width: 48px !important; height: 48px !important; background: rgba(255,255,255,.06) !important; }
-  .rev-dots { margin: 0 8px; }
-  .rev-dots span { background: rgba(255,255,255,.28); }
-  .rev-dots .is-on { width: 22px; background: #D2F53F; }
 
   /* FAQ */
   #faq { padding-top: 60px !important; padding-bottom: 100px !important; }
@@ -1173,12 +1144,73 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .cta-row { flex-wrap: wrap; }
   .cta-row > span { white-space: nowrap; }
 }
-/* wider than the 1440 column: «Кейси» is a white card of its own (like «Етапи»), otherwise its square
-   sides stick out from behind the dark «Послуги» plate; the pattern beside the SEO text would end in a cut */
+/* wider than the 1440 column: «Кейси» comes out from under «Послуги» as on narrower screens (29 Dec 2026, like the founder sheet above);
+   the pattern beside the SEO text would end in a cut */
 @media (min-width: 1441px) {
-  #cases { margin-top: 120px !important; padding-top: 96px !important; background-image: none !important; border-radius: 64px !important; }
   #seo > div[aria-hidden] { display: none; }
 }
-/* reviews: whose work they are about */
-.rev-lead { margin: 20px 0 0; font: 500 18px/29px 'Montserrat', 'Onest', sans-serif; color: #b9bdb3; }
-@media (max-width: 767px) { .rev-lead { margin-top: 14px; font-size: 16px; line-height: 25px; text-wrap: balance; } .rev-dots { gap: 5px !important; margin: 0 2px !important; } }
+
+/* ===== Founder sheet (canvas «Ітерація 2», 29 Dec 2026): a full-width white sheet; «Наші послуги» lies on its lower edge,
+   the way «Кейси» comes out from under the services. ===== */
+.hero__lead--short { margin-top: 28px; max-width: 600px; font-size: 20px; line-height: 30px; color: #3b3e39; }
+.fd-sheet { position: relative; z-index: 0; box-sizing: border-box; width: 100%; font-family: 'Montserrat', 'Onest', sans-serif; margin: 24px 0 -200px !important; padding: 96px 136px 296px !important; border-radius: 64px 64px 0 0 !important; background-color: #fff; background-image: linear-gradient(to top, #f3efe9 0, #f3efe9 40px, #fff 190px); overflow: hidden; isolation: isolate; }
+#services { margin-top: 0 !important; z-index: 1; }
+.fd-sheet .fd__photo { border: 0; }
+.fd-sheet .fd__h2 { font-size: 60px; }
+.fd-sheet .fd__p { margin-top: 24px; }
+.fd__stats { display: flex; margin-top: 56px; }
+.fd__stats > div { flex: 1; padding: 0 24px; border-left: 1px solid #e4dfd5; }
+.fd__stats > div:first-child { padding-left: 0; border-left: 0; }
+.fd__stats > div:last-child { padding-right: 0; }
+.fd__num { display: block; font-size: 40px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; color: #121611; }
+.fd__stats span { display: block; margin-top: 10px; font-size: 14.5px; line-height: 20px; font-weight: 600; color: #55584f; letter-spacing: -0.02em; }
+.fd__stats span b { color: #121611; font-weight: 700; }
+.fd__chips { margin-top: 48px !important; }
+.fd__chips .about__all { display: flex; flex-wrap: wrap; gap: 5px; }
+.fd-sheet .dir-chip { gap: 7px; height: 38px !important; padding: 0 11px 0 4px !important; border: 1px solid #e4dfd5 !important; font-size: 13px !important; letter-spacing: -0.01em; }
+.fd-sheet .dir-chip__ico { width: 30px; height: 30px; transition: background-color .3s var(--t-out, ease), transform .3s var(--t-out, ease); }
+.fd-sheet .dir-chip__ico svg { width: 14px; height: 14px; transition: transform .3s var(--t-out, ease); }
+@media (hover: hover) {
+  .fd-sheet .dir-chip:hover .dir-chip__ico { background-color: #D2F53F; }
+  .fd-sheet .dir-chip:hover .dir-chip__ico svg { transform: rotate(-8deg) scale(1.08); }
+}
+.fd-sheet .dir-chip:focus-visible .dir-chip__ico { background-color: #D2F53F; }
+@media (min-width: 1200px) and (max-width: 1360px) { .fd-sheet { padding-left: 64px !important; padding-right: 64px !important; } }
+@media (max-width: 1199px) {
+  .fd-sheet { margin: 24px 0 -200px !important; padding: 72px 40px 272px !important; }
+  .fd-sheet .fd__h2 { font-size: 48px; }
+  .fd-sheet .dir-chip { height: 40px !important; font-size: 13px !important; padding: 0 12px 0 5px !important; }
+}
+@media (max-width: 767px) {
+  .fd-sheet { margin: 24px 0 -120px !important; padding: 40px 20px 160px !important; border-radius: 32px 32px 0 0 !important; background-image: linear-gradient(to top, #f3efe9 0, #f3efe9 24px, #fff 112px); }
+  .hero__lead--short { margin-top: 18px; font-size: 16px; line-height: 25px; }
+  .fd-sheet .fd__h2 { font-size: min(34px, 8.6vw); line-height: 1.1; }
+  .fd-sheet .fd__p { font-size: 16px; line-height: 25px; }
+  .fd__stats { margin-top: 32px; }
+  .fd__stats > div { padding: 0 12px; }
+  .fd__num { font-size: 32px; }
+  .fd__stats span { font-size: 12.5px; line-height: 17px; }
+  .fd__chips { margin: 32px -20px 0 !important; }
+  .fd-sheet .about__set .dir-chip { height: 40px !important; font-size: 13px !important; padding: 0 12px 0 5px !important; }
+}
+/* Hero → founder sheet: the gap under the button equals the gap from the header to the heading (29 Dec 2026). */
+@media (min-width: 1200px) { .hero { min-height: 0; padding-bottom: max(50px, calc(50px + (1440px - 100vw) * 0.2)); } }
+@media (min-width: 768px) and (max-width: 1199px) { .hero { padding-bottom: 20px; } }
+
+/* Inner padding equals the side padding (29 Dec 2026): «Наші послуги» at the bottom, «Етапи» at the top and bottom */
+#services { padding-bottom: 52px !important; }
+#process { padding-top: 64px !important; padding-bottom: 64px !important; }
+@media (max-width: 1199px) {
+  #services { padding-bottom: 40px !important; }
+  #process { padding-top: 40px !important; padding-bottom: 40px !important; }
+}
+@media (max-width: 767px) {
+  #services { padding-bottom: 16px !important; }
+  #process { padding-top: 20px !important; padding-bottom: 20px !important; }
+}
+
+/* Founder stats: each divider sits exactly midway between its neighbours (29 Dec 2026) */
+.fd-sheet .fd__stats { display: flex; align-items: stretch; }
+.fd-sheet .fd__stats > div { flex: none; padding: 0 !important; border: 0 !important; }
+.fd-sheet .fd__sep { flex: 1; display: flex; justify-content: center; min-width: 24px; }
+.fd-sheet .fd__sep::before { content: ""; width: 1px; background: #e4dfd5; }

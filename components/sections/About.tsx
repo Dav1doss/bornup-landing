@@ -6,30 +6,27 @@ import { Children, type ReactElement } from "react";
 const chips = (t: T) => (
     <>
       <a href="#contact" className="dir-chip" data-topic="strategy" data-service={"Новий продукт"} style={{ "--i": "0", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        <span className="dir-chip__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1" /></svg></span>
         {t("Продуктова стратегія")}
       </a>
       <a href="#contact" className="dir-chip" data-topic="uiux" data-service={"UI/UX"} style={{ "--i": "1", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        <span className="dir-chip__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 19l7-7 3 3-7 7-3-3z" /><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" /><path d="M2 2l7.6 7.6" /><circle cx="11" cy="11" r="2" /></svg></span>
         {t("UI/UX-дизайн")}
       </a>
       <a href="#contact" className="dir-chip" data-topic="sites" data-service={"Лендінг або\u00a0сайт"} style={{ "--i": "2", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        <span className="dir-chip__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2" /><path d="M3 9h18" /><path d="M7 6.5h.01" /><path d="M10 6.5h.01" /></svg></span>
         {t("Вебсайти й\u00a0лендінги")}
       </a>
       <a href="#contact" className="dir-chip" data-topic="saas" data-service={"UI/UX"} style={{ "--i": "3", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        <span className="dir-chip__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17.5 19H8a5 5 0 1 1 1.4-9.8A6 6 0 0 1 20.9 11 4 4 0 0 1 17.5 19z" /></svg></span>
         {t("Вебсервіси та\u00a0SaaS")}
       </a>
-      <a href="#contact" className="dir-chip" data-topic="mobile" data-service={"Мобільний застосунок"} style={{ "--i": "4", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-        {t("Мобільні застосунки")}
-      </a>
-      <a href="#contact" className="dir-chip" data-topic="design-system" data-service={"UI/UX"} style={{ "--i": "5", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+      <a href="#contact" className="dir-chip" data-topic="design-system" data-service={"UI/UX"} style={{ "--i": "4", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        <span className="dir-chip__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M12 3l9 4.5-9 4.5-9-4.5z" /><path d="M3 12l9 4.5 9-4.5" /><path d="M3 16.5l9 4.5 9-4.5" /></svg></span>
         {t("Дизайн-системи")}
       </a>
-      <a href="#contact" className="dir-chip" data-topic="branding" data-service={"Аудит і\u00a0брендинг"} style={{ "--i": "6", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-        {t("Брендинг")}
-      </a>
-      <a href="#contact" className="dir-chip" data-topic="seo" data-service={"Лендінг або\u00a0сайт"} style={{ "--i": "7", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
-        {t("SEO й\u00a0аналітика")}
-      </a>
-      <a href="#contact" className="dir-chip" data-topic="support" style={{ "--i": "8", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+      <a href="#contact" className="dir-chip" data-topic="support" style={{ "--i": "5", position: "relative", display: "inline-flex", alignItems: "center", height: "46px", padding: "0 20px", borderRadius: "999px", background: "#ffffff", border: "1px solid #e4dfd5", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "15px", fontWeight: "600", color: "#121611", textAlign: "left" , textDecoration: "none", cursor: "pointer" }}>
+        <span className="dir-chip__ico" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#121611" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3.5" /><path d="M5.6 5.6l4 4" /><path d="M14.4 14.4l4 4" /><path d="M18.4 5.6l-4 4" /><path d="M9.6 14.4l-4 4" /></svg></span>
         {t("Підтримка після запуску")}
       </a>
     </>
@@ -46,34 +43,51 @@ function Line({ chips, back = false }: { chips: Chips; back?: boolean }) {
   );
 }
 
+const ARROW = (
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }}><path d="M7 17L17 7" /><path d="M8 7h9v9" /></svg>
+);
+
+/** «Ваш проєкт веду я особисто»: the founder block (canvas «Ітерація 2 · Desktop — студія засновника»). A full-width white sheet that
+ * «Наші послуги» overlaps from below, like «Кейси» comes out from under it. Styles: «Founder sheet» at the end of app/responsive.css. */
 export default function About({ t }: { t: T }) {
   const ALL = Children.toArray((chips(t) as ReactElement<{ children: ReactElement[] }>).props.children);
   return (
-    <div data-dc-group="" style={{ boxSizing: "border-box" }}>
-      <section className="about" id="about" style={{ position: "relative", boxSizing: "border-box", width: "auto", margin: "69px 96px 0", padding: "120px 72px", backgroundColor: "#ffffff", borderRadius: "64px", paddingTop: "80px", paddingBottom: "80px", overflow: "hidden", isolation: "isolate" }}>
-        <div aria-hidden="true" style={{ position: "absolute", inset: "0", zIndex: "-1", backgroundImage: "linear-gradient(rgba(18,22,17,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(18,22,17,.07) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px", WebkitMaskImage: "radial-gradient(60% 65% at 0% 80%, #000 0%, transparent 75%)", maskImage: "radial-gradient(60% 65% at 0% 80%, #000 0%, transparent 75%)", pointerEvents: "none" }}></div>
-        <div className="about__plate" style={{ position: "relative", overflow: "hidden", background: "rgba(255,255,255,.72)", border: "1px solid rgba(255,255,255,.95)", padding: "72px 72px 64px", paddingRight: "0px", paddingLeft: "0px", paddingTop: "0px", paddingBottom: "0px", height: "385px", textAlign: "left" }}>
-          <div className="about__row" data-dc-group="" style={{ boxSizing: "border-box", display: "flex", justifyContent: "space-between" }}>
-            <div style={{ position: "relative" }}>
-              <h2 className="about__h2" style={{ margin: "0", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "54px", lineHeight: "1.1", fontWeight: "800", letterSpacing: "-0.035em", color: "#121611", textAlign: "left" }}>
-                {t.rich("Не просто підрядник,<0/>а\u00a0надійний партнер.", [<br />])}
-              </h2>
-              <p className="about__p" style={{ margin: "28px 0 0", maxWidth: "820px", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "18px", lineHeight: "30px", fontWeight: "500", color: "#33362f", textAlign: "left" }}>
-                {t.rich("Ми\u00a0<0>занурюємося у\u00a0ваш бізнес</0>, проєктуємо інтерфейси, <1/>пишемо <2/>код і\u00a0<3>залишаємося поруч після релізу</3>, щоб продукт ріс разом із\u00a0вами.", [<b style={{ color: "#121611" }} />, <br />, <br className="only-phone" />, <b style={{ color: "#121611" }} />])}
-              </p>
-            </div>
-            <img loading="lazy" className="about__logo" src="/img/logo.svg" alt="BornUp" style={{ display: "block", width: "250px", height: "90px", opacity: "1" }} />
+    <section className="fd-sheet" id="about">
+      <div aria-hidden="true" className="fd__grid" />
+      <div className="fd__row">
+        <div className="fd__media">
+          {/* TODO: David's photo goes here (replace the slot with <img src="/img/david.webp" …>). */}
+          <div className="fd__photo" role="img" aria-label={t("Фото Давида")}>{t("Фото Давида")}</div>
+          <img loading="lazy" className="fd__star" src="/img/star-s.webp" alt="" aria-hidden="true" />
+          <div className="fd__name">
+            <span>
+              <b>{t("Давид")}</b>
+              <span>{t("засновник BornUp Studio")}</span>
+            </span>
           </div>
-          <div className="about__dirs" style={{ position: "relative", marginTop: "68px" }}>
-            <div className="about__all" style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>{ALL}</div>
+        </div>
+        <div className="fd__body">
+          <h2 className="fd__h2">{t.rich("Ваш проєкт<0/>у надійних руках", [<br />])}</h2>
+          <p className="fd__p">
+            {t.rich("Я — <0>експерт з UI/UX і Product Design</0>. Шість років перетворюю складні ідеї на зрозумілі продукти: від лендінгів та e-commerce до SaaS, CRM і ERP. Тепер особисто веду ваш проєкт від дизайну до розробки та запуску.", [<b />])}
+          </p>
+          <div className="fd__stats">
+            <div><b className="fd__num">200+</b><span>{t.rich("<0>успішно завершених</0><1/>проєктів", [<b />, <br />])}</span></div>
+            <i className="fd__sep" aria-hidden="true" />
+            <div><b className="fd__num">6+</b><span>{t.rich("<0>років комерційного</0><1/>досвіду", [<b />, <br />])}</span></div>
+            <i className="fd__sep" aria-hidden="true" />
+            <div><b className="fd__num">1</b><span>{t.rich("людина <0>від брифу</0><1/><2>до запуску</2>", [<b />, <br />, <b />])}</span></div>
+          </div>
+          <div className="about__dirs fd__chips">
+            <div className="about__all">{ALL}</div>
             {/* phones: two lines moving in opposite directions */}
             <div className="about__lines">
-              <Line chips={ALL.slice(0, 5)} />
-              <Line chips={ALL.slice(5)} back />
+              <Line chips={ALL.slice(0, 3)} />
+              <Line chips={ALL.slice(3)} back />
             </div>
           </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   );
 }

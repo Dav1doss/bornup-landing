@@ -20,7 +20,7 @@ export default function Faq({ t }: { t: T }) {
               </p>
               <a className="btn-pill btn-outline faq-cta" href="#contact" style={{ display: "inline-flex", alignItems: "center", gap: "16px", height: "52px", boxSizing: "border-box", padding: "0 6px 0 24px", borderRadius: "999px", border: "1px solid rgba(18,22,17,.18)", textDecoration: "none", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "16px", fontWeight: "600", whiteSpace: "nowrap", background: "transparent", color: "#121611" }}>
                 <span>
-                  {t("Записатися")}
+                  {t("Записатися на консультацію")}
                 </span>
                 <span aria-hidden="true" style={{ flex: "none", width: "36px", height: "36px", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: "#121611", color: "#ffffff" }}>
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" style={{ display: "block" }}>

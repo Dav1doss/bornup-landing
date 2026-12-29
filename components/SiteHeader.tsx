@@ -78,8 +78,8 @@ export default function SiteHeader() {
   return (
     <div className={`site-header${scrolled || open ? " is-scrolled" : ""}${open ? " is-open" : ""}${open && menuScrolled ? " is-menu-scrolled" : ""}`}>
       <div className="site-header__bar">
-        <a href={t.href("/")} className="site-header__logo" aria-label={t("BornUp — на головну")} onClick={() => setOpen(false)}>
-          <img src={open ? "/img/logo-light.svg" : "/img/logo.svg"} alt="BornUp" />
+        <a href={t.href("/")} className="site-header__logo" aria-label={t("BornUp Studio — на головну")} onClick={() => setOpen(false)}>
+          <img src={open ? "/img/logo-light.svg" : "/img/logo.svg"} alt="BornUp Studio" />
         </a>
         <nav className="site-header__nav" aria-label={t("Основне меню")}>
           {LINKS.map(([href, label]) => (
@@ -144,7 +144,7 @@ export default function SiteHeader() {
             <a href="#" aria-label="Dribbble"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9.2" /><path d="M8.4 3.6c3.4 4.4 5.7 9.8 6.8 16.6" /><path d="M2.9 10.4c5.9.4 11.4-1 15.6-4.4" /><path d="M5.4 18.6c2.8-4.1 7.3-5.9 15.4-4.4" /></svg></a>
             <a href="https://www.behance.net/happymanboom" target="_blank" rel="noopener" aria-label="Behance"><span>Bē</span></a>
           </div>
-          <p className="site-header__menu-copy">© 2026 BornUp</p>
+          <p className="site-header__menu-copy">© 2026 BornUp Studio</p>
         </div>
         <a href="#contact" className="site-header__menu-cta" onClick={() => setOpen(false)}>
           <span>{t("Обговорити проєкт")}</span>

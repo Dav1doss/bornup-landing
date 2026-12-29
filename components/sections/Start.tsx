@@ -5,7 +5,7 @@ import LeadForm from "../LeadForm";
 export default function Start({ t }: { t: T }) {
   return (
     <section className="sec sec--start" id="start" style={{ position: "relative", boxSizing: "border-box", width: "100%", padding: "40px 96px 64px", paddingTop: "0px", paddingBottom: "64px" }}>
-      <div className="start-plate" style={{ position: "relative", overflow: "hidden", display: "grid", gridTemplateColumns: "1fr 600px", gap: "64px", alignItems: "center", padding: "80px", borderRadius: "36px", background: "#141a14" }}>
+      <div className="start-plate" style={{ position: "relative", overflow: "hidden", display: "grid", gridTemplateColumns: "540px 600px", justifyContent: "center", gap: "72px", alignItems: "center", padding: "80px", borderRadius: "36px", background: "#141a14" }}>
         <div aria-hidden="true" style={{ position: "absolute", inset: "0", backgroundImage: "linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px)", backgroundSize: "80px 80px", backgroundPosition: "39px 39px" }}></div>
         <div aria-hidden="true" style={{ position: "absolute", right: "-180px", top: "-220px", width: "620px", height: "620px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.30), rgba(210,245,63,0))" }}></div>
         <div aria-hidden="true" style={{ position: "absolute", left: "-160px", bottom: "-200px", width: "560px", height: "560px", borderRadius: "50%", background: "radial-gradient(closest-side, rgba(210,245,63,.28), rgba(210,245,63,0))" }}></div>

@@ -39,6 +39,16 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - hreflang, canonical and metadata: `lib/meta.ts`; share pictures per language: `app/{ru,en,pl,de}/opengraph-image.png`. Polish addresses the reader as «Ty», German as «Sie»; both start the phone field with their own country code.
 - The translated legal pages say that the Ukrainian version is binding.
 
+## Founder positioning (canvas «Ітерація 2 · Desktop — студія засновника», approved 28 Dec 2026)
+
+- BornUp is a founder's studio: David runs every project himself, there is no team. Do not write «команда» about BornUp.
+- Name: «BornUp Studio» in visible copy (logo stays the picture).
+- Hero: «Від ідеї / до продукту, / готового до зростання», a two-line lead «Створюємо сайти під ключ: …» and the button; the stats row is hidden (`STATS` kept in `Hero.tsx`).
+- «Про нас» (`About.tsx`, styles «Founder block» in `interactions.css`): a full-width white sheet (`.fd-sheet`, styles «Founder sheet» at the end of `responsive.css`) that «Наші послуги» overlaps from below, like «Кейси». Photo slot «Фото Давида» (TODO: real photo), heading, one paragraph (Senior UI/UX & Product Designer), three stats with dividers, small direction chips with icons.
+- Services: all six cards as before (incl. mobile apps and audit/branding). The lead form offers four services (no mobile app, no audit/branding).
+- Cases carry «Заглушка» marks (`.ph-pill`) until David sends real cases.
+- FAQ 07 «Ви працюєте самі?». The consent checkbox starts unchecked.
+
 ## Service pages
 
 - 404 and 500 (`components/pages/NotFoundPage.tsx`, `ErrorPage.tsx`, re-exported by each language folder) and `app/global-error.tsx` share `components/StatusScreen.tsx` inside `components/ServiceShell.tsx` (header + footer). Styles: `app/pages.css`.
@@ -62,8 +72,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - Cases: the lime arrow reveals «Детальніше» on hover; it (or the case picture) opens the case viewer `components/CaseModal.tsx` (after the redisaas.digital lightbox): blurred backdrop, no box, a looping slider of screenshots from `/public/cases/<slug>-N.webp` (16:10): one big shot in the middle (no neighbours visible), the next one slides in from the side. Big round glass arrows at the screen edges, glass close button top-right, glass pill CTA «Сподобався кейс?» with the lime button at the bottom. No zoom, no dots. Wheel/trackpad, arrows, ←/→ and swipe switch slides. Data in `components/cases-data.ts` (placeholder screenshots and content).
 - About direction chips and service cards open the lead popup with their own headline and subtitle (`data-topic` → `components/popup-copy.ts`).
 - Lead form: no service chosen by default, but choosing one is required (checked in the form and in `/api/lead`); one at a time (tap again to clear), no dot on chips; on phones the bottom form hides «Новий продукт» and «UI/UX» (the popup keeps all six); phone mask per country (`COUNTRIES` in `LeadForm.tsx`: the 12 countries of the redisaas.digital form, same order), country dropdown with search and a radio marker. Browser autofill keeps the field's own background (`:-webkit-autofill` rules in `interactions.css`).
-- Reviews (`REVIEWS` in `components/sections/Reviews.tsx`) are real clients' words about the founder's own design orders, so the lead line says so; nicknames only, never invent names, jobs or photos, no marketplace link.
-- Reviews are an endless slider (cards are cloned before/after the real set) with faded edges (`components/ReviewsNav.tsx`). On phones the current card is centred and the arrows with dots sit below the cards.
+- Reviews scroll on their own (29 Dec 2026): three columns (`.rw-marquee`, styles «Reviews marquee» at the end of `interactions.css`), the outer ones up and the middle one down, each at its own speed; hover pauses a column; no «Показати ще» button, no note or button under the columns. Tablet: two columns, phone: one. Data: `components/reviews-data.ts`; real client reviews, texts are `t.rich` keys with `<0>key phrase</0>`. Add only real reviews, nicknames as given.
 - «Стек» section (`components/sections/Stack.tsx`, data in `components/tools-data.ts`, icons from Simple Icons, always in brand colour) sits between «Етапи» and «Відгуки». Heading «Інструменти, які ми використовуємо» + a one-sentence lead (no button). Desktop/tablet: the original bento grid. Phones only: the cards stick under the header one by one and pile up (after the «Експертиза» block on redisaas.digital); `components/StackStick.tsx` shrinks and dims the covered ones.
 - «Етапи»: the section has its natural height (the client did not want the empty space a tall pinned track left on big screens). `ProcessStages.tsx`: wheel/trackpad rests the page with the block in the middle of the window, one gesture = one stage, then the page scrolls on; with touch/keyboard the stage follows the scroll without holding the page. Collapsed rows have no rounding; the open card tightens only on short screens (≤ 820px / ≤ 680px tall).
 
@@ -78,7 +87,8 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - Tablet (768–1199px): overrides sit at the end of `app/responsive.css` («Tablet only»). Menu as on phones; cases two by two; the pinned stages block must fit in the window (checked down to 690px tall); from 960px the hero, the form and the footer go in columns.
 - `.only-phone` / `.not-phone` switch copy and elements between phones and wider screens.
 - Service illustrations keep their desktop layout and are zoomed to the card (`components/SvcFit.tsx`, below 1200px).
-- No CTA pinned to the bottom of the screen (removed at the client's request).
+- No CTA pinned to the bottom of the screen (removed at the client's request). The only fixed element is the round «Вгору» button (`components/ToTop.tsx`, styles «To top» in `interactions.css`): bottom-right, white glass with a deep-lime ring over light sections and dark glass with a lime ring over dark ones (it checks the background under itself), the ring fills with the scroll progress and glows at the end, lime on hover (the arrow stays still); shows after one screen of scrolling.
+- Scrolling: `components/SmoothScroll.tsx` eases a real mouse wheel (not trackpads/touch, not inside popups/menus, not with reduced motion) and leaves the wheel alone near «Етапи», so that block still rests the page. The page scrollbar is thin, dark on sand, deep lime on hover (end of `interactions.css`).
 - Hero: everything is centred. «Не просто підрядник»: edge to edge, small BornUp logo in the top right corner, direction chips as two lines moving in opposite directions (`.about__lines`; each is rendered twice for a seamless loop).
 - FAQ: heading centred (40px), then the questions; no «Не знайшли відповідь?» plate on phones. Footer link lists sit side by side; everything in the footer is centred (no dots before links).
 
@@ -88,4 +98,7 @@ Fill the legal details in `lib/legal.ts` and the [__] gaps in `/oferta`, real so
 - Hero picture: a still picture (`public/img/cluster-*.avif|webp`); `components/HeroRing.tsx` adds only light in WebGL: a spark circles the ring without a break; while it is behind the cubes the star flares, and it comes out from behind the green cube (never out of the star). The client did not want the cubes themselves to move.
 - Button arrows: the dot turns on hover (CSS); `components/ArrowFlow.tsx` then runs a gradient over the round plate (`.dot-flow`), not over the arrow, while the mouse stays on the button.
 - Speed: fonts are variable files in `public/fonts` (`app/fonts.css`, preloaded in `RootShell`); decorative pictures are the small `-s.webp` copies with `loading="lazy"`; browsers cache `public/img` and `public/cases` for a month, so give a changed picture a new name.
-- Whole-page alignment rules are at the end of `app/responsive.css`: from 1441px «Кейси» is a separate white card; at 1200–1280 the form stays beside the text; plates use `overflow: clip` so focusing an empty field does not scroll their content.
+- Whole-page alignment rules are at the end of `app/responsive.css`: «Кейси» comes out from under «Послуги» at every width; at 1200–1280 the form stays beside the text; plates use `overflow: clip` so focusing an empty field does not scroll their content.
+
+- Inner padding: «Наші послуги» bottom and «Етапи» top/bottom equal the side padding (end of `responsive.css`).
+- Founder chips: 13px with 30px icons (3 rows on desktop); on hover the icon circle fills lime.
