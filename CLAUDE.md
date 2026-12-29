@@ -87,7 +87,7 @@ All tablet/mobile rules live in `app/responsive.css`. Because sections use inlin
 - Tablet (768–1199px): overrides sit at the end of `app/responsive.css` («Tablet only»). Menu as on phones; cases two by two; the pinned stages block must fit in the window (checked down to 690px tall); from 960px the hero, the form and the footer go in columns.
 - `.only-phone` / `.not-phone` switch copy and elements between phones and wider screens.
 - Service illustrations keep their desktop layout and are zoomed to the card (`components/SvcFit.tsx`, below 1200px).
-- No CTA pinned to the bottom of the screen (removed at the client's request).
+- No CTA pinned to the bottom of the screen (removed at the client's request). The only fixed element is the round «Вгору» button (`components/ToTop.tsx`, styles «To top» at the end of `interactions.css`): bottom-right, shows after one screen of scrolling.
 - Hero: everything is centred. «Не просто підрядник»: edge to edge, small BornUp logo in the top right corner, direction chips as two lines moving in opposite directions (`.about__lines`; each is rendered twice for a seamless loop).
 - FAQ: heading centred (40px), then the questions; no «Не знайшли відповідь?» plate on phones. Footer link lists sit side by side; everything in the footer is centred (no dots before links).
 

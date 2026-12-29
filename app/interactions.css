@@ -504,3 +504,13 @@ footer .flink .fdot { transition: background-color .2s, transform .25s var(--t-s
   .fd-dirs .about__set .dir-chip { height: 46px !important; padding: 0 14px 0 6px !important; font-size: 14px !important; gap: 8px; }
   .fd-dirs .about__set .dir-chip__ico { width: 34px; height: 34px; }
 }
+
+/* ===== To top: dark round button with a lime arrow, bottom-right; lime with a dark arrow on hover ===== */
+.to-top { position: fixed; right: 32px; bottom: 32px; z-index: 40; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.14); background: rgba(18,22,17,.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: #D2F53F; cursor: pointer; opacity: 0; visibility: hidden; translate: 0 12px; transition: opacity .3s, visibility .3s, translate .3s, background-color .25s, color .25s, border-color .25s; }
+.to-top.is-on { opacity: 1; visibility: visible; translate: 0 0; }
+.to-top:hover { background: #D2F53F; color: #121611; border-color: #D2F53F; }
+.to-top:hover svg { translate: 0 -2px; }
+.to-top svg { transition: translate .25s; }
+.to-top:focus-visible { outline: 2px solid #D2F53F; outline-offset: 3px; }
+@media (max-width: 767px) { .to-top { right: 16px; bottom: 16px; width: 48px; height: 48px; } }
+@media (prefers-reduced-motion: reduce) { .to-top, .to-top svg { transition: none; } }
