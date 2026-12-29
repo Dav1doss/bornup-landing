@@ -72,7 +72,7 @@ export default function About({ t }: { t: T }) {
           </div>
         </div>
         <div className="fd__body">
-          <h2 className="fd__h2">{t.rich("Ваш проєкт веду<0/>я особисто.", [<br />])}</h2>
+          <h2 className="fd__h2">{t.rich("Ваш проєкт<0/>у надійних руках.", [<br />])}</h2>
           <p className="fd__p">
             {t.rich("Я <0>Senior UI/UX & Product Designer</0> з великим досвідом у різних нішах: від лендінгів та e-commerce до SaaS, CRM і ERP. Тепер особисто веду ваш проєкт від дизайну до розробки і запуску.", [<b />])}
           </p>
