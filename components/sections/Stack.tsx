@@ -48,6 +48,13 @@ export default function Stack({ t }: { t: T }) {
                 </li>
               ))}
             </ul>
+            {g.id === "d3" && (
+              <div className="stack__art" aria-hidden="true">
+                <img loading="lazy" decoding="async" alt="" src="/img/glass-cube.webp" className="stack__art-cube" />
+                <img loading="lazy" decoding="async" alt="" src="/img/sphere-s.webp" className="stack__art-sphere" />
+                <img loading="lazy" decoding="async" alt="" src="/img/star-s.webp" className="stack__art-star" />
+              </div>
+            )}
           </div>
         ))}
       </div>
