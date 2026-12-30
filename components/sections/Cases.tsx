@@ -1,4 +1,3 @@
-import CaseLive from "../CaseLive";
 import type { T } from "@/lib/i18n";
 import CasesFit from "../CasesFit";
 import CaseModal from "../CaseModal";
@@ -28,7 +27,7 @@ export default function Cases({ t }: { t: T }) {
         const vis = (
           <div className="cz-vis" data-case={c.slug} style={{ position: "relative", width: "720px", flex: "none" }}>
             {c.placeholder && <span className="ph-pill ph-pill--tag">{t("Заглушка")}</span>}
-            <CaseLive slug={c.slug}>{COVERS[c.slug]}</CaseLive>
+            {COVERS[c.slug]}
           </div>
         );
         return (
