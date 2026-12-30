@@ -2,9 +2,10 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
-/** A real case's cover that comes alive on hover (desktop): a cursor walks to a button or a card, clicks it,
- *  and the next screen of the case slides in, then the next, in a loop. Leaving the picture brings the cover back.
- *  Frames: the case's own screenshots, with the point (in % of the picture) that the cursor clicks on each. */
+/** A real case's cover that comes alive on hover (desktop), like a short demo video, with no cursor:
+ *  the picture slowly zooms towards a button or card, the button gets "pressed" (a lime tap flash),
+ *  and the next screen of the case comes in, then the next, in a loop. Leaving the picture brings the cover back.
+ *  Frames: the case's own screenshots, with the point (in % of the picture) that is pressed on each. */
 type Frame = { src: string; x: number; y: number };
 
 const FRAMES: Record<string, Frame[]> = {
@@ -30,7 +31,7 @@ export default function CaseLive({ slug, children }: { slug: string; children: R
   const [on, setOn] = useState(false);
   const [loaded, setLoaded] = useState(false);
   const [cur, setCur] = useState(0);
-  const [pos, setPos] = useState<{ x: number; y: number }>({ x: 86, y: 92 });
+  const [zoom, setZoom] = useState(false);
   const [click, setClick] = useState(0);
   const timers = useRef<number[]>([]);
 
@@ -42,9 +43,11 @@ export default function CaseLive({ slug, children }: { slug: string; children: R
   const later = (ms: number, fn: () => void) => { timers.current.push(window.setTimeout(fn, ms)); };
   const step = (i: number) => {
     const f = frames[i];
-    later(250, () => setPos({ x: f.x, y: f.y })); // the cursor walks to the button
-    later(1250, () => setClick((n) => n + 1)); // click
-    later(1650, () => {
+    void f;
+    later(60, () => setZoom(true)); // the camera moves in towards the button
+    later(1500, () => setClick((n) => n + 1)); // the button is pressed
+    later(1950, () => {
+      setZoom(false);
       const next = (i + 1) % frames.length;
       setCur(next); // the next screen comes in
       step(next);
@@ -57,25 +60,29 @@ export default function CaseLive({ slug, children }: { slug: string; children: R
     setLoaded(true);
     setOn(true);
     setCur(0);
-    setPos({ x: 86, y: 92 });
+    setClick(0);
     step(0);
   };
-  const stop = () => { clear(); setOn(false); setCur(0); setPos({ x: 86, y: 92 }); };
+  const stop = () => { clear(); setOn(false); setZoom(false); setCur(0); setClick(0); };
+  const f = frames[cur];
 
   return (
     <div className={`case-live${on ? " is-on" : ""}`} onPointerEnter={start} onPointerLeave={stop}>
       {children}
       {loaded && (
         <div className="case-live__stage" aria-hidden="true">
-          {frames.map((f, i) => (
-            <img key={f.src} src={f.src} alt="" decoding="async" className={`case-live__shot${i === cur && on ? " is-cur" : ""}`} />
+          {frames.map((fr, i) => (
+            <img
+              key={fr.src}
+              src={fr.src}
+              alt=""
+              decoding="async"
+              className={`case-live__shot${i === cur && on ? " is-cur" : ""}${i === cur && on && zoom ? " is-zoom" : ""}${i === cur && click ? " is-press" : ""}`}
+              style={{ transformOrigin: `${fr.x}% ${fr.y}%` }}
+              data-press={i === cur ? click : undefined}
+            />
           ))}
-          <span className="case-live__cursor" style={{ left: `${pos.x}%`, top: `${pos.y}%` }}>
-            <span key={click} className={`case-live__ripple${click ? " is-go" : ""}`} />
-            <svg key={`c${click}`} className={click ? "is-click" : ""} width="26" height="26" viewBox="0 0 24 24">
-              <path d="M5 3.2 19.2 11l-6.3 1.6-2.9 6.2z" fill="#fff" stroke="#121611" strokeWidth="1.6" strokeLinejoin="round" />
-            </svg>
-          </span>
+          <span key={click} className={`case-live__tap${click ? " is-go" : ""}`} style={{ left: `${f.x}%`, top: `${f.y}%` }} />
         </div>
       )}
     </div>
