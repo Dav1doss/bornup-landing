@@ -5,6 +5,7 @@ import ArrowFlow from "./ArrowFlow";
 import LangProvider from "./LangProvider";
 import { PopupProvider } from "./Popup";
 import ToTop from "./ToTop";
+import TalkFab from "./TalkFab";
 import SmoothScroll from "./SmoothScroll";
 import "@/app/styles";
 
@@ -20,6 +21,7 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
         <LangProvider lang={lang} dict={CLIENT_DICT[lang]}>
           <PopupProvider>{children}</PopupProvider>
           <ToTop />
+          <TalkFab />
           <SmoothScroll />
         </LangProvider>
         <ArrowFlow />

@@ -604,3 +604,16 @@ html::-webkit-scrollbar-thumb:hover { background: #8DBF00; }
   .svc-card:hover .au-scan { animation: auScan 1.5s ease-in-out .5s 1 both; }
   .svc-card:hover .au-lens { animation: auLens 5.2s ease-in-out .7s infinite; }
 }
+
+/* ===== Talk button (phones): lime circle under «Вгору», opens the lead popup; a soft ring breathes out every few seconds ===== */
+.talk-fab { display: none; }
+@media (max-width: 767px) {
+  .talk-fab { position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 41; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: #D2F53F; color: #121611; text-decoration: none; opacity: 0; visibility: hidden; translate: 0 16px; scale: .9; transition: opacity .35s, visibility .35s, translate .35s cubic-bezier(.2,.8,.2,1), scale .35s cubic-bezier(.2,.8,.2,1); -webkit-tap-highlight-color: transparent; }
+  .talk-fab.is-on { opacity: 1; visibility: visible; translate: 0 0; scale: 1; }
+  .talk-fab::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #D2F53F; opacity: 0; animation: talkRing 3.6s ease-out infinite; pointer-events: none; }
+  .talk-fab svg { position: relative; }
+  /* «Вгору» moves up above it */
+  .to-top { bottom: calc(16px + 56px + 12px + env(safe-area-inset-bottom)) !important; }
+}
+@keyframes talkRing { 0%, 55% { opacity: 0; scale: 1; } 60% { opacity: .9; scale: 1; } 100% { opacity: 0; scale: 1.55; } }
+@media (prefers-reduced-motion: reduce) { .talk-fab::after { animation: none; } }

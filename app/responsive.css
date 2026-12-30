@@ -1234,11 +1234,40 @@ section[id], header[id] { scroll-margin-top: 80px; }
   #process .h2x + p br { display: none; }
   .faq-q > span:first-child { min-width: 0; font-size: 15px !important; }
 }
-/* phones: the founder heading stands above the photo, the text stays under it */
+/* phones: heading and text centred above the photo, then the stats in one row of three, then the chips */
 @media (max-width: 767px) {
   .fd-sheet .fd__row { gap: 0; }
   .fd-sheet .fd__body { display: contents; }
-  .fd-sheet .fd__h2 { order: -1; }
-  .fd-sheet .fd__media { margin-top: 32px; }
-  .fd-sheet .fd__p { margin-top: 28px; }
+  .fd-sheet .fd__h2 { order: -2; text-align: center; }
+  .fd-sheet .fd__p { order: -1; margin: 16px auto 0 !important; text-align: center; text-wrap: balance; }
+  .fd-sheet .fd__media { order: 0; margin-top: 32px; }
+  .fd-sheet .fd__stats { order: 1; display: grid !important; grid-template-columns: 1fr 1px 1fr 1px 1fr; gap: 0 8px; margin-top: 32px; text-align: center; }
+  .fd-sheet .fd__stats > div { display: block !important; min-width: 0; }
+  .fd-sheet .fd__num { font-size: 30px; }
+  .fd-sheet .fd__stats span { margin-top: 8px; font-size: 12px; line-height: 16px; }
+  .fd-sheet .fd__sep { flex: none; width: 1px; min-width: 0; height: auto; background: #e4dfd5; }
+  .fd-sheet .fd__chips { order: 2; }
+}
+
+/* Hero: the floating badges sit above the bottom fade, so «Клікабельний прототип» is not dimmed */
+.hero__badge { z-index: 2; }
+
+/* Phones (30 Dec 2026): no moving tag lines on «Лендінги», no «Не знайшли свою задачу?» card,
+   every service card as tall as the tallest one (SvcFit.tsx grows the picture's panel to fill) */
+@media (max-width: 767px) {
+  .svc-mq { display: none !important; }
+  .svc-grid > .svc-cta { display: none !important; }
+  #services .svc-card.is-eq { display: flex !important; flex-direction: column; }
+  #services .svc-card.is-eq > .svc-ill { margin-top: auto !important; }
+  .svc-ill.is-fit > * { translate: 0 calc(var(--dy, 0) * 1px); }
+}
+
+/* Reviews on phones: a swipe slider of all reviews (no auto-scroll) */
+@media (max-width: 767px) {
+  .rw-marquee { display: flex !important; gap: 12px; height: auto !important; max-height: none; margin: 32px -20px 0 !important; padding: 0 20px 4px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scroll-padding: 0 20px; -webkit-mask-image: none !important; mask-image: none !important; scrollbar-width: none; overscroll-behavior-x: contain; }
+  .rw-marquee::-webkit-scrollbar { display: none; }
+  .rw-col, .rw-col--1, .rw-col--2 { display: contents !important; }
+  .rw-col__track { display: contents !important; animation: none !important; }
+  .rw-marquee .rw-card[aria-hidden="true"] { display: none !important; }
+  .rw-marquee .rw-card { flex: 0 0 84%; scroll-snap-align: start; }
 }
