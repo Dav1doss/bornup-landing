@@ -1271,3 +1271,5 @@ section[id], header[id] { scroll-margin-top: 80px; }
   .rw-marquee .rw-card[aria-hidden="true"] { display: none !important; }
   .rw-marquee .rw-card { flex: 0 0 84%; scroll-snap-align: start; }
 }
+/* a real screenshot has enough picture to fill the taller panel, so it stays at the top instead of moving to the bottom edge */
+@media (max-width: 767px) { .svc-ill.is-fit > .svc-fill { translate: none; } }

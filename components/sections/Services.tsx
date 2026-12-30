@@ -277,77 +277,21 @@ export default function Services({ t }: { t: T }) {
             </div>
           </div>
           <div className="svc-ill" style={{ position: "relative", flex: "1", minHeight: "110px", margin: "22px 16px 0", borderRadius: "20px 20px 0 0", background: "rgba(255,255,255,.45)", overflow: "hidden" }}>
-            <div style={{ position: "absolute", borderRadius: "12px", overflow: "hidden", background: "#ffffff", border: "1px solid rgba(18,22,17,.08)", boxShadow: "0 24px 48px rgba(20,26,20,.18)", left: "34px", right: "34px", top: "18px", bottom: "-16px", "--d": ".25s" }} className="ax-win">
+            <div style={{ position: "absolute", borderRadius: "12px", overflow: "hidden", background: "#ffffff", border: "1px solid rgba(18,22,17,.08)", boxShadow: "0 24px 48px rgba(20,26,20,.18)", left: "34px", right: "34px", top: "18px", bottom: "-16px", "--d": ".25s" }} className="ax-win svc-fill">
               <div style={{ display: "flex", alignItems: "center", gap: "5px", height: "24px", padding: "0 10px", background: "#f6f4ef", borderBottom: "1px solid rgba(18,22,17,.06)" }}>
                 <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e5c1b8" }}></span>
                 <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#e8d7a4" }}></span>
                 <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#c6dcae" }}></span>
                 <span style={{ marginLeft: "10px", height: "16px", padding: "0 10px", borderRadius: "8px", background: "#ffffff", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "9px", lineHeight: "16px", color: "#8b8e85" }}>
-                  app.example/dashboard
+                  coresync.example
                 </span>
               </div>
-              <div style={{ position: "relative", height: "calc(100% - 25px)" }}>
-                <div style={{ position: "absolute", inset: "0", display: "grid", gridTemplateColumns: "74px 1fr" }}>
-                  <div style={{ borderRight: "1px solid #efece5", padding: "12px 10px" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "5px", marginBottom: "8px", "--d": "0.55s" }} className="ax-row">
-                      <span style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#D2F53F" }}></span>
-                      <div style={{ width: "70%", height: "4px", borderRadius: "2.0px", background: "rgba(18,22,17,.10)" }}></div>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: "5px", marginBottom: "8px", "--d": "0.63s" }} className="ax-row">
-                      <span style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#e4e1d8" }}></span>
-                      <div style={{ width: "70%", height: "4px", borderRadius: "2.0px", background: "rgba(18,22,17,.10)" }}></div>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: "5px", marginBottom: "8px", "--d": "0.71s" }} className="ax-row">
-                      <span style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#e4e1d8" }}></span>
-                      <div style={{ width: "70%", height: "4px", borderRadius: "2.0px", background: "rgba(18,22,17,.10)" }}></div>
-                    </div>
-                    <div style={{ display: "flex", alignItems: "center", gap: "5px", marginBottom: "8px", "--d": "0.79s" }} className="ax-row">
-                      <span style={{ width: "8px", height: "8px", borderRadius: "3px", background: "#e4e1d8" }}></span>
-                      <div style={{ width: "70%", height: "4px", borderRadius: "2.0px", background: "rgba(18,22,17,.10)" }}></div>
-                    </div>
-                  </div>
-                  <div style={{ position: "relative", padding: "10px 12px" }}>
-                    <div style={{ display: "flex", gap: "7px" }}>
-                      <div style={{ flex: "1", borderRadius: "8px", background: "#f6f4ef", padding: "7px 9px", "--d": "0.70s" }} className="ax-tile">
-                        <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", color: "#8b8e85" }}>
-                          {t("Клієнти")}
-                        </span>
-                        <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em" }} className="ax-num">
-                          1 248
-                        </span>
-                      </div>
-                      <div style={{ flex: "1", borderRadius: "8px", background: "#f6f4ef", padding: "7px 9px", "--d": "0.80s" }} className="ax-tile">
-                        <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", color: "#8b8e85" }}>
-                          {t("Угоди")}
-                        </span>
-                        <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em" }} className="ax-num">
-                          86
-                        </span>
-                      </div>
-                      <div style={{ flex: "1", borderRadius: "8px", background: "#f6f4ef", padding: "7px 9px", "--d": "0.90s" }} className="ax-tile">
-                        <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "7.5px", color: "#8b8e85" }}>
-                          {t("Задачі")}
-                        </span>
-                        <span style={{ display: "block", fontFamily: "'Montserrat', 'Onest', sans-serif", fontSize: "13px", fontWeight: "800", color: "#121611", letterSpacing: "-0.02em" }} className="ax-num">
-                          24
-                        </span>
-                      </div>
-                    </div>
-                    <svg preserveAspectRatio="none" style={{ position: "absolute", left: "0", right: "0", bottom: "0", width: "100%", height: "62%", "--d": "1.0s" }} viewBox="0 0 210 80" className="ax-chart">
-                      <defs>
-                        <linearGradient id="ga" x1="0" x2="0" y1="0" y2="1">
-                          <stop offset="0" stopColor="#D2F53F" stopOpacity=".75" />
-                          <stop offset="1" stopColor="#D2F53F" stopOpacity="0" />
-                        </linearGradient>
-                      </defs>
-                      <path d="M0 62 L30 54 L60 58 L90 40 L120 44 L150 26 L180 30 L210 12 L210 80 L0 80 Z" fill="url(#ga)" className="ax-area" style={{ "--d": "1.3s" }} />
-                      <path d="M0 62 L30 54 L60 58 L90 40 L120 44 L150 26 L180 30 L210 12" fill="none" stroke="#121611" strokeWidth="1.6" vectorEffect="non-scaling-stroke" className="ax-stroke" style={{ "--d": "1.0s" }} pathLength="1" />
-                    </svg>
-                  </div>
-                </div>
+              {/* the real screen of the «CoreSync» case; on hover the page scrolls down to the chart and back */}
+              <div style={{ overflow: "hidden", height: "calc(100% - 25px)" }}>
+                <img loading="lazy" decoding="async" alt="" aria-hidden="true" width={1100} height={813} src="/img/app-coresync.webp" className="ax-scroll" style={{ display: "block", width: "100%", height: "auto", "--fy": "-104px", "--lt": "7s", "--ld": "1.2s" }} />
               </div>
             </div>
-            <img loading="lazy" decoding="async" alt="" aria-hidden="true" src="/img/glass-cube-s.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "8px", top: "-4px", width: "74px", transform: "rotate(10deg)", filter: "drop-shadow(0 12px 16px rgba(60,70,20,.25))", zIndex: "5", "--d": "1.4s" }} className="ax-3d" />
+            <img loading="lazy" decoding="async" alt="" aria-hidden="true" src="/img/glass-cube-s.webp" style={{ position: "absolute", height: "auto", pointerEvents: "none", right: "8px", top: "-4px", width: "74px", transform: "rotate(10deg)", filter: "drop-shadow(0 12px 16px rgba(60,70,20,.25))", zIndex: "5", "--d": "1.4s" }} className="ax-3d svc-fill" />
           </div>
         </div>
         <div className="svc-card svc-span4" style={{ gridColumn: "span 4", gridRow: "span 1", position: "relative", overflow: "hidden", borderRadius: "28px", background: "linear-gradient(160deg, rgba(255,255,255,.09) 0%, rgba(255,255,255,.03) 100%)", border: "1px solid rgba(255,255,255,.12)", boxShadow: "0 1px 0 rgba(255,255,255,.10) inset, 0 24px 48px rgba(0,0,0,.30)", backdropFilter: "blur(12px)", display: "flex", flexDirection: "column" }}>
