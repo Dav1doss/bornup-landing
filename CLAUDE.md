@@ -103,3 +103,4 @@ Fill the legal details in `lib/legal.ts` and the [__] gaps in `/oferta`, real so
 - Inner padding: «Наші послуги» bottom and «Етапи» top/bottom equal the side padding (end of `responsive.css`).
 - Founder chips: 13px with 30px icons (3 rows on desktop); on hover the icon circle fills lime.
 - Phones (30 Dec 2026): founder heading and text centred above the photo, stats in one row of three; services without the tag lines and without «Не знайшли свою задачу?», all cards as tall as the tallest (`SvcFit.tsx` grows the picture panel); reviews are a swipe slider of all cards (no auto-scroll).
+- Cases on hover (desktop, real cases only: fashion-app, coresync): `components/CaseLive.tsx` — a cursor walks to a button on the screen, clicks (lime ripple), the next screenshot of the case slides in, in a loop; leaving brings the cover back. Click points per frame in `FRAMES`. Styles «Case cover on hover» at the end of `interactions.css`.
